@@ -3596,7 +3596,7 @@ local p6 = {
     ["Icon"] = "rbxassetid://10734964441"
   }),
   ["Main"] = c6:AddTab({
-    ["Title"] = "Main",
+    ["Title"] = "Chính",
     ["Icon"] = "rbxassetid://127561653320876"
   }),
   ["Stack"] = c6:AddTab({
@@ -3987,15 +3987,16 @@ do
   })
 end
 do
-  p6["Main"]:AddSection("Farming System")
+  p6["Main"]:AddSection("Hệ thống cày cấp")
   local M = p6["Main"]:AddDropdown("Character", {
     ["Title"] = "Method Farm";
-    ["Description"] = "Select method",
+    ["Description"] = "Chọn chế độ farm",
     ["Values"] = {
-      "Farm Level",
-      "Farm Bone";
-      "Farm Katakuri";
-      "Farm Tyrant"
+      "Cày Level",
+      "Cày Bone";
+      "Cày Katakuri";
+      "Cày Tyrant";
+      "Aura Farming ☠️💦"
     },
     ["Multi"] = false,
     ["Default"] = - 1003920 + 1003921
@@ -26744,7 +26745,7 @@ Y(function()
   end)
   b:Notify({
     ["Title"] = "RegisHub";
-    ["Content"] = "Interface loaded successfully.",
+    ["Content"] = "Giao diện đã được tải thành công:)",
     ["Duration"] = (- 786577) - (- 786582)
   })
   while F(60) do
