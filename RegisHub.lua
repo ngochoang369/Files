@@ -2968,7 +2968,7 @@ local function O6()
   local F = b["Options"]
   local e = F["Character"] and F["Character"]["Value"]
   local D = F["StartFarm"] and F["StartFarm"]["Value"]
-  if D and ((e == "Farm Bone" or e == "Farm Katakuri" or e == "Farm Tyrant") and not n) then
+  if D and ((e == "Cày Xương" or e == "Cày Katakuri" or e == "Cày Tyrant") and not n) then
     b:Notify({
       ["Title"] = "RegisHub";
       ["Content"] = e .. " chỉ hoạt động ở Sea 3";
@@ -2987,13 +2987,13 @@ local function O6()
   _G["Level"] = false
   _G["AutoTyrant"] = false
   if D then
-    if e == "Farm Bone" then
+    if e == "Cày Xương" then
       _G["AutoFarm_Bone"] = true
-    elseif e == "Farm Katakuri" then
+    elseif e == "Cày Katakuri" then
       _G["AutoFarm_Cake"] = true
-    elseif e == "Farm Level" then
+    elseif e == "Cày Level" then
       _G["Level"] = true
-    elseif e == "Farm Tyrant" then
+    elseif e == "Cày Tyrant" then
       _G["AutoTyrant"] = true
     end
   else
@@ -3004,7 +3004,7 @@ local function O6()
 end
 _G["RegisFarmLevelOn"] = function()
   local v = b["Options"]
-  return (v["StartFarm"] and (v["StartFarm"]["Value"] and (v["Character"] and v["Character"]["Value"] == "Farm Level"))) and true or false
+  return (v["StartFarm"] and (v["StartFarm"]["Value"] and (v["Character"] and v["Character"]["Value"] == "Cày Level"))) and true or false
 end
 do
   local v = nil;
@@ -3801,7 +3801,7 @@ do
   local y = _G["RegisPre"]
   y["StartFarm"] = function()
     local v = J6["Character"] and J6["Character"]["Value"]
-    if (v == "Farm Bone" or v == "Farm Katakuri" or v == "Farm Tyrant") and not n then
+    if (v == "Cày Xương" or v == "Cày Katakuri" or v == "Cày Tyrant") and not n then
       return v .. " only works in Sea 3"
     end
   end
