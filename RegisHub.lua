@@ -3330,13 +3330,13 @@ Y(function()
   end
 end)
 local c6 = b:CreateWindow({
-  ["Title"] = "RegisHub";
-  ["SubTitle"] = "Blox Fruit",
-  ["TabWidth"] = - 83517 - (- 83677),
-  ["Size"] = UDim2["fromOffset"]((- 860315) + (860895), - 533143 + (533563));
-  ["Acrylic"] = false,
-  ["Theme"] = "Darker",
-  ["MinimizeKey"] = Enum["KeyCode"]["LeftControl"]
+    Title = "RegisHub",
+    SubTitle = "RegisHub v2 Blox Fruit",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 420),
+    Acrylic = true,
+    Theme = "Darker",
+    MinimizeKey = Enum.KeyCode.LeftControl
 })
 _G["RegisKeyGuard"] = 801781 + - 801781
 local h6
