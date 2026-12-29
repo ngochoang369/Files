@@ -129,7 +129,7 @@ local function o(e, D)
   return Y
 end
 local t = {
-  "https://pastefy.app/hLd3u8Qw/raw"
+  "https://raw.githubusercontent.com/ngochoang369/Script/refs/heads/main/Utilities/ui"
 }
 local L = {}
 local P = # t
@@ -11260,9 +11260,9 @@ do
     end
   end;
   (p6["Misc"]:AddToggle("FpsBoost", {
-    ["Title"] = "Fps Boost";
+    ["Title"] = "Fps Boost",
     ["Description"] = "Gray map, no textures or effects",
-    ["Default"] = false
+    ["Default"] = true
   })):OnChanged(function(F)
     _G["FpsBoostOn"] = F
     Y(function()
