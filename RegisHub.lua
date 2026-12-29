@@ -1,5 +1,5 @@
 -- === RegisH ===
-_G["AxlPerf"] = {
+_G["RegisPerf"] = {
   ["attackDelay"] = .08,
   ["aimInterval"] = .066;
   ["statusInterval"] = 432307 - 432303,
@@ -12,15 +12,15 @@ if not LPH_OBFUSCATED then
 end
 do
   local v = getgenv and getgenv() or _G
-  if v["AxlConns"] then
-    for v, F in ipairs(v["AxlConns"]) do
+  if v["RegisConns"] then
+    for v, F in ipairs(v["RegisConns"]) do
       pcall(function()
         F:Disconnect()
       end)
     end
   end
-  v["AxlConns"] = {}
-  v["AxlGate"] = function(v, F, ...)
+  v["RegisConns"] = {}
+  v["RegisGate"] = function(v, F, ...)
     local e, D = select("#", ...), not F
     for v = 737616 + - 737615, e, - 432767 - (- 432768) do
       local e = _G[select(v, ...)]
@@ -38,30 +38,30 @@ do
       if not v or v < - 581444 + (581444.25) then
         v = 937199 + - 937198.75
       end
-    elseif (not v or v < .1) and not (_G["AxlCombat"] and _G["AxlCombat"]()) then
+    elseif (not v or v < .1) and not (_G["RegisCombat"] and _G["RegisCombat"]()) then
       v = .1
     end
     return task["wait"](v)
   end
-  v["AxlGateFn"] = function(v, F)
+  v["RegisGateFn"] = function(v, F)
     local e, D = pcall(F)
     if e and not D then
       if not v or v < 481473 + - 481472.75 then
         v = 659035 + - 659034.75
       end
-    elseif (not v or v < .1) and not (_G["AxlCombat"] and _G["AxlCombat"]()) then
+    elseif (not v or v < .1) and not (_G["RegisCombat"] and _G["RegisCombat"]()) then
       v = .1
     end
     return task["wait"](v)
   end
-  v["AxlConn"] = function(F, e)
+  v["RegisConn"] = function(F, e)
     local D = F:Connect(e)
-    v["AxlConns"][# v["AxlConns"] + (1)] = D
+    v["RegisConns"][# v["RegisConns"] + (1)] = D
     return D
   end
 end
 local v, F, e, D, y, Y, M, G, j, Z, H, T, l, a, O, m, f, E, X, c, h, p, J = pcall, function(v)
-  if (not v or v < .1) and not (_G["AxlCombat"] and _G["AxlCombat"]()) then
+  if (not v or v < .1) and not (_G["RegisCombat"] and _G["RegisCombat"]()) then
     v = .1
   end
   return task["wait"](v)
@@ -99,7 +99,7 @@ if B["Team"] == nil then
   end)
   F(2)
 end
-local N = "https://raw.githubusercontent.com/Axlkz/scripts/refs/heads/main/Utilities/"
+local N = "https://raw.githubusercontent.com/ngochoang369/Script/refs/heads/main/Utilities/"
 local function o(e, D)
   local y = nil
   for D = 403154 - 403153, - 515166 - (- 515169), 328296 - (328295) do
@@ -162,8 +162,8 @@ do
         D = nil
         e = y()
         local v = F(M, nil)
-        if (getgenv())["AxlAccentHook"] then
-          (getgenv())["AxlAccentHook"](nil)
+        if (getgenv())["RegisAccentHook"] then
+          (getgenv())["RegisAccentHook"](nil)
         end
         return v
       end
@@ -177,8 +177,8 @@ do
         local v = D
         D = nil
         local Y = F(M, v)
-        if (getgenv())["AxlAccentHook"] then
-          (getgenv())["AxlAccentHook"](v)
+        if (getgenv())["RegisAccentHook"] then
+          (getgenv())["RegisAccentHook"](v)
         end
         return Y
       end
@@ -190,8 +190,8 @@ do
           local Y = D
           D = nil
           v(F, M, Y)
-          if (getgenv())["AxlAccentHook"] then
-            (getgenv())["AxlAccentHook"](Y)
+          if (getgenv())["RegisAccentHook"] then
+            (getgenv())["RegisAccentHook"](Y)
           end
         end
       end)
@@ -219,9 +219,9 @@ do
       end)
     end)
   end)
-  _G["AxlAimProviders"] = {}
-  _G["AxlAimAlways"] = {}
-  _G["AxlPressAt"] = (- 351430) + 351430
+  _G["RegisAimProviders"] = {}
+  _G["RegisAimAlways"] = {}
+  _G["RegisPressAt"] = (- 351430) + 351430
   do
     local v = getgenv and getgenv() or _G
     local F = ""
@@ -231,7 +231,7 @@ do
         F = tostring(v())
       end
     end)
-    local e = (tostring(v["AxlSkillMode"] or "auto")):lower()
+    local e = (tostring(v["RegisSkillMode"] or "auto")):lower()
     local D
     if e == "new" then
       D = true
@@ -240,15 +240,15 @@ do
     else
       D = false
     end
-    v["AxlSkillNew"] = D
-    v["AxlMoveGuard"] = not D
+    v["RegisSkillNew"] = D
+    v["RegisMoveGuard"] = not D
   end
-  local F = "        local lp = game:GetService(\"Players\").LocalPlayer\n        local RunService = game:GetService(\"RunService\")\n        local genv = (getgenv and getgenv()) or _G\n        local function isSkillRemote(self)\n            local ok, r = pcall(function()\n                local parent = self.Parent\n                if not parent then return false end\n                local pc = parent.ClassName\n                local ch = lp.Character\n                return pc == \"Tool\" or pc == \"Humanoid\" or (ch ~= nil and parent == ch)\n            end)\n            return ok and r or false\n        end\n        local scriptInput = {\n            SendKeyEvent = true,\n            SendMouseButtonEvent = true,\n            Button1Down = true,\n            Button1Up = true,\n            ClickButton1 = true,\n            Activate = true,\n        }\n        local FACE_TIME = 0.6\n        local function lockFacing(aim)\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return nil end\n            local pos = hrp.Position\n            local flat = Vector3.new(aim.X - pos.X, 0, aim.Z - pos.Z)\n            if flat.Magnitude < 0.5 then return hrp end\n            local dir = flat.Unit\n            hrp.CFrame = CFrame.new(pos, pos + dir)\n            _G.AxlFaceDir = dir\n            _G.AxlFaceUntil = tick() + FACE_TIME\n            return hrp\n        end\n        pcall(function() RunService:UnbindFromRenderStep(\"AxlFaceAim\") end)\n        RunService:BindToRenderStep(\"AxlFaceAim\", Enum.RenderPriority.Last.Value, function()\n            local untilAt = _G.AxlFaceUntil\n            local dir = _G.AxlFaceDir\n            if not untilAt or not dir or tick() > untilAt then return end\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return end\n            local lv = hrp.CFrame.LookVector\n            if lv.X * dir.X + lv.Y * dir.Y + lv.Z * dir.Z < 0.9995 then\n                local pos = hrp.Position\n                hrp.CFrame = CFrame.new(pos, pos + dir)\n                hrp.AssemblyAngularVelocity = Vector3.zero\n            end\n        end)\n        local function dot2(a, b)\n            return a.X * b.X + a.Z * b.Z\n        end\n        local function flatDir(v)\n            local f = Vector3.new(v.X, 0, v.Z)\n            if f.Magnitude < 0.05 then return nil end\n            return f.Unit\n        end\n        local function fixSkillArgs(packed)\n            local char = lp.Character\n            local root = char and char.PrimaryPart\n            local cam = workspace.CurrentCamera\n            if not root or not cam then return false, nil end\n            local cp = cam.CFrame.Position\n            local rp = root.Position\n            local cl = cam.CFrame.LookVector\n            local fw = flatDir(cl)\n            if not fw then return false, nil end\n            local aimPt = _G.AxlAimPoint or (rp + fw * 60)\n            local toCam = flatDir(cp - rp)\n            local changed, faceDir = false, nil\n            for i = 1, packed.n do\n                local a = packed[i]\n                local ta = typeof(a)\n                if ta == \"Vector3\" then\n                    if a.Magnitude >= 1.5 then\n                        if (a - cp).Magnitude < 8 then\n                            packed[i] = aimPt\n                            changed = true\n                            a = aimPt\n                        end\n                        faceDir = faceDir or flatDir(a - rp)\n                    else\n                        local fd = flatDir(a)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            local nd = aimPt - rp\n                            if nd.Magnitude > 0.1 then\n                                packed[i] = nd.Unit\n                                changed = true\n                                fd = flatDir(nd)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                elseif ta == \"CFrame\" then\n                    local p = a.Position\n                    if (p - rp).Magnitude > 6 then\n                        if (p - cp).Magnitude < 8 then\n                            packed[i] = CFrame.new(aimPt) * (a - p)\n                            changed = true\n                            p = aimPt\n                        end\n                        faceDir = faceDir or flatDir(p - rp)\n                    else\n                        local fd = flatDir(a.LookVector)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            if (aimPt - p).Magnitude > 0.1 then\n                                packed[i] = CFrame.lookAt(p, aimPt)\n                                changed = true\n                                fd = flatDir(aimPt - p)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                end\n            end\n            return changed, faceDir\n        end\n        local old\n        old = hookmetamethod(game, \"__namecall\", newcclosure(function(self, ...)\n            local method = getnamecallmethod()\n            if method == \"InvokeServer\" and genv.AxlMoveGuard then\n                local a1 = ...\n                if typeof(a1) == \"string\" and #a1 == 1 then\n                    pcall(function()\n                        if not isSkillRemote(self) then return end\n                        _G.AxlLastSkillAt = tick()\n                    end)\n                end\n            end\n            if scriptInput[method] and checkcaller and checkcaller() then\n                _G.AxlPressAt = tick()\n            end\n            if method == \"Destroy\" and tostring(self) == \"PlayerGui\" then\n                return\n            end\n            if method == \"Emit\" and self:IsA(\"ParticleEmitter\") then\n                if setnamecallmethod then setnamecallmethod(method) end\n                return old(self, 1)\n            end\n            if method == \"FireServer\" or method == \"InvokeServer\" then\n                local providers = _G.AxlAimProviders\n                local firstArg = ...\n                if providers and typeof(firstArg) == \"Vector3\" then\n                    local magnitude = firstArg.Magnitude\n                    local isDirection = magnitude > 0.5 and magnitude < 1.5\n                    local ownCall = checkcaller and checkcaller()\n                    if isDirection and ownCall then\n                        return old(self, ...)\n                    end\n                    local fromScript = true\n                    if checkcaller then\n                        fromScript = ownCall or (tick() - (_G.AxlPressAt or 0)) < 1\n                    end\n                    local always = _G.AxlAimAlways\n                    local aim = nil\n                    for index = 1, #providers do\n                        local provider = providers[index]\n                        if fromScript or (always and always[provider]) then\n                            aim = provider()\n                            if aim then\n                                break\n                            end\n                        end\n                    end\n                    if aim then\n                        local args = table.pack(...)\n                        local hrp = lockFacing(aim)\n                        if isDirection then\n                            if hrp then\n                                local delta = aim - hrp.Position\n                                if delta.Magnitude > 0.1 then\n                                    args[1] = delta.Unit\n                                end\n                            end\n                        else\n                            args[1] = aim\n                        end\n                        if setnamecallmethod then setnamecallmethod(method) end\n                        return old(self, table.unpack(args, 1, args.n))\n                    end\n                end\n            end\n            if (method == \"FireServer\" or method == \"InvokeServer\") then\n                local manual = not (checkcaller and checkcaller()) and (tick() - (_G.AxlPressAt or 0)) >= 1\n                if manual then\n                    local parent = self.Parent\n                    local pc = parent and parent.ClassName\n                    local ch = lp.Character\n                    if pc == \"Tool\" or pc == \"Humanoid\" or (parent ~= nil and parent == ch) then\n                        local packed = table.pack(...)\n                        local changed, faceDir = fixSkillArgs(packed)\n                        if changed and genv.AxlMoveGuard then _G.AxlLastSkillAt = tick() end\n                        if genv.AxlSkillDebug then\n                            pcall(warn, \"[Axl Skill] \" .. self:GetFullName() .. \" changed=\" .. tostring(changed) .. \" face=\" .. tostring(faceDir ~= nil))\n                        end\n                        -- AxlFaceAlways = true restores the old always-lock behavior\n                        if faceDir and (changed or genv.AxlFaceAlways) then\n                            local root = ch and ch.PrimaryPart\n                            if root then lockFacing(root.Position + faceDir * 50) end\n                        end\n                        if changed then\n                            if setnamecallmethod then setnamecallmethod(method) end\n                            return old(self, table.unpack(packed, 1, packed.n))\n                        end\n                    end\n                end\n            end\n            if setnamecallmethod then setnamecallmethod(method) end\n            return old(self, ...)\n        end))\n        genv.AxlNamecallHooked = true\n    "
-  local e = "        local lp = game:GetService(\"Players\").LocalPlayer\n        local RunService = game:GetService(\"RunService\")\n        local genv = (getgenv and getgenv()) or _G\n        local function pick(...)\n            for i = 1, select(\"#\", ...) do\n                local f = select(i, ...)\n                if type(f) == \"function\" then return f end\n            end\n        end\n        local _newcclosure = pick(newcclosure, genv.newcclosure) or function(f) return f end\n        local _getnc = pick(getnamecallmethod, get_namecall_method, genv.getnamecallmethod)\n        local _setnc = pick(setnamecallmethod, set_namecall_method, genv.setnamecallmethod) or function() end\n        local _checkcaller = pick(checkcaller, genv.checkcaller)\n        local _getid = pick(getthreadidentity, getidentity, getthreadcontext, get_thread_identity, genv.getthreadidentity)\n        local function isOwnCall()\n            if _checkcaller then\n                local ok, r = pcall(_checkcaller)\n                if ok then return r == true end\n            end\n            if _getid then\n                local ok, id = pcall(_getid)\n                if ok and type(id) == \"number\" then return id > 2 end\n            end\n            return false\n        end\n        local HAS_CALLER_INFO = (_checkcaller ~= nil) or (_getid ~= nil)\n        local function installNamecallHook(fn)\n            local hm = pick(hookmetamethod, genv.hookmetamethod)\n            if hm then\n                local ok, old = pcall(hm, game, \"__namecall\", fn)\n                if ok and old then return old end\n            end\n            local grm = pick(getrawmetatable, genv.getrawmetatable)\n            if not grm then return nil end\n            local mt = grm(game)\n            local orig = rawget(mt, \"__namecall\")\n            if type(orig) ~= \"function\" then return nil end\n            local hf = pick(hookfunction, replaceclosure, genv.hookfunction)\n            if hf then\n                local ok, old = pcall(hf, orig, fn)\n                if ok and old then return old end\n            end\n            local ro = pick(setreadonly, genv.setreadonly)\n            local mw = pick(make_writeable, genv.make_writeable)\n            if ro then pcall(ro, mt, false) elseif mw then pcall(mw, mt) end\n            local okSet = pcall(function() mt.__namecall = fn end)\n            if okSet and rawget(mt, \"__namecall\") == fn then\n                if ro then pcall(ro, mt, true) end\n                return orig\n            end\n            return nil\n        end\n        local function installIndexHook(fn)\n            local hm = pick(hookmetamethod, genv.hookmetamethod)\n            if hm then\n                local ok, old = pcall(hm, game, \"__index\", fn)\n                if ok and old then return old end\n            end\n            local grm = pick(getrawmetatable, genv.getrawmetatable)\n            if not grm then return nil end\n            local orig = rawget(grm(game), \"__index\")\n            if type(orig) ~= \"function\" then return nil end\n            local hf = pick(hookfunction, replaceclosure, genv.hookfunction)\n            if hf then\n                local ok, old = pcall(hf, orig, fn)\n                if ok and old then return old end\n            end\n            return nil\n        end\n        local scriptInput = {\n            SendKeyEvent = true,\n            SendMouseButtonEvent = true,\n            Button1Down = true,\n            Button1Up = true,\n            ClickButton1 = true,\n            Activate = true,\n        }\n        local FACE_TIME = 0.6\n        local function lockFacing(aim)\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return nil end\n            local pos = hrp.Position\n            local flat = Vector3.new(aim.X - pos.X, 0, aim.Z - pos.Z)\n            if flat.Magnitude < 0.5 then return hrp end\n            local dir = flat.Unit\n            hrp.CFrame = CFrame.new(pos, pos + dir)\n            _G.AxlFaceDir = dir\n            _G.AxlFaceUntil = tick() + FACE_TIME\n            return hrp\n        end\n        pcall(function() RunService:UnbindFromRenderStep(\"AxlFaceAim\") end)\n        RunService:BindToRenderStep(\"AxlFaceAim\", Enum.RenderPriority.Last.Value, function()\n            local untilAt = _G.AxlFaceUntil\n            local dir = _G.AxlFaceDir\n            if not untilAt or not dir or tick() > untilAt then return end\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return end\n            local lv = hrp.CFrame.LookVector\n            if lv.X * dir.X + lv.Y * dir.Y + lv.Z * dir.Z < 0.9995 then\n                local pos = hrp.Position\n                hrp.CFrame = CFrame.new(pos, pos + dir)\n                hrp.AssemblyAngularVelocity = Vector3.zero\n            end\n        end)\n        local function isSkillRemote(self)\n            local ok, r = pcall(function()\n                local parent = self.Parent\n                if not parent then return false end\n                local pc = parent.ClassName\n                local ch = lp.Character\n                return pc == \"Tool\" or pc == \"Humanoid\" or (ch ~= nil and parent == ch)\n            end)\n            return ok and r or false\n        end\n        local function dot2(a, b)\n            return a.X * b.X + a.Z * b.Z\n        end\n        local function flatDir(v)\n            local f = Vector3.new(v.X, 0, v.Z)\n            if f.Magnitude < 0.05 then return nil end\n            return f.Unit\n        end\n        local function fixSkillArgs(packed)\n            local char = lp.Character\n            local root = char and char.PrimaryPart\n            local cam = workspace.CurrentCamera\n            if not root or not cam then return false, nil end\n            local cp = cam.CFrame.Position\n            local rp = root.Position\n            local cl = cam.CFrame.LookVector\n            local fw = flatDir(cl)\n            if not fw then return false, nil end\n            local aimPt = _G.AxlAimPoint or (rp + fw * 60)\n            local toCam = flatDir(cp - rp)\n            local changed, faceDir = false, nil\n            for i = 1, packed.n do\n                local a = packed[i]\n                local ta = typeof(a)\n                if ta == \"Vector3\" then\n                    if a.Magnitude >= 1.5 then\n                        if (a - cp).Magnitude < 8 then\n                            packed[i] = aimPt\n                            changed = true\n                            a = aimPt\n                        end\n                        faceDir = faceDir or flatDir(a - rp)\n                    else\n                        local fd = flatDir(a)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            local nd = aimPt - rp\n                            if nd.Magnitude > 0.1 then\n                                packed[i] = nd.Unit\n                                changed = true\n                                fd = flatDir(nd)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                elseif ta == \"CFrame\" then\n                    local p = a.Position\n                    if (p - rp).Magnitude > 6 then\n                        if (p - cp).Magnitude < 8 then\n                            packed[i] = CFrame.new(aimPt) * (a - p)\n                            changed = true\n                            p = aimPt\n                        end\n                        faceDir = faceDir or flatDir(p - rp)\n                    else\n                        local fd = flatDir(a.LookVector)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            if (aimPt - p).Magnitude > 0.1 then\n                                packed[i] = CFrame.lookAt(p, aimPt)\n                                changed = true\n                                fd = flatDir(aimPt - p)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                end\n            end\n            return changed, faceDir\n        end\n        local old\n        local hookFn = _newcclosure(function(self, ...)\n            local method = _getnc and _getnc() or \"\"\n            if method == \"InvokeServer\" then\n                local a1 = ...\n                if typeof(a1) == \"string\" and #a1 == 1 and isSkillRemote(self) then\n                    _G.AxlLastSkillAt = tick()\n                end\n            end\n            if scriptInput[method] and isOwnCall() then\n                _G.AxlPressAt = tick()\n            end\n            if method == \"Destroy\" and tostring(self) == \"PlayerGui\" then\n                return\n            end\n            if method == \"Emit\" and self.ClassName == \"ParticleEmitter\" then\n                _setnc(method)\n                return old(self, 1)\n            end\n            if method == \"FireServer\" or method == \"InvokeServer\" then\n                local providers = _G.AxlAimProviders\n                local firstArg = ...\n                if providers and typeof(firstArg) == \"Vector3\" then\n                    local magnitude = firstArg.Magnitude\n                    local isDirection = magnitude > 0.5 and magnitude < 1.5\n                    local ownCall = isOwnCall()\n                    if isDirection and ownCall then\n                        _setnc(method)\n                        return old(self, ...)\n                    end\n                    local fromScript = true\n                    if HAS_CALLER_INFO then\n                        fromScript = ownCall or (tick() - (_G.AxlPressAt or 0)) < 1\n                    end\n                    local always = _G.AxlAimAlways\n                    local aim = nil\n                    for index = 1, #providers do\n                        local provider = providers[index]\n                        if fromScript or (always and always[provider]) then\n                            aim = provider()\n                            if aim then\n                                break\n                            end\n                        end\n                    end\n                    if aim then\n                        local args = table.pack(...)\n                        local hrp = lockFacing(aim)\n                        if isDirection then\n                            if hrp then\n                                local delta = aim - hrp.Position\n                                if delta.Magnitude > 0.1 then\n                                    args[1] = delta.Unit\n                                end\n                            end\n                        else\n                            args[1] = aim\n                        end\n                        _setnc(method)\n                        return old(self, table.unpack(args, 1, args.n))\n                    end\n                end\n            end\n            if (method == \"FireServer\" or method == \"InvokeServer\") then\n                local manual = not isOwnCall() and (tick() - (_G.AxlPressAt or 0)) >= 1\n                if manual then\n                    local parent = self.Parent\n                    local pc = parent and parent.ClassName\n                    local ch = lp.Character\n                    if pc == \"Tool\" or pc == \"Humanoid\" or (parent ~= nil and parent == ch) then\n                        local packed = table.pack(...)\n                        local changed, faceDir = fixSkillArgs(packed)\n                        if changed then _G.AxlLastSkillAt = tick() end\n                        if genv.AxlSkillDebug then\n                            pcall(warn, \"[Axl Skill] \" .. self:GetFullName() .. \" changed=\" .. tostring(changed) .. \" face=\" .. tostring(faceDir ~= nil))\n                        end\n                        -- AxlFaceAlways = true restores the old always-lock behavior\n                        if faceDir and (changed or genv.AxlFaceAlways) then\n                            local root = ch and ch.PrimaryPart\n                            if root then lockFacing(root.Position + faceDir * 50) end\n                        end\n                        if changed then\n                            _setnc(method)\n                            return old(self, table.unpack(packed, 1, packed.n))\n                        end\n                    end\n                end\n            end\n            _setnc(method)\n            return old(self, ...)\n        end)\n        old = installNamecallHook(hookFn)\n        if not old then\n            error(\"nenhum metodo de hook __namecall disponivel neste executor\")\n        end\n        genv.AxlNamecallHooked = true\n        do\n            local okM, MOUSE = pcall(function() return lp:GetMouse() end)\n            local function aimNow()\n                local provs, always = _G.AxlAimProviders, _G.AxlAimAlways\n                if provs and always then\n                    for i = 1, #provs do\n                        local p = provs[i]\n                        if always[p] then\n                            local ok, a = pcall(p)\n                            if ok and typeof(a) == \"Vector3\" then return a end\n                        end\n                    end\n                end\n                return _G.AxlAimPoint\n            end\n            local oldIdx\n            local idxFn = _newcclosure(function(self, k)\n                if k ~= \"Hit\" or not MOUSE or not rawequal(self, MOUSE) then\n                    return oldIdx(self, k)\n                end\n                local v = oldIdx(self, k)\n                if typeof(v) ~= \"CFrame\" then return v end\n                if isOwnCall() then return v end\n                local ch = lp.Character\n                local root = ch and ch.PrimaryPart\n                local cam = workspace.CurrentCamera\n                if not root or not cam then return v end\n                if (v.Position - cam.CFrame.Position).Magnitude > 8 then return v end\n                if not ch:FindFirstChildOfClass(\"Tool\") then return v end\n                local isF = genv.AxlIsFarming\n                if genv.OnFarm and type(isF) == \"function\" and isF() then return v end\n                local aim = aimNow()\n                if typeof(aim) ~= \"Vector3\" then return v end\n                local look = cam.CFrame.LookVector\n                local flat = Vector3.new(look.X, 0, look.Z)\n                if flat.Magnitude < 0.05 then return v end\n                return CFrame.new(aim, aim + flat.Unit)\n            end)\n            oldIdx = installIndexHook(idxFn)\n        end\n    "
+  local F = "        local lp = game:GetService(\"Players\").LocalPlayer\n        local RunService = game:GetService(\"RunService\")\n        local genv = (getgenv and getgenv()) or _G\n        local function isSkillRemote(self)\n            local ok, r = pcall(function()\n                local parent = self.Parent\n                if not parent then return false end\n                local pc = parent.ClassName\n                local ch = lp.Character\n                return pc == \"Tool\" or pc == \"Humanoid\" or (ch ~= nil and parent == ch)\n            end)\n            return ok and r or false\n        end\n        local scriptInput = {\n            SendKeyEvent = true,\n            SendMouseButtonEvent = true,\n            Button1Down = true,\n            Button1Up = true,\n            ClickButton1 = true,\n            Activate = true,\n        }\n        local FACE_TIME = 0.6\n        local function lockFacing(aim)\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return nil end\n            local pos = hrp.Position\n            local flat = Vector3.new(aim.X - pos.X, 0, aim.Z - pos.Z)\n            if flat.Magnitude < 0.5 then return hrp end\n            local dir = flat.Unit\n            hrp.CFrame = CFrame.new(pos, pos + dir)\n            _G.RegisFaceDir = dir\n            _G.RegisFaceUntil = tick() + FACE_TIME\n            return hrp\n        end\n        pcall(function() RunService:UnbindFromRenderStep(\"RegisFaceAim\") end)\n        RunService:BindToRenderStep(\"RegisFaceAim\", Enum.RenderPriority.Last.Value, function()\n            local untilAt = _G.RegisFaceUntil\n            local dir = _G.RegisFaceDir\n            if not untilAt or not dir or tick() > untilAt then return end\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return end\n            local lv = hrp.CFrame.LookVector\n            if lv.X * dir.X + lv.Y * dir.Y + lv.Z * dir.Z < 0.9995 then\n                local pos = hrp.Position\n                hrp.CFrame = CFrame.new(pos, pos + dir)\n                hrp.AssemblyAngularVelocity = Vector3.zero\n            end\n        end)\n        local function dot2(a, b)\n            return a.X * b.X + a.Z * b.Z\n        end\n        local function flatDir(v)\n            local f = Vector3.new(v.X, 0, v.Z)\n            if f.Magnitude < 0.05 then return nil end\n            return f.Unit\n        end\n        local function fixSkillArgs(packed)\n            local char = lp.Character\n            local root = char and char.PrimaryPart\n            local cam = workspace.CurrentCamera\n            if not root or not cam then return false, nil end\n            local cp = cam.CFrame.Position\n            local rp = root.Position\n            local cl = cam.CFrame.LookVector\n            local fw = flatDir(cl)\n            if not fw then return false, nil end\n            local aimPt = _G.RegisAimPoint or (rp + fw * 60)\n            local toCam = flatDir(cp - rp)\n            local changed, faceDir = false, nil\n            for i = 1, packed.n do\n                local a = packed[i]\n                local ta = typeof(a)\n                if ta == \"Vector3\" then\n                    if a.Magnitude >= 1.5 then\n                        if (a - cp).Magnitude < 8 then\n                            packed[i] = aimPt\n                            changed = true\n                            a = aimPt\n                        end\n                        faceDir = faceDir or flatDir(a - rp)\n                    else\n                        local fd = flatDir(a)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            local nd = aimPt - rp\n                            if nd.Magnitude > 0.1 then\n                                packed[i] = nd.Unit\n                                changed = true\n                                fd = flatDir(nd)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                elseif ta == \"CFrame\" then\n                    local p = a.Position\n                    if (p - rp).Magnitude > 6 then\n                        if (p - cp).Magnitude < 8 then\n                            packed[i] = CFrame.new(aimPt) * (a - p)\n                            changed = true\n                            p = aimPt\n                        end\n                        faceDir = faceDir or flatDir(p - rp)\n                    else\n                        local fd = flatDir(a.LookVector)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            if (aimPt - p).Magnitude > 0.1 then\n                                packed[i] = CFrame.lookAt(p, aimPt)\n                                changed = true\n                                fd = flatDir(aimPt - p)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                end\n            end\n            return changed, faceDir\n        end\n        local old\n        old = hookmetamethod(game, \"__namecall\", newcclosure(function(self, ...)\n            local method = getnamecallmethod()\n            if method == \"InvokeServer\" and genv.RegisMoveGuard then\n                local a1 = ...\n                if typeof(a1) == \"string\" and #a1 == 1 then\n                    pcall(function()\n                        if not isSkillRemote(self) then return end\n                        _G.RegisLastSkillAt = tick()\n                    end)\n                end\n            end\n            if scriptInput[method] and checkcaller and checkcaller() then\n                _G.RegisPressAt = tick()\n            end\n            if method == \"Destroy\" and tostring(self) == \"PlayerGui\" then\n                return\n            end\n            if method == \"Emit\" and self:IsA(\"ParticleEmitter\") then\n                if setnamecallmethod then setnamecallmethod(method) end\n                return old(self, 1)\n            end\n            if method == \"FireServer\" or method == \"InvokeServer\" then\n                local providers = _G.RegisAimProviders\n                local firstArg = ...\n                if providers and typeof(firstArg) == \"Vector3\" then\n                    local magnitude = firstArg.Magnitude\n                    local isDirection = magnitude > 0.5 and magnitude < 1.5\n                    local ownCall = checkcaller and checkcaller()\n                    if isDirection and ownCall then\n                        return old(self, ...)\n                    end\n                    local fromScript = true\n                    if checkcaller then\n                        fromScript = ownCall or (tick() - (_G.RegisPressAt or 0)) < 1\n                    end\n                    local always = _G.RegisAimAlways\n                    local aim = nil\n                    for index = 1, #providers do\n                        local provider = providers[index]\n                        if fromScript or (always and always[provider]) then\n                            aim = provider()\n                            if aim then\n                                break\n                            end\n                        end\n                    end\n                    if aim then\n                        local args = table.pack(...)\n                        local hrp = lockFacing(aim)\n                        if isDirection then\n                            if hrp then\n                                local delta = aim - hrp.Position\n                                if delta.Magnitude > 0.1 then\n                                    args[1] = delta.Unit\n                                end\n                            end\n                        else\n                            args[1] = aim\n                        end\n                        if setnamecallmethod then setnamecallmethod(method) end\n                        return old(self, table.unpack(args, 1, args.n))\n                    end\n                end\n            end\n            if (method == \"FireServer\" or method == \"InvokeServer\") then\n                local manual = not (checkcaller and checkcaller()) and (tick() - (_G.RegisPressAt or 0)) >= 1\n                if manual then\n                    local parent = self.Parent\n                    local pc = parent and parent.ClassName\n                    local ch = lp.Character\n                    if pc == \"Tool\" or pc == \"Humanoid\" or (parent ~= nil and parent == ch) then\n                        local packed = table.pack(...)\n                        local changed, faceDir = fixSkillArgs(packed)\n                        if changed and genv.RegisMoveGuard then _G.RegisLastSkillAt = tick() end\n                        if genv.RegisSkillDebug then\n                            pcall(warn, \"[Regis Skill] \" .. self:GetFullName() .. \" changed=\" .. tostring(changed) .. \" face=\" .. tostring(faceDir ~= nil))\n                        end\n                        -- RegisFaceAlways = true restores the old always-lock behavior\n                        if faceDir and (changed or genv.RegisFaceAlways) then\n                            local root = ch and ch.PrimaryPart\n                            if root then lockFacing(root.Position + faceDir * 50) end\n                        end\n                        if changed then\n                            if setnamecallmethod then setnamecallmethod(method) end\n                            return old(self, table.unpack(packed, 1, packed.n))\n                        end\n                    end\n                end\n            end\n            if setnamecallmethod then setnamecallmethod(method) end\n            return old(self, ...)\n        end))\n        genv.RegisNamecallHooked = true\n    "
+  local e = "        local lp = game:GetService(\"Players\").LocalPlayer\n        local RunService = game:GetService(\"RunService\")\n        local genv = (getgenv and getgenv()) or _G\n        local function pick(...)\n            for i = 1, select(\"#\", ...) do\n                local f = select(i, ...)\n                if type(f) == \"function\" then return f end\n            end\n        end\n        local _newcclosure = pick(newcclosure, genv.newcclosure) or function(f) return f end\n        local _getnc = pick(getnamecallmethod, get_namecall_method, genv.getnamecallmethod)\n        local _setnc = pick(setnamecallmethod, set_namecall_method, genv.setnamecallmethod) or function() end\n        local _checkcaller = pick(checkcaller, genv.checkcaller)\n        local _getid = pick(getthreadidentity, getidentity, getthreadcontext, get_thread_identity, genv.getthreadidentity)\n        local function isOwnCall()\n            if _checkcaller then\n                local ok, r = pcall(_checkcaller)\n                if ok then return r == true end\n            end\n            if _getid then\n                local ok, id = pcall(_getid)\n                if ok and type(id) == \"number\" then return id > 2 end\n            end\n            return false\n        end\n        local HAS_CALLER_INFO = (_checkcaller ~= nil) or (_getid ~= nil)\n        local function installNamecallHook(fn)\n            local hm = pick(hookmetamethod, genv.hookmetamethod)\n            if hm then\n                local ok, old = pcall(hm, game, \"__namecall\", fn)\n                if ok and old then return old end\n            end\n            local grm = pick(getrawmetatable, genv.getrawmetatable)\n            if not grm then return nil end\n            local mt = grm(game)\n            local orig = rawget(mt, \"__namecall\")\n            if type(orig) ~= \"function\" then return nil end\n            local hf = pick(hookfunction, replaceclosure, genv.hookfunction)\n            if hf then\n                local ok, old = pcall(hf, orig, fn)\n                if ok and old then return old end\n            end\n            local ro = pick(setreadonly, genv.setreadonly)\n            local mw = pick(make_writeable, genv.make_writeable)\n            if ro then pcall(ro, mt, false) elseif mw then pcall(mw, mt) end\n            local okSet = pcall(function() mt.__namecall = fn end)\n            if okSet and rawget(mt, \"__namecall\") == fn then\n                if ro then pcall(ro, mt, true) end\n                return orig\n            end\n            return nil\n        end\n        local function installIndexHook(fn)\n            local hm = pick(hookmetamethod, genv.hookmetamethod)\n            if hm then\n                local ok, old = pcall(hm, game, \"__index\", fn)\n                if ok and old then return old end\n            end\n            local grm = pick(getrawmetatable, genv.getrawmetatable)\n            if not grm then return nil end\n            local orig = rawget(grm(game), \"__index\")\n            if type(orig) ~= \"function\" then return nil end\n            local hf = pick(hookfunction, replaceclosure, genv.hookfunction)\n            if hf then\n                local ok, old = pcall(hf, orig, fn)\n                if ok and old then return old end\n            end\n            return nil\n        end\n        local scriptInput = {\n            SendKeyEvent = true,\n            SendMouseButtonEvent = true,\n            Button1Down = true,\n            Button1Up = true,\n            ClickButton1 = true,\n            Activate = true,\n        }\n        local FACE_TIME = 0.6\n        local function lockFacing(aim)\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return nil end\n            local pos = hrp.Position\n            local flat = Vector3.new(aim.X - pos.X, 0, aim.Z - pos.Z)\n            if flat.Magnitude < 0.5 then return hrp end\n            local dir = flat.Unit\n            hrp.CFrame = CFrame.new(pos, pos + dir)\n            _G.RegisFaceDir = dir\n            _G.RegisFaceUntil = tick() + FACE_TIME\n            return hrp\n        end\n        pcall(function() RunService:UnbindFromRenderStep(\"RegisFaceAim\") end)\n        RunService:BindToRenderStep(\"RegisFaceAim\", Enum.RenderPriority.Last.Value, function()\n            local untilAt = _G.RegisFaceUntil\n            local dir = _G.RegisFaceDir\n            if not untilAt or not dir or tick() > untilAt then return end\n            local char = lp.Character\n            local hrp = char and char.PrimaryPart\n            if not hrp then return end\n            local lv = hrp.CFrame.LookVector\n            if lv.X * dir.X + lv.Y * dir.Y + lv.Z * dir.Z < 0.9995 then\n                local pos = hrp.Position\n                hrp.CFrame = CFrame.new(pos, pos + dir)\n                hrp.AssemblyAngularVelocity = Vector3.zero\n            end\n        end)\n        local function isSkillRemote(self)\n            local ok, r = pcall(function()\n                local parent = self.Parent\n                if not parent then return false end\n                local pc = parent.ClassName\n                local ch = lp.Character\n                return pc == \"Tool\" or pc == \"Humanoid\" or (ch ~= nil and parent == ch)\n            end)\n            return ok and r or false\n        end\n        local function dot2(a, b)\n            return a.X * b.X + a.Z * b.Z\n        end\n        local function flatDir(v)\n            local f = Vector3.new(v.X, 0, v.Z)\n            if f.Magnitude < 0.05 then return nil end\n            return f.Unit\n        end\n        local function fixSkillArgs(packed)\n            local char = lp.Character\n            local root = char and char.PrimaryPart\n            local cam = workspace.CurrentCamera\n            if not root or not cam then return false, nil end\n            local cp = cam.CFrame.Position\n            local rp = root.Position\n            local cl = cam.CFrame.LookVector\n            local fw = flatDir(cl)\n            if not fw then return false, nil end\n            local aimPt = _G.RegisAimPoint or (rp + fw * 60)\n            local toCam = flatDir(cp - rp)\n            local changed, faceDir = false, nil\n            for i = 1, packed.n do\n                local a = packed[i]\n                local ta = typeof(a)\n                if ta == \"Vector3\" then\n                    if a.Magnitude >= 1.5 then\n                        if (a - cp).Magnitude < 8 then\n                            packed[i] = aimPt\n                            changed = true\n                            a = aimPt\n                        end\n                        faceDir = faceDir or flatDir(a - rp)\n                    else\n                        local fd = flatDir(a)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            local nd = aimPt - rp\n                            if nd.Magnitude > 0.1 then\n                                packed[i] = nd.Unit\n                                changed = true\n                                fd = flatDir(nd)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                elseif ta == \"CFrame\" then\n                    local p = a.Position\n                    if (p - rp).Magnitude > 6 then\n                        if (p - cp).Magnitude < 8 then\n                            packed[i] = CFrame.new(aimPt) * (a - p)\n                            changed = true\n                            p = aimPt\n                        end\n                        faceDir = faceDir or flatDir(p - rp)\n                    else\n                        local fd = flatDir(a.LookVector)\n                        if fd and toCam and dot2(fd, toCam) > 0.99 then\n                            if (aimPt - p).Magnitude > 0.1 then\n                                packed[i] = CFrame.lookAt(p, aimPt)\n                                changed = true\n                                fd = flatDir(aimPt - p)\n                            end\n                        end\n                        faceDir = faceDir or fd\n                    end\n                end\n            end\n            return changed, faceDir\n        end\n        local old\n        local hookFn = _newcclosure(function(self, ...)\n            local method = _getnc and _getnc() or \"\"\n            if method == \"InvokeServer\" then\n                local a1 = ...\n                if typeof(a1) == \"string\" and #a1 == 1 and isSkillRemote(self) then\n                    _G.RegisLastSkillAt = tick()\n                end\n            end\n            if scriptInput[method] and isOwnCall() then\n                _G.RegisPressAt = tick()\n            end\n            if method == \"Destroy\" and tostring(self) == \"PlayerGui\" then\n                return\n            end\n            if method == \"Emit\" and self.ClassName == \"ParticleEmitter\" then\n                _setnc(method)\n                return old(self, 1)\n            end\n            if method == \"FireServer\" or method == \"InvokeServer\" then\n                local providers = _G.RegisAimProviders\n                local firstArg = ...\n                if providers and typeof(firstArg) == \"Vector3\" then\n                    local magnitude = firstArg.Magnitude\n                    local isDirection = magnitude > 0.5 and magnitude < 1.5\n                    local ownCall = isOwnCall()\n                    if isDirection and ownCall then\n                        _setnc(method)\n                        return old(self, ...)\n                    end\n                    local fromScript = true\n                    if HAS_CALLER_INFO then\n                        fromScript = ownCall or (tick() - (_G.RegisPressAt or 0)) < 1\n                    end\n                    local always = _G.RegisAimAlways\n                    local aim = nil\n                    for index = 1, #providers do\n                        local provider = providers[index]\n                        if fromScript or (always and always[provider]) then\n                            aim = provider()\n                            if aim then\n                                break\n                            end\n                        end\n                    end\n                    if aim then\n                        local args = table.pack(...)\n                        local hrp = lockFacing(aim)\n                        if isDirection then\n                            if hrp then\n                                local delta = aim - hrp.Position\n                                if delta.Magnitude > 0.1 then\n                                    args[1] = delta.Unit\n                                end\n                            end\n                        else\n                            args[1] = aim\n                        end\n                        _setnc(method)\n                        return old(self, table.unpack(args, 1, args.n))\n                    end\n                end\n            end\n            if (method == \"FireServer\" or method == \"InvokeServer\") then\n                local manual = not isOwnCall() and (tick() - (_G.RegisPressAt or 0)) >= 1\n                if manual then\n                    local parent = self.Parent\n                    local pc = parent and parent.ClassName\n                    local ch = lp.Character\n                    if pc == \"Tool\" or pc == \"Humanoid\" or (parent ~= nil and parent == ch) then\n                        local packed = table.pack(...)\n                        local changed, faceDir = fixSkillArgs(packed)\n                        if changed then _G.RegisLastSkillAt = tick() end\n                        if genv.RegisSkillDebug then\n                            pcall(warn, \"[Regis Skill] \" .. self:GetFullName() .. \" changed=\" .. tostring(changed) .. \" face=\" .. tostring(faceDir ~= nil))\n                        end\n                        -- RegisFaceAlways = true restores the old always-lock behavior\n                        if faceDir and (changed or genv.RegisFaceAlways) then\n                            local root = ch and ch.PrimaryPart\n                            if root then lockFacing(root.Position + faceDir * 50) end\n                        end\n                        if changed then\n                            _setnc(method)\n                            return old(self, table.unpack(packed, 1, packed.n))\n                        end\n                    end\n                end\n            end\n            _setnc(method)\n            return old(self, ...)\n        end)\n        old = installNamecallHook(hookFn)\n        if not old then\n            error(\"nenhum metodo de hook __namecall disponivel neste executor\")\n        end\n        genv.RegisNamecallHooked = true\n        do\n            local okM, MOUSE = pcall(function() return lp:GetMouse() end)\n            local function aimNow()\n                local provs, always = _G.RegisAimProviders, _G.RegisAimAlways\n                if provs and always then\n                    for i = 1, #provs do\n                        local p = provs[i]\n                        if always[p] then\n                            local ok, a = pcall(p)\n                            if ok and typeof(a) == \"Vector3\" then return a end\n                        end\n                    end\n                end\n                return _G.RegisAimPoint\n            end\n            local oldIdx\n            local idxFn = _newcclosure(function(self, k)\n                if k ~= \"Hit\" or not MOUSE or not rawequal(self, MOUSE) then\n                    return oldIdx(self, k)\n                end\n                local v = oldIdx(self, k)\n                if typeof(v) ~= \"CFrame\" then return v end\n                if isOwnCall() then return v end\n                local ch = lp.Character\n                local root = ch and ch.PrimaryPart\n                local cam = workspace.CurrentCamera\n                if not root or not cam then return v end\n                if (v.Position - cam.CFrame.Position).Magnitude > 8 then return v end\n                if not ch:FindFirstChildOfClass(\"Tool\") then return v end\n                local isF = genv.RegisIsFarming\n                if genv.OnFarm and type(isF) == \"function\" and isF() then return v end\n                local aim = aimNow()\n                if typeof(aim) ~= \"Vector3\" then return v end\n                local look = cam.CFrame.LookVector\n                local flat = Vector3.new(look.X, 0, look.Z)\n                if flat.Magnitude < 0.05 then return v end\n                return CFrame.new(aim, aim + flat.Unit)\n            end)\n            oldIdx = installIndexHook(idxFn)\n        end\n    "
   pcall(function()
-    (assert(loadstring((getgenv())["AxlSkillNew"] and e or F)))()
+    (assert(loadstring((getgenv())["RegisSkillNew"] and e or F)))()
   end)
-  if not (getgenv())["AxlNamecallHooked"] then
+  if not (getgenv())["RegisNamecallHooked"] then
     pcall(function()
       (assert(loadstring("                local OldNamecall\n                OldNamecall = hookmetamethod(game, \"__namecall\", newcclosure(function(Self, ...)\n                    local Method = getnamecallmethod()\n                    if Method == \"Destroy\" then\n                        if tostring(Self) == \"PlayerGui\" then\n                            return warn(\"Override PlayerGui:\", Method)\n                        end\n                    elseif Method == \"Emit\" and Self:IsA(\"ParticleEmitter\") then\n                        return OldNamecall(Self, 1)\n                    end\n                    return OldNamecall(Self, ...)\n                end))\n            ")))()
     end)
@@ -267,7 +267,7 @@ local U = string["format"]("%.0f", w)
 local i = U == "2753915549" or U == "85211729168715"
 local d = U == "4442272183" or U == "79091703265657"
 local n = U == "7449423635" or U == "100117331123089"
-_G["AxlGravityBusy"] = false
+_G["RegisGravityBusy"] = false
 _G["RaceClickAutov3"] = false
 _G["RaceClickAutov4"] = false
 _G["OtherAutoAttack"] = true
@@ -275,7 +275,7 @@ _G["OtherDoubleAttack"] = false
 _G["DamageAura"] = false
 _G["SelectWeapon"] = "Melee"
 _G["UseDragonstorm"] = false
-_G["AxlDropDragonstorm"] = function()
+_G["RegisDropDragonstorm"] = function()
   if b and (b["Options"]["UseDragonstorm"] and b["Options"]["UseDragonstorm"]["Value"]) then
     return
   end
@@ -444,9 +444,9 @@ end;
 local D6 = (getgenv())["TweenManager"]
 local y6 = nil
 local Y6 = true;
-(getgenv())["AxlIsFarming"] = nil
+(getgenv())["RegisIsFarming"] = nil
 local function M6(v)
-  local F = _G["AxlTriggerBusy"]
+  local F = _G["RegisTriggerBusy"]
   return F ~= nil and F[v] == true
 end
 local function G6(v)
@@ -540,7 +540,7 @@ local function G6(v)
   if _G["AutoRaceRun"] then
     return true
   end
-  if _G["AxlV4Run"] then
+  if _G["RegisV4Run"] then
     return true
   end
   return false
@@ -583,7 +583,7 @@ local function Z6()
 end
 do
   local function l()
-    return _G["AxlFastTween"] and - 753420 + (753770) or - 27486 + 27656
+    return _G["RegisFastTween"] and - 753420 + (753770) or - 27486 + 27656
   end
   local a = 551945 - 549445
   local O = - 643911 + 643921
@@ -727,7 +727,7 @@ do
         if tick() < (v["FreezeUntil"] or - 286359 - (- 286359)) then
           return nil
         end
-        if _G["AxlGravityBusy"] then
+        if _G["RegisGravityBusy"] then
           return nil
         end
         local M = v["currentTween"]
@@ -767,7 +767,7 @@ do
       end
       local y, Y
       local M = {};
-      (getgenv())["AxlConn"](F["Heartbeat"], LPH_NO_VIRTUALIZE(function(F)
+      (getgenv())["RegisConn"](F["Heartbeat"], LPH_NO_VIRTUALIZE(function(F)
         local e, G, j = v["currentTween"], v["currentPart"], v["meta"]
         if not e or not G or not G["Parent"] or not j then
           y, Y = nil, nil
@@ -868,7 +868,7 @@ do
     end
     do
       local F, e = {}, {};
-      (getgenv())["AxlIsUnlocked"] = function(D)
+      (getgenv())["RegisIsUnlocked"] = function(D)
         if F[D] then
           return true
         end
@@ -885,7 +885,7 @@ do
         return F[D] == true
       end
       local D, Y = false, - 138918 - (- 138918);
-      (getgenv())["AxlTikiKilled"] = function()
+      (getgenv())["RegisTikiKilled"] = function()
         if D then
           return true
         end
@@ -1244,7 +1244,7 @@ do
           c["arrivedAt"] = nil
           return false
         end
-        if not (getgenv())["AxlIsUnlocked"]("FlamingoAccess") then
+        if not (getgenv())["RegisIsUnlocked"]("FlamingoAccess") then
           return false
         end
         local j = e(y)
@@ -1382,10 +1382,10 @@ do
         end
         local e = F["Castle>" .. v]["need"]
         if e == "indra" then
-          return (getgenv())["AxlIsUnlocked"]("DefeatedIndraTrueForm")
+          return (getgenv())["RegisIsUnlocked"]("DefeatedIndraTrueForm")
         end
         if e == "tiki" then
-          return (getgenv())["AxlTikiKilled"]()
+          return (getgenv())["RegisTikiKilled"]()
         end
         return true
       end
@@ -1422,8 +1422,8 @@ do
         end
         return e
       end;
-      (getgenv())["AxlSubmarineDest"] = function(v)
-        if not n or _G["AxlSubmergedTp"] == false or not (getgenv())["AxlTikiKilled"]() then
+      (getgenv())["RegisSubmarineDest"] = function(v)
+        if not n or _G["RegisSubmergedTp"] == false or not (getgenv())["RegisTikiKilled"]() then
           return nil
         end
         local F = B(v, true)
@@ -1610,7 +1610,7 @@ do
         end
         local G = e["Position"]
         local j
-        local Z = (getgenv())["AxlSubmarineDest"](M)
+        local Z = (getgenv())["RegisSubmarineDest"](M)
         if Z then
           if B(G, false) == Z then
             return false
@@ -1634,10 +1634,10 @@ do
         end
         for v, e in D(j) do
           local D = F[e]["need"]
-          if D == "indra" and not (getgenv())["AxlIsUnlocked"]("DefeatedIndraTrueForm") then
+          if D == "indra" and not (getgenv())["RegisIsUnlocked"]("DefeatedIndraTrueForm") then
             return false
           end
-          if D == "tiki" and not (getgenv())["AxlTikiKilled"]() then
+          if D == "tiki" and not (getgenv())["RegisTikiKilled"]() then
             return false
           end
         end
@@ -1679,8 +1679,8 @@ do
       "Mirage_Find";
       "AutoPullLever"
     };
-    (getgenv())["AxlRouteStep"] = function(F, e)
-      if (getgenv())["AxlRouteGates"] == false then
+    (getgenv())["RegisRouteStep"] = function(F, e)
+      if (getgenv())["RegisRouteGates"] == false then
         return false
       end
       for v, F in D(B) do
@@ -1778,9 +1778,9 @@ do
     end
     return Z
   end;
-  (getgenv())["AxlConn"](A["LocalPlayer"]["CharacterAdded"], function()
+  (getgenv())["RegisConn"](A["LocalPlayer"]["CharacterAdded"], function()
     q["busy"] = false
-    _G["AxlGravityBusy"] = false
+    _G["RegisGravityBusy"] = false
   end)
   function q.recent()
     return q["lastArrived"] ~= nil and y() - q["lastArrived"] <= q["config"]["recentWindow"]
@@ -1793,7 +1793,7 @@ do
     q["coolingSince"] = nil
     q["coolingMax"] = nil
   end;
-  (getgenv())["AxlGravityReset"] = q["reset"]
+  (getgenv())["RegisGravityReset"] = q["reset"]
   function q.tool()
     local v = A["LocalPlayer"]
     local function F(v)
@@ -1827,8 +1827,8 @@ do
     end
     return nil, false
   end;
-  (getgenv())["AxlGravityTool"] = q["tool"];
-  (getgenv())["AxlGravityPending"] = function()
+  (getgenv())["RegisGravityTool"] = q["tool"];
+  (getgenv())["RegisGravityPending"] = function()
     return q["busy"] or y() < q["retryAt"] or q["coolingSince"] ~= nil
   end
   q["config"]["minMastery"] = 788394 + - 788344
@@ -1849,8 +1849,8 @@ do
     end
     return nil
   end;
-  (getgenv())["AxlGravityMastery"] = q["mastery"];
-  (getgenv())["AxlGravityMinMastery"] = q["config"]["minMastery"]
+  (getgenv())["RegisGravityMastery"] = q["mastery"];
+  (getgenv())["RegisGravityMinMastery"] = q["config"]["minMastery"]
   function q.remote(v)
     for v, F in D(v:GetChildren()) do
       if F:IsA("RemoteFunction") and string["len"](F["Name"]) == 741993 - 741993 then
@@ -1925,13 +1925,13 @@ do
   end
   function q.teleport(e, Y, M)
     local G = q["config"]
-    if not _G["AxlGravityTp"] then
+    if not _G["RegisGravityTp"] then
       return false
     end
     if q["busy"] then
       if y() - (q["busySince"] or - 622812 - (- 622812)) > 228237 + - 228192 then
         q["busy"] = false
-        _G["AxlGravityBusy"] = false
+        _G["RegisGravityBusy"] = false
       else
         return true
       end
@@ -1939,7 +1939,7 @@ do
     if y() < q["blockedUntil"] or Y < G["minDistance"] then
       return false
     end
-    local j = _G["Mirage_Tp"] and (_G["AxlMirageUp"] and _G["AxlMirageUp"]()) or _G["Kitsune_Tp"] and (_G["AxlKitsuneTpBusy"] and _G["AxlKitsuneTpBusy"]())
+    local j = _G["Mirage_Tp"] and (_G["RegisMirageUp"] and _G["RegisMirageUp"]()) or _G["Kitsune_Tp"] and (_G["RegisKitsuneTpBusy"] and _G["RegisKitsuneTpBusy"]())
     for v, F in D(G["tweenOnlyFlags"]) do
       if _G[F] and not (j and (F == "Mirage_Tp" or F == "Kitsune_Tp" or F == "Kitsune_Find")) then
         return false
@@ -1969,7 +1969,7 @@ do
       end
       if not q["coolingSince"] then
         q["coolingSince"] = v
-        q["coolingMax"] = _G["AxlPriorityHolder"] and - 728499 - (- 728559) or q["recent"]() and G["returnWait"] or G["cooldownMaxWait"]
+        q["coolingMax"] = _G["RegisPriorityHolder"] and - 728499 - (- 728559) or q["recent"]() and G["returnWait"] or G["cooldownMaxWait"]
       end
       q["coolingSeen"] = v
       local F = q["coolingMax"] or G["cooldownMaxWait"]
@@ -1985,7 +1985,7 @@ do
     q["coolingSince"] = nil
     q["busy"] = true
     q["busySince"] = y()
-    _G["AxlGravityBusy"] = true
+    _G["RegisGravityBusy"] = true
     local m, f = false, nil
     local E = false
     local X = false
@@ -2108,7 +2108,7 @@ do
       end)
     end
     q["busy"] = false
-    _G["AxlGravityBusy"] = false
+    _G["RegisGravityBusy"] = false
     if not B then
       f = "error: " .. H(N)
     end
@@ -2234,7 +2234,7 @@ do
     local e = v:FindFirstChild("Backpack")
     return F and F:FindFirstChild("Portal-Portal") or e and e:FindFirstChild("Portal-Portal")
   end;
-  (getgenv())["AxlPortalTool"] = q["portal"]["tool"]
+  (getgenv())["RegisPortalTool"] = q["portal"]["tool"]
   q["portal"]["state"] = function(v, e)
     local D = A["LocalPlayer"]
     local y = D:FindFirstChild("Data")
@@ -2313,7 +2313,7 @@ do
     return m
   end
   q["portal"]["active"] = function(v, F)
-    return _G["AxlPortalTp"] == true and (G6() and (v["Parent"] ~= nil and F["Health"] > - 58946 - (- 58946)))
+    return _G["RegisPortalTp"] == true and (G6() and (v["Parent"] ~= nil and F["Health"] > - 58946 - (- 58946)))
   end
   q["portal"]["fail"] = function()
     local v = q["portal"]
@@ -2338,7 +2338,7 @@ do
         Z[# Z + (1)] = v
       end
     end
-    local T = (getgenv())["AxlConn"]((game:GetService("RunService"))["Heartbeat"], LPH_NO_VIRTUALIZE(function()
+    local T = (getgenv())["RegisConn"]((game:GetService("RunService"))["Heartbeat"], LPH_NO_VIRTUALIZE(function()
       if not G["Parent"] or F["returned"] then
         return
       end
@@ -2448,7 +2448,7 @@ do
       end
       G = G - (1)
     end
-    if not _G["AxlPortalTp"] then
+    if not _G["RegisPortalTp"] then
       return nil
     end
     local j = F["Position"]
@@ -2472,7 +2472,7 @@ do
   end
   q["portal"]["teleport"] = function(e, Y)
     local H = q["portal"]
-    if not _G["AxlPortalTp"] or y() < H["blockedUntil"] then
+    if not _G["RegisPortalTp"] or y() < H["blockedUntil"] then
       return false
     end
     if G(getconnections) ~= "function" then
@@ -2523,7 +2523,7 @@ do
     end
     q["busy"] = true
     q["busySince"] = y()
-    _G["AxlGravityBusy"] = true
+    _G["RegisGravityBusy"] = true
     local p = T:FindFirstChildOfClass("Tool")
     local J = true
     local A = nil
@@ -2631,7 +2631,7 @@ do
       end
     end)
     q["busy"] = false
-    _G["AxlGravityBusy"] = false
+    _G["RegisGravityBusy"] = false
     if not B then
       H["pending"] = nil
       H["blockedUntil"] = y() + H["failCooldown"]
@@ -2641,7 +2641,7 @@ do
   end
   q["mirrorSpot"] = M(- 1990.67, 4532.97, - 14973.67)
   q["mirrorRadius"] = - 457919 + 459919
-  _G["AxlMirrorSpot"] = q["mirrorSpot"]
+  _G["RegisMirrorSpot"] = q["mirrorSpot"]
   function q.inMirror(v)
     return n and (v - q["mirrorSpot"])["Magnitude"] <= q["mirrorRadius"]
   end
@@ -2697,10 +2697,10 @@ do
     return true
   end
   _tp = function(D)
-    if _G["AxlDodging"] or not G6() then
+    if _G["RegisDodging"] or not G6() then
       return
     end
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return
     end
     local Y = A["LocalPlayer"]
@@ -2729,7 +2729,7 @@ do
       v["Velocity"] = M((883323) + - 883323, 837522 - 837522, - 197817 + 197817)
       v["Parent"] = j
     end
-    if _G["AxlSmoothFollow"] and (H - j["Position"])["Magnitude"] <= (975725) - 975710 then
+    if _G["RegisSmoothFollow"] and (H - j["Position"])["Magnitude"] <= (975725) - 975710 then
       D6["CancelCurrent"]()
       local v = j["CFrame"]
       local F = (a["Position"] - v["Position"])["Magnitude"]
@@ -2773,11 +2773,11 @@ do
       local F = e(- 315839.640625 - (- 344445), 14896.541992188, 105.71157073975, .78697288036346, - 3.4913195889885e-08, - 0.61698758602142, - 1.1447073511306e-08, - 209613 - (- 209614), - 7.1187386652127e-08, .61698758602142, 6.3085245471939e-08, .78697288036346)
       local D = (F["Position"] - j["Position"])["Magnitude"]
       if D < - 1048216 + 1048224 then
-        local F = (getgenv())["AxlTempleExit"] or {
+        local F = (getgenv())["RegisTempleExit"] or {
           ["n"] = (522432) - 522432,
           ["at"] = - 198953 + (198953)
         };
-        (getgenv())["AxlTempleExit"] = F
+        (getgenv())["RegisTempleExit"] = F
         if y() - F["at"] >= - 776283 - (- 776285) then
           F["at"] = y()
           F["n"] = F["n"] + (1)
@@ -2805,7 +2805,7 @@ do
       return
     end
     local h = M(11538.599609375, - 2154.7021484375, (- 518911) + 528738.3125)
-    if n and (_G["AxlSubmergedTp"] ~= false and ((H - h)["Magnitude"] <= 585732 - 582732 and (h - j["Position"])["Magnitude"] > - 180464 - (- 183464))) then
+    if n and (_G["RegisSubmergedTp"] ~= false and ((H - h)["Magnitude"] <= 585732 - 582732 and (h - j["Position"])["Magnitude"] > - 180464 - (- 183464))) then
       local v = e(- 16269.4082, 23.9799957, 1371.66235, - 0.999388933, 74329 + (- 74329), - 0.0349550731, - 487486 - (- 487486), - 108773 + 108774, 405346 + - 405346, .0349550731, 466006 + - 466006, - 0.999388933)
       local F = (v["Position"] - j["Position"])["Magnitude"]
       if F < 277770 - 277762 then
@@ -2829,7 +2829,7 @@ do
       local v = e(11427.9189, - 2156.36401, 9726.24023, - 0.929097056, - 7.17796156e-34, .369835705, - 7.17796156e-34, (464902) + - 464901, 1.37611875e-34, - 0.369835705, - 1.37611875e-34, - 0.929097056)
       local D = (v["Position"] - j["Position"])["Magnitude"]
       if D < - 300304 - (- 300312) then
-        local v = (getgenv())["AxlSubmarineDest"] and (getgenv())["AxlSubmarineDest"](H)
+        local v = (getgenv())["RegisSubmarineDest"] and (getgenv())["RegisSubmarineDest"](H)
         if v then
           F(.6)
         end;
@@ -2852,13 +2852,13 @@ do
       end
       return
     end
-    if (getgenv())["AxlRouteStep"] and (getgenv())["AxlRouteStep"](j, H) then
+    if (getgenv())["RegisRouteStep"] and (getgenv())["RegisRouteStep"](j, H) then
       return
     end
     local p = (H - j["Position"])["Magnitude"]
     if p <= - 611420 + 611435 then
       D6["CancelCurrent"]()
-      if _G["AxlSmoothFollow"] then
+      if _G["RegisSmoothFollow"] then
         local v = j["CFrame"]
         local F = (a["Position"] - v["Position"])["Magnitude"]
         if F > .2 then
@@ -2884,7 +2884,7 @@ do
   end
 end
 local function H6(v)
-  if _G["AxlGravityBusy"] then
+  if _G["RegisGravityBusy"] then
     return
   end
   local F = k["Character"]
@@ -2917,7 +2917,7 @@ local function H6(v)
   return false
 end
 local function T6(v)
-  if _G["AxlGravityBusy"] then
+  if _G["RegisGravityBusy"] then
     return
   end
   local e = k["Character"]
@@ -3002,13 +3002,13 @@ local function O6()
     end
   end
 end
-_G["AxlFarmLevelOn"] = function()
+_G["RegisFarmLevelOn"] = function()
   local v = b["Options"]
   return (v["StartFarm"] and (v["StartFarm"]["Value"] and (v["Character"] and v["Character"]["Value"] == "Farm Level"))) and true or false
 end
 do
   local v = nil;
-  (getgenv())["AxlShootAt"] = function(F, e, D)
+  (getgenv())["RegisShootAt"] = function(F, e, D)
     if not F then
       return
     end
@@ -3017,7 +3017,7 @@ do
       if not (y and (y["Parent"] and y["Parent"]:FindFirstChildOfClass("Humanoid"))) then
         if not v or not v["Parent"] then
           local F = Instance["new"]("Part")
-          F["Name"] = "AxlAimPart"
+          F["Name"] = "RegisAimPart"
           F["Anchored"] = true
           F["CanCollide"] = false
           F["CanQuery"] = false
@@ -3030,7 +3030,7 @@ do
         v["Position"] = e
         y = v
       end
-      local Y = (getgenv())["AxlGunShoot"]
+      local Y = (getgenv())["RegisGunShoot"]
       if Y then
         Y(F, y)
         return
@@ -3050,14 +3050,14 @@ do
 end
 local m6 = {}
 m6["__index"] = m6
-_G["AxlAuraOnly"] = function()
+_G["RegisAuraOnly"] = function()
   if _G["DamageAura"] ~= true or Y6 then
     return false
   end
   if G6(false) then
     return false
   end
-  if _G["AxlSeaFighting"] then
+  if _G["RegisSeaFighting"] then
     return false
   end
   if m6["KillAt"] ~= nil and y() - m6["KillAt"] <= 765927 + - 765925.5 then
@@ -3065,7 +3065,7 @@ _G["AxlAuraOnly"] = function()
   end
   return true
 end
-_G["AxlCombat"] = function()
+_G["RegisCombat"] = function()
   if m6["KillAt"] ~= nil and y() - m6["KillAt"] <= - 841448 + 841449.5 then
     return true
   end
@@ -3100,7 +3100,7 @@ local function E6(v, F)
   return e(v, D)
 end
 local function X6(v)
-  if _G["AxlGravityBusy"] then
+  if _G["RegisGravityBusy"] then
     return
   end
   local F = A["LocalPlayer"]["Character"]
@@ -3143,19 +3143,19 @@ m6["Kill"] = function(F, e, D)
     m6["KillDest"] = E(e) == "CFrame" and e["Position"] or e
     m6["Names"][F["Name"]] = y()
     if _tp then
-      _G["AxlSmoothFollow"] = true
+      _G["RegisSmoothFollow"] = true
       v(_tp, e)
-      _G["AxlSmoothFollow"] = false
+      _G["RegisSmoothFollow"] = false
     end
   end
 end;
-(getgenv())["AxlConn"]((game:GetService("RunService"))["Heartbeat"], function()
+(getgenv())["RegisConn"]((game:GetService("RunService"))["Heartbeat"], function()
   local v = m6["KillAt"]
   if not v or y() - v > .4 then
     return
   end
   local F = m6["KillDest"]
-  if not F or _G["AxlGravityBusy"] then
+  if not F or _G["RegisGravityBusy"] then
     return
   end
   local e = (getgenv())["TweenManager"]
@@ -3191,7 +3191,7 @@ do
     if (getgenv())["AutoMaterial"] or _G["AutoRaid"] or _G["FarmEliteHunt"] then
       return true
     end
-    if _G["AutoBoss"] or _G["FarmAllBoss"] or _G["AutoFarmMob"] or _G["AutoTtk"] or _G["AutoSecondSeaRun"] or _G["AutoSaberRun"] or _G["AutoBartiloRun"] or _G["AutoRaceRun"] or _G["AxlV4Run"] then
+    if _G["AutoBoss"] or _G["FarmAllBoss"] or _G["AutoFarmMob"] or _G["AutoTtk"] or _G["AutoSecondSeaRun"] or _G["AutoSaberRun"] or _G["AutoBartiloRun"] or _G["AutoRaceRun"] or _G["RegisV4Run"] then
       return true
     end
     if _G["AutoRipIndra"] or _G["AutoDarkbeard"] or _G["AutoCursedCaptain"] or _G["AutoHytHallow"] then
@@ -3228,12 +3228,12 @@ do
     if not e or not y then
       return nil
     end
-    if (e["Position"] - y)["Magnitude"] > (_G["AxlArriveRadius"] or D) then
+    if (e["Position"] - y)["Magnitude"] > (_G["RegisArriveRadius"] or D) then
       return nil
     end
     return v
   end
-  _G["AxlFarmGate"] = function()
+  _G["RegisFarmGate"] = function()
     if _G["AutoRaid"] and j() then
       return nil
     end
@@ -3248,12 +3248,12 @@ do
     if not e then
       return false
     end
-    if _G["AxlGateOnlyTarget"] == true then
+    if _G["RegisGateOnlyTarget"] == true then
       return e
     end
     return true
   end
-  _G["AxlGateAllows"] = function(v)
+  _G["RegisGateAllows"] = function(v)
     if not v then
       return false
     end
@@ -3263,26 +3263,26 @@ do
     local F = m6["Names"][v["Name"]]
     return F ~= nil and y() - F <= e
   end;
-  (getgenv())["AxlGateMatch"] = function(v, F)
+  (getgenv())["RegisGateMatch"] = function(v, F)
     if not F then
       return true
     end
     if F == true then
-      return _G["AxlGateAllows"](v)
+      return _G["RegisGateAllows"](v)
     end
     return v == F
   end
-  _G["AxlAttackGate"] = _G["AxlFarmGate"]
-  _G["AxlAttackBlocked"] = function()
-    local F = _G["AxlAttackGate"]
+  _G["RegisAttackGate"] = _G["RegisFarmGate"]
+  _G["RegisAttackBlocked"] = function()
+    local F = _G["RegisAttackGate"]
     if not F then
       return false
     end
     local e, D = v(F)
     return e and D == false
   end;
-  (getgenv())["AxlGateTarget"] = function()
-    local F = _G["AxlAttackGate"]
+  (getgenv())["RegisGateTarget"] = function()
+    local F = _G["RegisAttackGate"]
     if not F then
       return nil
     end
@@ -3299,7 +3299,7 @@ do
     return nil
   end
 end;
-(getgenv())["AxlConn"](k["CharacterAdded"], function(v)
+(getgenv())["RegisConn"](k["CharacterAdded"], function(v)
   v:WaitForChild("HumanoidRootPart", 769588 + - 769583)
   D6["CancelCurrent"]()
   y6 = nil
@@ -3308,7 +3308,7 @@ end)
 Y(function()
   while F(.3) do
     v(function()
-      if G6() or _G["AxlGravityBusy"] then
+      if G6() or _G["RegisGravityBusy"] then
         return
       end
       local v = A["LocalPlayer"]["Character"]
@@ -3338,13 +3338,13 @@ local c6 = b:CreateWindow({
   ["Theme"] = "Darker",
   ["MinimizeKey"] = Enum["KeyCode"]["LeftControl"]
 })
-_G["AxlKeyGuard"] = 801781 + - 801781
+_G["RegisKeyGuard"] = 801781 + - 801781
 local h6
 v(function()
   local v = c6["Minimize"]
   h6 = v
   c6["Minimize"] = function(F, ...)
-    if (_G["AxlKeyGuard"] or 730320 + - 730320) > - 420888 + (420888) then
+    if (_G["RegisKeyGuard"] or 730320 + - 730320) > - 420888 + (420888) then
       return
     end
     return v(F, ...)
@@ -3371,7 +3371,7 @@ do
       end)
       if y then
         for F, y in D(Y) do
-          if y:IsA("ScreenGui") and (y["Name"] ~= "AxlToggleButton" and string["sub"](y["Name"], - 527560 - (- 527561), (974138) + (- 974133)) ~= "Roblox") then
+          if y:IsA("ScreenGui") and (y["Name"] ~= "RegisToggleButton" and string["sub"](y["Name"], - 527560 - (- 527561), (974138) + (- 974133)) ~= "Roblox") then
             local F, Y = v(function()
               local v = - 346413 - (- 346413)
               for F, e in D(y:GetDescendants()) do
@@ -3443,12 +3443,12 @@ do
   if not e then
     e = A["LocalPlayer"]:WaitForChild("PlayerGui")
   end
-  local D = e:FindFirstChild("AxlToggleButton")
+  local D = e:FindFirstChild("RegisToggleButton")
   if D then
     D:Destroy()
   end
   local y = T("ScreenGui")
-  y["Name"] = "AxlToggleButton"
+  y["Name"] = "RegisToggleButton"
   y["ResetOnSpawn"] = false
   y["DisplayOrder"] = 521430 - (520431)
   y["IgnoreGuiInset"] = true
@@ -3534,7 +3534,7 @@ do
     j["BackgroundColor3"] = v:Lerp(Color3["new"](- 332567 + (332568), (- 2454) + 2455, (- 909714) - (- 909715)), .12)
   end
   v(m, b["AccentColor"] or Color3["fromRGB"]((- 152617) - (- 152807), - 1024763 + (1024763), - 213388 - (- 213408)));
-  (getgenv())["AxlAccentHook"] = function(F)
+  (getgenv())["RegisAccentHook"] = function(F)
     if y["Parent"] then
       v(m, F or Color3["fromRGB"](82316 - (82126), - 85246 - (- 85246), - 84872 - (- 84892)))
     end
@@ -3561,7 +3561,7 @@ do
       })):Play()
     end
   end);
-  (getgenv())["AxlConn"](E["InputChanged"], function(v)
+  (getgenv())["RegisConn"](E["InputChanged"], function(v)
     if not c then
       return
     end
@@ -3575,7 +3575,7 @@ do
       end
     end
   end);
-  (getgenv())["AxlConn"](E["InputEnded"], function(v)
+  (getgenv())["RegisConn"](E["InputEnded"], function(v)
     if not c then
       return
     end
@@ -3653,7 +3653,7 @@ local p6 = {
   })
 }
 local J6 = b["Options"]
-_G["AxlPre"] = {}
+_G["RegisPre"] = {}
 do
   local F = {
     ["StartFarm"] = {
@@ -3798,7 +3798,7 @@ do
     end)
     return F and l(e) or nil
   end
-  local y = _G["AxlPre"]
+  local y = _G["RegisPre"]
   y["StartFarm"] = function()
     local v = J6["Character"] and J6["Character"]["Value"]
     if (v == "Farm Bone" or v == "Farm Katakuri" or v == "Farm Tyrant") and not n then
@@ -3807,13 +3807,13 @@ do
   end
   y["AutoSecondSea"] = function()
     local v = e()
-    if v and (v < - 274022 + 274722 and not _G["AxlFarmLevelOn"]()) then
+    if v and (v < - 274022 + 274722 and not _G["RegisFarmLevelOn"]()) then
       return "You need level 700 or more to go to the Second Sea"
     end
   end
   y["AutoBartilo"] = function()
     local v = e()
-    if v and (v < - 665838 - (- 666688) and not _G["AxlFarmLevelOn"]()) then
+    if v and (v < - 665838 - (- 666688) and not _G["RegisFarmLevelOn"]()) then
       return "You need level 850 or more to do the Bartilo quest"
     end
   end
@@ -4048,7 +4048,7 @@ do
   end))
   Y(function()
     local D = e(448.46756, 199.356781, - 441.389252)
-    while (getgenv())["AxlGate"](R, true, "AutoFactory") do
+    while (getgenv())["RegisGate"](R, true, "AutoFactory") do
       if _G["AutoFactory"] then
         v(function()
           local v = f6("Core")
@@ -4097,7 +4097,7 @@ do
       "Sea Soldier",
       "Water Fighter"
     }
-    while (getgenv())["AxlGate"](R, true, "AutoRaidCastle") do
+    while (getgenv())["RegisGate"](R, true, "AutoRaidCastle") do
       if _G["AutoRaidCastle"] then
         v(function()
           local v = k["Character"] and k["Character"]:FindFirstChild("HumanoidRootPart")
@@ -4120,7 +4120,7 @@ do
                 end
               end
             end
-            if not e and (_G["AxlPriorityHolder"] == "Raid Pirate" and (y["Position"] - v["Position"])["Magnitude"] > 546355 + - 546295) then
+            if not e and (_G["RegisPriorityHolder"] == "Raid Pirate" and (y["Position"] - v["Position"])["Magnitude"] > 546355 + - 546295) then
               _tp(y)
             end
           else
@@ -4148,7 +4148,7 @@ do
   end)
   Y(function()
     local F = game:GetService("CollectionService")
-    while (getgenv())["AxlGate"](.2, true, "AutoFarmChest") do
+    while (getgenv())["RegisGate"](.2, true, "AutoFarmChest") do
       if _G["AutoFarmChest"] then
         v(function()
           local v = k["Character"]
@@ -4223,7 +4223,7 @@ do
     end
     return nil
   end
-  _G["AxlBerryDebug"] = function(v)
+  _G["RegisBerryDebug"] = function(v)
     local F = v["Parent"]
     return v["Name"] .. (" / " .. (F and F["Name"] or "?"))
   end
@@ -4244,8 +4244,8 @@ do
       ["anchor"] = e
     }
   end
-  _G["AxlBerryInfo"] = h
-  _G["AxlBerryName"] = c;
+  _G["RegisBerryInfo"] = h
+  _G["RegisBerryName"] = c;
   (p6["Main"]:AddToggle("AutoCollectBerry", {
     ["Title"] = "Auto Collect Berry";
     ["Description"] = "Collects berries",
@@ -4448,7 +4448,7 @@ do
       end)
       return M
     end
-    _G["AxlBerryExists"] = function()
+    _G["RegisBerryExists"] = function()
       for v, F in D(e:GetTagged("BerryBush")) do
         if h(F) then
           return true
@@ -4457,7 +4457,7 @@ do
       return false
     end
     local X, c = false, 41257 + - 41257
-    _G["AxlBerryHasWork"] = function()
+    _G["RegisBerryHasWork"] = function()
       if y() - M < - 703148.5 - (- 703150) then
         return true
       end
@@ -4503,7 +4503,7 @@ do
       until y() >= G
       return nil
     end
-    while (getgenv())["AxlGate"](.1, true, "AutoBerry") do
+    while (getgenv())["RegisGate"](.1, true, "AutoBerry") do
       if _G["AutoBerry"] then
         v(function()
           local v = E()
@@ -4557,7 +4557,7 @@ do
       "Demonic Wisp"
     }
   end;
-  (getgenv())["AxlTargetFarm"] = function(e)
+  (getgenv())["RegisTargetFarm"] = function(e)
     local D = e["default"] * e["scale"]
     local y, M, G = false, false, false
     local function j(F)
@@ -4765,7 +4765,7 @@ do
     end
   end
   p6["Main"]:AddSection("Material Target");
-  (getgenv())["AxlTargetFarm"]({
+  (getgenv())["RegisTargetFarm"]({
     ["tab"] = p6["Main"];
     ["id"] = "MaterialTarget",
     ["title"] = "Farm Until Amount";
@@ -4948,7 +4948,7 @@ do
     end)
     M = a(F, Y) and Y or F[719371 - 719370]
   end
-  _G["AxlRefreshBoss"] = m
+  _G["RegisRefreshBoss"] = m
   p6["Main"]:AddButton({
     ["Title"] = "Refresh Boss List",
     ["Description"] = "Shows only alive bosses",
@@ -5004,7 +5004,7 @@ do
     return _G["AutoBoss"] or _G["FarmAllBoss"]
   end
   Y(function()
-    while (getgenv())["AxlGate"](nil, false, "AutoBoss", "FarmAllBoss") do
+    while (getgenv())["RegisGate"](nil, false, "AutoBoss", "FarmAllBoss") do
       if not f() then
         continue
       end
@@ -5096,7 +5096,7 @@ do
   local J = false
   local A = 9138 + - 9138
   local g = nil
-  j(_G["AxlAimProviders"], function()
+  j(_G["RegisAimProviders"], function()
     return X or _G["SeaAim"]
   end)
   local function B(v)
@@ -5125,12 +5125,12 @@ do
     return e
   end
   local function N(e)
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return
     end
-    _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or 991384 - 991384) + (1)
+    _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or 991384 - 991384) + (1)
     m(.6, function()
-      _G["AxlKeyGuard"] = f((_G["AxlKeyGuard"] or - 793073 - (- 793074)) - (1), - 288806 + 288806)
+      _G["RegisKeyGuard"] = f((_G["RegisKeyGuard"] or - 793073 - (- 793074)) - (1), - 288806 + 288806)
     end)
     v(function()
       E:SendKeyEvent(true, Enum["KeyCode"][e], false, game)
@@ -5139,7 +5139,7 @@ do
     end)
   end
   local function o(v)
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return nil
     end
     local e = k["Character"]
@@ -5367,7 +5367,7 @@ do
         F(.15)
         X = nil
       end
-      local y = (getgenv())["AxlGunShoot"]
+      local y = (getgenv())["RegisGunShoot"]
       if y and (j["Health"] > - 311067 + 311067 and (v["Parent"] and u(G["Position"] + H))) then
         q(G["Position"] + H)
         X = G["Position"]
@@ -5396,7 +5396,7 @@ do
     end
     w(e, v, D)
   end
-  _G["AxlMasteryAttack"] = function(F)
+  _G["RegisMasteryAttack"] = function(F)
     local e = _G["FarmMastery_Dev"] and "Fruit" or _G["FarmMastery_G"] and "Gun" or nil
     if not e or not F or not F:FindFirstChild("HumanoidRootPart") or not F:FindFirstChild("Humanoid") then
       return
@@ -5419,7 +5419,7 @@ do
       w(Y, e, M)
     end)
   end;
-  (getgenv())["AxlConn"]((game:GetService("RunService"))["Heartbeat"], LPH_NO_VIRTUALIZE(function()
+  (getgenv())["RegisConn"]((game:GetService("RunService"))["Heartbeat"], LPH_NO_VIRTUALIZE(function()
     if not L or y() - P > .4 then
       return
     end
@@ -5711,7 +5711,7 @@ do
   end
   local function N(D, y)
     local Y = y[(137344) - (137338)]
-    local M = _G["AxlSubmerged"]
+    local M = _G["RegisSubmerged"]
     if not Y or not M then
       return false
     end
@@ -5738,7 +5738,7 @@ do
     return true
   end
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoFarmMob") do
+    while (getgenv())["RegisGate"](nil, true, "AutoFarmMob") do
       if not _G["AutoFarmMob"] then
         continue
       end
@@ -5747,7 +5747,7 @@ do
         if not v or not M then
           return
         end
-        local D = _G["AxlSubmerged"]
+        local D = _G["RegisSubmerged"]
         local Y = n and (D and D["quests"][M]) or nil
         if Y and N(v, Y) then
           return
@@ -5821,7 +5821,7 @@ do
     end
   end))
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "Tp_MasterA") do
+    while (getgenv())["RegisGate"](nil, true, "Tp_MasterA") do
       if _G["Tp_MasterA"] then
         v(function()
           for v, F in Z(z["NPCs"]:GetChildren()) do
@@ -5877,7 +5877,7 @@ do
     end
   end))
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoRipIndra") do
+    while (getgenv())["RegisGate"](nil, true, "AutoRipIndra") do
       if not _G["AutoRipIndra"] then
         continue
       end
@@ -5913,7 +5913,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](.1, true, "AutoDarkbeard") do
+    while (getgenv())["RegisGate"](.1, true, "AutoDarkbeard") do
       if not _G["AutoDarkbeard"] then
         continue
       end
@@ -5947,7 +5947,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoCursedCaptain") do
+    while (getgenv())["RegisGate"](nil, true, "AutoCursedCaptain") do
       if not _G["AutoCursedCaptain"] then
         continue
       end
@@ -6020,7 +6020,7 @@ do
     end
   end))
   Y(function()
-    while (getgenv())["AxlGate"](R, true, "Auto_Random_Bone") do
+    while (getgenv())["RegisGate"](R, true, "Auto_Random_Bone") do
       if _G["Auto_Random_Bone"] then
         v(function()
           z["Remotes"]["CommF_"]:InvokeServer("Bones", "Buy", - 539231 + (539232), 359353 - 359352)
@@ -6030,7 +6030,7 @@ do
   end)
   Y(function()
     local D = e(- 8932.32, 146.83, 6062.55)
-    while (getgenv())["AxlGate"](R, true, "AutoHytHallow") do
+    while (getgenv())["RegisGate"](R, true, "AutoHytHallow") do
       if _G["AutoHytHallow"] then
         v(function()
           local v = f6("Soul Reaper")
@@ -6271,7 +6271,7 @@ do
     L(# M == (573923) - 573923 and "No swords found to farm mastery" or "All swords are at 600 mastery")
   end
   Y(function()
-    while (getgenv())["AxlGate"](839640 + - 839630, true, "AutoMasterySwords") do
+    while (getgenv())["RegisGate"](839640 + - 839630, true, "AutoMasterySwords") do
       if _G["AutoMasterySwords"] and not Y6 then
         v(P)
       else
@@ -6280,7 +6280,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoMasterySwords") do
+    while (getgenv())["RegisGate"](nil, true, "AutoMasterySwords") do
       if not _G["AutoMasterySwords"] or Y6 then
         continue
       end
@@ -6630,7 +6630,7 @@ do
       q = false
     end
     Y(function()
-      while (getgenv())["AxlGate"](263766 - 263760, true, "AutoMasteryStyles") do
+      while (getgenv())["RegisGate"](263766 - 263760, true, "AutoMasteryStyles") do
         if _G["AutoMasteryStyles"] and not Y6 then
           v(Q)
         else
@@ -6644,7 +6644,7 @@ do
       end
     end)
     Y(function()
-      while (getgenv())["AxlGate"](nil, true, "AutoMasteryStyles") do
+      while (getgenv())["RegisGate"](nil, true, "AutoMasteryStyles") do
         if not _G["AutoMasteryStyles"] or Y6 then
           continue
         end
@@ -6733,15 +6733,15 @@ do
   })):OnChanged(function(v)
     _G["AutoSkullGuitar"] = v
     if not v then
-      if _G["AxlSkullChest"] then
-        _G["AxlSkullChest"] = false
+      if _G["RegisSkullChest"] then
+        _G["RegisSkullChest"] = false
         _G["AutoFarmChest"] = false
       end
-      if _G["AxlSkullRaid"] then
-        _G["AxlSkullRaid"] = false
+      if _G["RegisSkullRaid"] then
+        _G["RegisSkullRaid"] = false
         _G["AutoRaid"] = false
       end
-      _G["AxlSkullState"] = nil
+      _G["RegisSkullState"] = nil
       if not G6() then
         Z6()
       end
@@ -6823,17 +6823,17 @@ do
     end
     return nil
   end
-  _G["AxlPre"]["AutoTushita"] = function()
+  _G["RegisPre"]["AutoTushita"] = function()
     if s() then
       return "You already have this item (Tushita)"
     end
   end
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoTushita") do
+    while (getgenv())["RegisGate"](nil, true, "AutoTushita") do
       v(function()
         if not _G["AutoTushita"] or Y6 then
           K = false
-          _G["AxlTushitaDoing"] = false
+          _G["RegisTushitaDoing"] = false
           return
         end
         if s() then
@@ -6871,7 +6871,7 @@ do
           end
           local v = W["Enemies"]:FindFirstChild("rip_indra True Form") or z:FindFirstChild("rip_indra True Form")
           if not v then
-            _G["AxlTushitaDoing"] = false
+            _G["RegisTushitaDoing"] = false
             if not K then
               b:Notify({
                 ["Title"] = "Auto Tushita",
@@ -6883,7 +6883,7 @@ do
             return
           end
           K = false
-          _G["AxlTushitaDoing"] = true
+          _G["RegisTushitaDoing"] = true
           local H = F:FindFirstChild("Holy Torch") or k["Backpack"]:FindFirstChild("Holy Torch")
           if not H then
             local v = M(- 130514 + 136227, 255289 - 255270, 673881 - 673626)
@@ -6909,7 +6909,7 @@ do
           end
         else
           local v = W["Enemies"]:FindFirstChild("Longma") or z:FindFirstChild("Longma")
-          _G["AxlTushitaDoing"] = v ~= nil and (v:FindFirstChild("Humanoid") ~= nil and v["Humanoid"]["Health"] > 343843 - 343843)
+          _G["RegisTushitaDoing"] = v ~= nil and (v:FindFirstChild("Humanoid") ~= nil and v["Humanoid"]["Health"] > 343843 - 343843)
           if v and (v:FindFirstChild("Humanoid") and v["Humanoid"]["Health"] > - 635154 - (- 635154)) then
             if v:FindFirstChild("HumanoidRootPart") then
               m6["Kill"](v, _G["AutoTushita"])
@@ -6979,13 +6979,13 @@ do
   local r = - 203648 - (- 203648)
   local v6 = - 188848 - (- 188848)
   local F6 = - 425858 + 425858
-  _G["AxlPre"]["AutoYama"] = function()
+  _G["RegisPre"]["AutoYama"] = function()
     if w("Yama") then
       return "You already have this item (Yama)"
     end
   end
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoYama") do
+    while (getgenv())["RegisGate"](nil, true, "AutoYama") do
       v(function()
         if not _G["AutoYama"] or Y6 then
           return
@@ -7019,7 +7019,7 @@ do
           end
         end
         if r >= - 336332 + 336362 then
-          _G["AxlYamaState"] = "katana"
+          _G["RegisYamaState"] = "katana"
           local v = b["Options"]["FarmEliteHunt"]
           _G["FarmEliteHunt"] = v and v["Value"] or false
           if (Y["Position"] - i["Position"])["Magnitude"] > - 150243 - (- 150248) then
@@ -7053,7 +7053,7 @@ do
               break
             end
           end
-          _G["AxlYamaState"] = F and "elite" or "waiting"
+          _G["RegisYamaState"] = F and "elite" or "waiting"
           if not F and y() - F6 > (- 858758) + 858768 then
             F6 = y()
             b:Notify({
@@ -7116,15 +7116,15 @@ do
     end)
   end
   T["state"] = function(v)
-    if v ~= "chest" and _G["AxlSkullChest"] then
-      _G["AxlSkullChest"] = false
+    if v ~= "chest" and _G["RegisSkullChest"] then
+      _G["RegisSkullChest"] = false
       _G["AutoFarmChest"] = false
     end
-    if v ~= "raid" and _G["AxlSkullRaid"] then
-      _G["AxlSkullRaid"] = false
+    if v ~= "raid" and _G["RegisSkullRaid"] then
+      _G["RegisSkullRaid"] = false
       _G["AutoRaid"] = false
     end
-    _G["AxlSkullState"] = v
+    _G["RegisSkullState"] = v
   end
   T["clean"] = function(v)
     v = H(v or "")
@@ -7482,8 +7482,8 @@ do
       return
     end
     T["state"]("chest")
-    if not _G["AxlSkullChest"] then
-      _G["AxlSkullChest"] = true
+    if not _G["RegisSkullChest"] then
+      _G["RegisSkullChest"] = true
       _G["AutoFarmChest"] = true
     end
   end
@@ -7596,7 +7596,7 @@ do
       if (D - y["Position"])["Magnitude"] > 91393 + - 91293 then
         _tp(e(- 10171.760742188, 158.6266784668, 6008.0654296875))
       elseif T["zombies"]() == 262942 + - 262936 then
-        _G["AxlSkullZombies"] = true
+        _G["RegisSkullZombies"] = true
         v(function()
           while _G["AutoSkullGuitar"] and (T["zombies"]() > - 551176 + 551176 and T["alive"]()) do
             F()
@@ -7607,7 +7607,7 @@ do
             T["kill"](v, true)
           end
         end)
-        _G["AxlSkullZombies"] = false
+        _G["RegisSkullZombies"] = false
       end
       return
     end
@@ -7724,7 +7724,7 @@ do
       T["state"]("raid")
       if not _G["AutoRaid"] then
         _G["AutoRaid"] = true
-        _G["AxlSkullRaid"] = true
+        _G["RegisSkullRaid"] = true
       end
       return
     end
@@ -7778,7 +7778,7 @@ do
       T["travel"]("TravelZou")
     end
   end
-  _G["AxlPre"]["AutoSkullGuitar"] = function()
+  _G["RegisPre"]["AutoSkullGuitar"] = function()
     local F, e = v(function()
       return k["Data"]["Level"]["Value"]
     end)
@@ -7790,9 +7790,9 @@ do
     end
   end
   Y(function()
-    while (getgenv())["AxlGate"](.1, true, "AutoSkullGuitar") do
+    while (getgenv())["RegisGate"](.1, true, "AutoSkullGuitar") do
       if not _G["AutoSkullGuitar"] then
-        if _G["AxlSkullState"] ~= nil then
+        if _G["RegisSkullState"] ~= nil then
           T["state"](nil)
         end
         continue
@@ -7858,14 +7858,14 @@ do
       end
     end)
   end;
-  (getgenv())["AxlIsCheapFruit"] = function(v)
+  (getgenv())["RegisIsCheapFruit"] = function(v)
     if next(M) == nil then
       T()
     end
     local F = M[v]
     return F ~= nil and F < 1039640 + - 39640
   end;
-  (getgenv())["AxlFruitPrice"] = function(v)
+  (getgenv())["RegisFruitPrice"] = function(v)
     if next(M) == nil then
       T()
     end
@@ -7879,7 +7879,7 @@ do
     _G["AutoGrabCheapFruits"] = v
   end)
   p6["Raid"]:AddSection("Fragment Farm");
-  (getgenv())["AxlTargetFarm"]({
+  (getgenv())["RegisTargetFarm"]({
     ["tab"] = p6["Raid"],
     ["id"] = "FragmentTarget";
     ["title"] = "Farm Fragments";
@@ -7928,7 +7928,7 @@ do
     end
   end))
   Y(function()
-    while (getgenv())["AxlGate"](R, true, "AutoLawKak") do
+    while (getgenv())["RegisGate"](R, true, "AutoLawKak") do
       if _G["AutoLawKak"] then
         v(function()
           z["Remotes"]["CommF_"]:InvokeServer("BlackbeardReward", "Microchip", "2")
@@ -8007,7 +8007,7 @@ do
     _G["SniperEnabled"] = v
   end)
   Y(function()
-    while (getgenv())["AxlGate"](593408 + - 593405, true, "SniperEnabled", "SelectedFruit") do
+    while (getgenv())["RegisGate"](593408 + - 593405, true, "SniperEnabled", "SelectedFruit") do
       if _G["SniperEnabled"] and _G["SelectedFruit"] then
         v(function()
           local v = a:InvokeServer("GetFruits", false)
@@ -8050,7 +8050,7 @@ do
   Y(function()
     local F = game:GetService("HttpService")
     local e = 927745 + - 920545
-    local D = "AxlHub_RandomFruit.json"
+    local D = "RegisHub_RandomFruit.json"
     local y = H(k["UserId"])
     local Y
     v(function()
@@ -8080,7 +8080,7 @@ do
     local function T()
       return k["PlayerGui"]:FindFirstChild("SpinnerWindow")
     end
-    while (getgenv())["AxlGate"]((- 483629) + (483630), true, "Random_Auto") do
+    while (getgenv())["RegisGate"]((- 483629) + (483630), true, "Random_Auto") do
       if _G["Random_Auto"] and Y then
         v(function()
           local F = T()
@@ -8153,7 +8153,7 @@ do
     end
   end
   Y(function()
-    while (getgenv())["AxlGate"](f(110556 + - 110555, l(R) or 122239 - 122238), true, "StoreF") do
+    while (getgenv())["RegisGate"](f(110556 + - 110555, l(R) or 122239 - 122238), true, "StoreF") do
       if _G["StoreF"] then
         v(X)
       end
@@ -8179,13 +8179,13 @@ do
     for F, e in D(W:GetChildren()) do
       v(e)
     end;
-    (getgenv())["AxlConn"](W["ChildAdded"], v);
-    (getgenv())["AxlConn"](W["ChildRemoved"], function(v)
+    (getgenv())["RegisConn"](W["ChildAdded"], v);
+    (getgenv())["RegisConn"](W["ChildRemoved"], function(v)
       c[v] = nil
     end)
   end
   Y(function()
-    while (getgenv())["AxlGate"](- 187234.5 - (- 187235), true, "AutoCollectFruit") do
+    while (getgenv())["RegisGate"](- 187234.5 - (- 187235), true, "AutoCollectFruit") do
       if _G["AutoCollectFruit"] then
         local e, D
         v(function()
@@ -8548,7 +8548,7 @@ do
       F["AssemblyAngularVelocity"] = Vector3["zero"]
       return
     end
-    local y = _G["AxlFastTween"] and - 876554 - (- 876904) or - 965151 + 965321
+    local y = _G["RegisFastTween"] and - 876554 - (- 876904) or - 965151 + 965321
     if N and (o and ((o - v["Position"])["Magnitude"] <= 959584 - 959572 and t == y)) then
       return
     end
@@ -8568,7 +8568,7 @@ do
     Y:Play()
   end
   local D6, y6, M6 = nil, {}, (6254) - 6254;
-  (getgenv())["AxlConn"](Q["Stepped"], LPH_NO_VIRTUALIZE(function()
+  (getgenv())["RegisConn"](Q["Stepped"], LPH_NO_VIRTUALIZE(function()
     if not B then
       return
     end
@@ -8590,7 +8590,7 @@ do
       end
     end
   end));
-  (getgenv())["AxlConn"](k["CharacterAdded"], function()
+  (getgenv())["RegisConn"](k["CharacterAdded"], function()
     r()
   end)
   local function j6()
@@ -8891,7 +8891,7 @@ do
     end
     return e
   end
-  j(_G["AxlAimProviders"], function()
+  j(_G["RegisAimProviders"], function()
     return N6
   end)
   local function t6(e)
@@ -8926,17 +8926,17 @@ do
             if not _G["AutoDungeonShrine"] then
               break
             end
-            if _G["AxlGravityBusy"] then
+            if _G["RegisGravityBusy"] then
               break
             end
-            _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or 272597 + - 272597) + (1)
+            _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or 272597 + - 272597) + (1)
             v(function()
               Y:SendKeyEvent(true, Enum["KeyCode"][D], false, game)
               F()
               Y:SendKeyEvent(false, Enum["KeyCode"][D], false, game)
             end)
             m(.4, function()
-              _G["AxlKeyGuard"] = f((_G["AxlKeyGuard"] or 488093 + - 488092) - (1), - 438483 + 438483)
+              _G["RegisKeyGuard"] = f((_G["RegisKeyGuard"] or 488093 + - 488092) - (1), - 438483 + 438483)
             end)
             F(B6)
           end
@@ -9348,7 +9348,7 @@ do
     end)
   })
   Y(function()
-    while (getgenv())["AxlGate"](nil, false, "AutoDungeonFull", "AutoDungeonShrine") do
+    while (getgenv())["RegisGate"](nil, false, "AutoDungeonFull", "AutoDungeonShrine") do
       if not _G["AutoDungeonFull"] and not _G["AutoDungeonShrine"] then
         if B then
           F6()
@@ -9476,7 +9476,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](- 172549 + 172550.5, true, "AutoBuyTrinkets") do
+    while (getgenv())["RegisGate"](- 172549 + 172550.5, true, "AutoBuyTrinkets") do
       if _G["AutoBuyTrinkets"] then
         v(function()
           local v = q6()
@@ -9488,7 +9488,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](848484 - 848482, true, "AutoFuseTrinkets") do
+    while (getgenv())["RegisGate"](848484 - 848482, true, "AutoFuseTrinkets") do
       if _G["AutoFuseTrinkets"] then
         v(function()
           local v = b6()
@@ -9501,7 +9501,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](570506 + (- 570504), true, "AutoRefineTrinkets") do
+    while (getgenv())["RegisGate"](570506 + (- 570504), true, "AutoRefineTrinkets") do
       if _G["AutoRefineTrinkets"] then
         v(function()
           local v = b6()
@@ -9514,7 +9514,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](468281 + - 468278, true, "AutoScrapTrinkets") do
+    while (getgenv())["RegisGate"](468281 + - 468278, true, "AutoScrapTrinkets") do
       if _G["AutoScrapTrinkets"] then
         v(function()
           local v = b6()
@@ -9706,7 +9706,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](R, true, "TPNpc") do
+    while (getgenv())["RegisGate"](R, true, "TPNpc") do
       if _G["TPNpc"] then
         v(function()
           for v, F in Z(z["NPCs"]:GetChildren()) do
@@ -9921,8 +9921,8 @@ do
   if H["Character"] then
     R(H["Character"])
   end;
-  (getgenv())["AxlConn"](H["CharacterAdded"], R);
-  (getgenv())["AxlConn"](Q["Heartbeat"], z)
+  (getgenv())["RegisConn"](H["CharacterAdded"], R);
+  (getgenv())["RegisConn"](Q["Heartbeat"], z)
   local function u(v)
     J = v:GetAttribute("DashLength")
   end
@@ -9935,7 +9935,7 @@ do
   if H["Character"] then
     u(H["Character"])
   end;
-  (getgenv())["AxlConn"](H["CharacterAdded"], function(v)
+  (getgenv())["RegisConn"](H["CharacterAdded"], function(v)
     Y(function()
       local e = y()
       repeat
@@ -10070,12 +10070,12 @@ do
       w(true)
     end
   });
-  (getgenv())["AxlConn"](A["PlayerAdded"], function()
+  (getgenv())["RegisConn"](A["PlayerAdded"], function()
     m(735411 + - 735410, function()
       w(false)
     end)
   end);
-  (getgenv())["AxlConn"](A["PlayerRemoving"], function()
+  (getgenv())["RegisConn"](A["PlayerRemoving"], function()
     m(794119.5 - (794119), function()
       w(false)
     end)
@@ -10096,7 +10096,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "TpPly") do
+    while (getgenv())["RegisGate"](nil, true, "TpPly") do
       if _G["TpPly"] then
         v(function()
           local v = A:FindFirstChild(_G["PlayersList"] or "")
@@ -10163,14 +10163,14 @@ do
     end
     t = s(D)
     local Y = v:FindFirstChildOfClass("Tool")
-    if Y and (y() >= (_G["AxlFaceUntil"] or 441759 - 441759) and I(Y["Name"])) then
+    if Y and (y() >= (_G["RegisFaceUntil"] or 441759 - 441759) and I(Y["Name"])) then
       local v = M(t["X"], F["Position"]["Y"], t["Z"]) - F["Position"]
       if v["Magnitude"] > .1 then
         F["CFrame"] = e(F["Position"], F["Position"] + v["Unit"])
       end
     end
   end);
-  (getgenv())["AxlConn"](Q["RenderStepped"], LPH_NO_VIRTUALIZE(function()
+  (getgenv())["RegisConn"](Q["RenderStepped"], LPH_NO_VIRTUALIZE(function()
     if not g and not B then
       t = nil
       return
@@ -10182,16 +10182,16 @@ do
   d["FilterType"] = Enum["RaycastFilterType"]["Exclude"]
   d["RespectCanCollide"] = true
   pcall(function()
-    Q:UnbindFromRenderStep("AxlAimPoint")
+    Q:UnbindFromRenderStep("RegisAimPoint")
   end)
   local n, r = nil, nil
   local v6 = LPH_NO_VIRTUALIZE(function()
     local v = y()
-    if v < (_G["AxlAimNext"] or - 81516 + 81516) then
+    if v < (_G["RegisAimNext"] or - 81516 + 81516) then
       return
     end
-    _G["AxlAimNext"] = v + _G["AxlPerf"]["aimInterval"]
-    _G["AxlAimPoint"] = nil
+    _G["RegisAimNext"] = v + _G["RegisPerf"]["aimInterval"]
+    _G["RegisAimPoint"] = nil
     local F = H["Character"]
     local e = workspace["CurrentCamera"]
     if not F or not e then
@@ -10220,14 +10220,14 @@ do
       }
     end
     local G = workspace:Raycast(M["Origin"], M["Direction"] * (1000), d)
-    _G["AxlAimPoint"] = G and G["Position"] or M["Origin"] + M["Direction"] * (1000)
+    _G["RegisAimPoint"] = G and G["Position"] or M["Origin"] + M["Direction"] * (1000)
   end)
-  Q:BindToRenderStep("AxlAimPoint", Enum["RenderPriority"]["Last"]["Value"], function()
+  Q:BindToRenderStep("RegisAimPoint", Enum["RenderPriority"]["Last"]["Value"], function()
     v(v6)
   end)
   do
     local F, D = v(function()
-      if _G["AxlMouseWrapped"] then
+      if _G["RegisMouseWrapped"] then
         return
       end
       local F = (game:GetService("ReplicatedStorage")):FindFirstChild("Mouse")
@@ -10267,7 +10267,7 @@ do
           return nil
         end
         G = G["Unit"]
-        local j = t or _G["AxlAimPoint"] or y["Position"] + G * (60)
+        local j = t or _G["RegisAimPoint"] or y["Position"] + G * (60)
         return e(j, j + G)
       end
       if Y and setreadonly then
@@ -10285,7 +10285,7 @@ do
           end
           return y
         end)
-        _G["AxlMouseWrapped"] = "A"
+        _G["RegisMouseWrapped"] = "A"
       elseif E(j) == "CFrame" then
         local F = j
         local e = Y or {}
@@ -10326,7 +10326,7 @@ do
         if not Y then
           setmetatable(y, e)
         end
-        _G["AxlMouseWrapped"] = "B"
+        _G["RegisMouseWrapped"] = "B"
       else
       end
     end)
@@ -10380,11 +10380,11 @@ do
         F6[F] = e
       end
     end
-    if not T or y() < (_G["AxlFaceUntil"] or 422751 - (422751)) then
+    if not T or y() < (_G["RegisFaceUntil"] or 422751 - (422751)) then
       return
     end
     local O = nil
-    local m = t or _G["AxlAimPoint"]
+    local m = t or _G["RegisAimPoint"]
     if m then
       local v = M(m["X"] - F["Position"]["X"], 160445 + - 160445, m["Z"] - F["Position"]["Z"])
       if v["Magnitude"] > - 441144.5 - (- 441145) then
@@ -10393,12 +10393,12 @@ do
     end
     if O then
       F["CFrame"] = e(F["Position"], F["Position"] + O)
-      _G["AxlFaceDir"] = O
-      _G["AxlFaceUntil"] = y() + .6
+      _G["RegisFaceDir"] = O
+      _G["RegisFaceUntil"] = y() + .6
     end
   end)
   local Y6 = - 725727 + 725727;
-  (getgenv())["AxlConn"](Q["RenderStepped"], LPH_NO_VIRTUALIZE(function()
+  (getgenv())["RegisConn"](Q["RenderStepped"], LPH_NO_VIRTUALIZE(function()
     local F = y()
     if F < Y6 then
       return
@@ -10409,17 +10409,17 @@ do
   local M6 = function()
     return (g or B) and t
   end
-  j(_G["AxlAimProviders"], M6)
-  if _G["AxlAimAlways"] then
-    _G["AxlAimAlways"][M6] = true
+  j(_G["RegisAimProviders"], M6)
+  if _G["RegisAimAlways"] then
+    _G["RegisAimAlways"][M6] = true
   end
 end
-if (getgenv())["AxlSkillNew"] then
+if (getgenv())["RegisSkillNew"] then
   local v = A["LocalPlayer"]
   local F = game:GetService("UserInputService");
-  (getgenv())["AxlIsFarming"] = G6
+  (getgenv())["RegisIsFarming"] = G6
   local function e()
-    local v, F = _G["AxlAimProviders"], _G["AxlAimAlways"]
+    local v, F = _G["RegisAimProviders"], _G["RegisAimAlways"]
     if v and F then
       for e = - 348224 - (- 348225), # v, 303585 + - 303584 do
         local D = v[e]
@@ -10431,7 +10431,7 @@ if (getgenv())["AxlSkillNew"] then
         end
       end
     end
-    return _G["AxlAimPoint"]
+    return _G["RegisAimPoint"]
   end
   local function D(F)
     local D = v["Character"]
@@ -10453,8 +10453,8 @@ if (getgenv())["AxlSkillNew"] then
     end
     local j = G["Unit"]
     y["CFrame"] = CFrame["new"](M, M + j)
-    _G["AxlFaceDir"] = j
-    _G["AxlFaceUntil"] = tick() + .6
+    _G["RegisFaceDir"] = j
+    _G["RegisFaceUntil"] = tick() + .6
   end
   local y = setmetatable({}, {
     ["__mode"] = "k"
@@ -10501,22 +10501,22 @@ if (getgenv())["AxlSkillNew"] then
     [Enum["KeyCode"]["V"]] = true,
     [Enum["KeyCode"]["F"]] = true
   };
-  (getgenv())["AxlConn"](F["InputBegan"], function(v)
+  (getgenv())["RegisConn"](F["InputBegan"], function(v)
     if G[v["KeyCode"]] then
       D("tecla")
     end
   end)
 end
-if (getgenv())["AxlSkillNew"] then
-  (getgenv())["AxlIsFarming"] = G6
+if (getgenv())["RegisSkillNew"] then
+  (getgenv())["RegisIsFarming"] = G6
   pcall(function()
-    (assert(loadstring("local genv = (getgenv and getgenv()) or _G\n    local lp = game:GetService(\"Players\").LocalPlayer\n    local RS = game:GetService(\"RunService\")\n    local tracked = {}\n    local function flatUnit(v)\n        local f = Vector3.new(v.X, 0, v.Z)\n        if f.Magnitude < 0.05 then return nil end\n        return f.Unit\n    end\n    local function recent() return tick() - (_G.AxlLastSkillAt or 0) < 1.2 end\n    local function farming()\n        return getgenv().OnFarm and type(genv.AxlIsFarming) == \"function\" and genv.AxlIsFarming()\n    end\n    local WATCH = { BodyVelocity = true, BodyGyro = true, BodyPosition = true, LinearVelocity = true }\n    local function onAdded(inst)\n        if not WATCH[inst.ClassName] or inst.Name == \"AxlRep\" then return end\n        if not recent() or farming() then return end\n        if inst.ClassName == \"BodyVelocity\" or inst.ClassName == \"BodyGyro\" then\n            tracked[inst] = { exp = tick() + 3 }\n        end\n    end\n    local function velFix()\n        if not recent() or farming() then return end\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local cam = workspace.CurrentCamera\n        local fw = cam and flatUnit(cam.CFrame.LookVector)\n        if not root or not fw then return end\n        local v = root.AssemblyLinearVelocity\n        local h = Vector3.new(v.X, 0, v.Z)\n        if h.Magnitude > 40 and h.Unit:Dot(fw) < -0.2 then\n            root.AssemblyLinearVelocity = Vector3.new(fw.X * h.Magnitude, v.Y, fw.Z * h.Magnitude)\n        end\n    end\n    local function step()\n        if next(tracked) == nil and tick() - (_G.AxlLastSkillAt or 0) > 0.8 then return end\n        pcall(velFix)\n        if next(tracked) == nil then return end\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local cam = workspace.CurrentCamera\n        local fw = cam and flatUnit(cam.CFrame.LookVector)\n        if not root or not fw then return end\n        local now = tick()\n        for inst, st in pairs(tracked) do\n            if not inst.Parent or now > st.exp then\n                if st.rep then pcall(function() st.rep:Destroy() end) end\n                -- give the game's own mover its strength back\n                if inst.Parent then\n                    pcall(function()\n                        if st.force then inst.MaxForce = st.force end\n                        if st.torque then inst.MaxTorque = st.torque end\n                    end)\n                end\n                tracked[inst] = nil\n            else\n                pcall(function()\n                    if inst.ClassName == \"BodyVelocity\" then\n                        local v = inst.Velocity\n                        local h = Vector3.new(v.X, 0, v.Z)\n                        if not st.rep and h.Magnitude > 20 and h.Unit:Dot(fw) < -0.2 then\n                            local rep = Instance.new(\"BodyVelocity\")\n                            rep.Name = \"AxlRep\"\n                            st.force = inst.MaxForce\n                            rep.MaxForce = inst.MaxForce\n                            rep.P = inst.P\n                            rep.Velocity = Vector3.zero\n                            rep.Parent = inst.Parent\n                            st.rep, st.mag = rep, h.Magnitude\n                        end\n                        if st.rep then\n                            if h.Magnitude > 20 then st.mag = h.Magnitude end\n                            inst.MaxForce = Vector3.zero\n                            st.rep.Velocity = Vector3.new(fw.X * st.mag, v.Y, fw.Z * st.mag)\n                        end\n                    elseif inst.ClassName == \"BodyGyro\" then\n                        local f = flatUnit(inst.CFrame.LookVector)\n                        if not st.rep and f and f:Dot(fw) < -0.2 then\n                            local rep = Instance.new(\"BodyGyro\")\n                            rep.Name = \"AxlRep\"\n                            st.torque = inst.MaxTorque\n                            rep.MaxTorque = inst.MaxTorque\n                            rep.P = inst.P\n                            rep.D = inst.D\n                            rep.CFrame = CFrame.lookAt(Vector3.zero, fw)\n                            rep.Parent = inst.Parent\n                            st.rep = rep\n                        end\n                        if st.rep then\n                            inst.MaxTorque = Vector3.zero\n                            st.rep.CFrame = CFrame.lookAt(Vector3.zero, fw)\n                        end\n                    end\n                end)\n            end\n        end\n    end\n    local function watch(char)\n        char.DescendantAdded:Connect(onAdded)\n    end\n    if lp.Character then watch(lp.Character) end\n    getgenv().AxlConn(lp.CharacterAdded, watch)\n    getgenv().AxlConn(RS.Stepped, step)\n    getgenv().AxlConn(RS.Heartbeat, step)\n")))()
+    (assert(loadstring("local genv = (getgenv and getgenv()) or _G\n    local lp = game:GetService(\"Players\").LocalPlayer\n    local RS = game:GetService(\"RunService\")\n    local tracked = {}\n    local function flatUnit(v)\n        local f = Vector3.new(v.X, 0, v.Z)\n        if f.Magnitude < 0.05 then return nil end\n        return f.Unit\n    end\n    local function recent() return tick() - (_G.RegisLastSkillAt or 0) < 1.2 end\n    local function farming()\n        return getgenv().OnFarm and type(genv.RegisIsFarming) == \"function\" and genv.RegisIsFarming()\n    end\n    local WATCH = { BodyVelocity = true, BodyGyro = true, BodyPosition = true, LinearVelocity = true }\n    local function onAdded(inst)\n        if not WATCH[inst.ClassName] or inst.Name == \"RegisRep\" then return end\n        if not recent() or farming() then return end\n        if inst.ClassName == \"BodyVelocity\" or inst.ClassName == \"BodyGyro\" then\n            tracked[inst] = { exp = tick() + 3 }\n        end\n    end\n    local function velFix()\n        if not recent() or farming() then return end\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local cam = workspace.CurrentCamera\n        local fw = cam and flatUnit(cam.CFrame.LookVector)\n        if not root or not fw then return end\n        local v = root.AssemblyLinearVelocity\n        local h = Vector3.new(v.X, 0, v.Z)\n        if h.Magnitude > 40 and h.Unit:Dot(fw) < -0.2 then\n            root.AssemblyLinearVelocity = Vector3.new(fw.X * h.Magnitude, v.Y, fw.Z * h.Magnitude)\n        end\n    end\n    local function step()\n        if next(tracked) == nil and tick() - (_G.RegisLastSkillAt or 0) > 0.8 then return end\n        pcall(velFix)\n        if next(tracked) == nil then return end\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local cam = workspace.CurrentCamera\n        local fw = cam and flatUnit(cam.CFrame.LookVector)\n        if not root or not fw then return end\n        local now = tick()\n        for inst, st in pairs(tracked) do\n            if not inst.Parent or now > st.exp then\n                if st.rep then pcall(function() st.rep:Destroy() end) end\n                -- give the game's own mover its strength back\n                if inst.Parent then\n                    pcall(function()\n                        if st.force then inst.MaxForce = st.force end\n                        if st.torque then inst.MaxTorque = st.torque end\n                    end)\n                end\n                tracked[inst] = nil\n            else\n                pcall(function()\n                    if inst.ClassName == \"BodyVelocity\" then\n                        local v = inst.Velocity\n                        local h = Vector3.new(v.X, 0, v.Z)\n                        if not st.rep and h.Magnitude > 20 and h.Unit:Dot(fw) < -0.2 then\n                            local rep = Instance.new(\"BodyVelocity\")\n                            rep.Name = \"RegisRep\"\n                            st.force = inst.MaxForce\n                            rep.MaxForce = inst.MaxForce\n                            rep.P = inst.P\n                            rep.Velocity = Vector3.zero\n                            rep.Parent = inst.Parent\n                            st.rep, st.mag = rep, h.Magnitude\n                        end\n                        if st.rep then\n                            if h.Magnitude > 20 then st.mag = h.Magnitude end\n                            inst.MaxForce = Vector3.zero\n                            st.rep.Velocity = Vector3.new(fw.X * st.mag, v.Y, fw.Z * st.mag)\n                        end\n                    elseif inst.ClassName == \"BodyGyro\" then\n                        local f = flatUnit(inst.CFrame.LookVector)\n                        if not st.rep and f and f:Dot(fw) < -0.2 then\n                            local rep = Instance.new(\"BodyGyro\")\n                            rep.Name = \"RegisRep\"\n                            st.torque = inst.MaxTorque\n                            rep.MaxTorque = inst.MaxTorque\n                            rep.P = inst.P\n                            rep.D = inst.D\n                            rep.CFrame = CFrame.lookAt(Vector3.zero, fw)\n                            rep.Parent = inst.Parent\n                            st.rep = rep\n                        end\n                        if st.rep then\n                            inst.MaxTorque = Vector3.zero\n                            st.rep.CFrame = CFrame.lookAt(Vector3.zero, fw)\n                        end\n                    end\n                end)\n            end\n        end\n    end\n    local function watch(char)\n        char.DescendantAdded:Connect(onAdded)\n    end\n    if lp.Character then watch(lp.Character) end\n    getgenv().RegisConn(lp.CharacterAdded, watch)\n    getgenv().RegisConn(RS.Stepped, step)\n    getgenv().RegisConn(RS.Heartbeat, step)\n")))()
   end)
 end
-if (getgenv())["AxlMoveGuard"] and not (getgenv())["AxlSkillNew"] then
-  (getgenv())["AxlIsFarming"] = G6
+if (getgenv())["RegisMoveGuard"] and not (getgenv())["RegisSkillNew"] then
+  (getgenv())["RegisIsFarming"] = G6
   pcall(function()
-    (assert(loadstring("local genv = (getgenv and getgenv()) or _G\n    local lp = game:GetService(\"Players\").LocalPlayer\n    local RS = game:GetService(\"RunService\")\n    local tracked = {}\n    local active = false\n    local function flatUnit(v)\n        local f = Vector3.new(v.X, 0, v.Z)\n        if f.Magnitude < 0.05 then return nil end\n        return f.Unit\n    end\n    local function camFw()\n        local cam = workspace.CurrentCamera\n        return cam and flatUnit(cam.CFrame.LookVector)\n    end\n    local function farming()\n        return getgenv().OnFarm and type(genv.AxlIsFarming) == \"function\" and genv.AxlIsFarming()\n    end\n    local function towardCamera(vec)\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local cam = workspace.CurrentCamera\n        if not root or not cam or vec.Magnitude < 1e-3 then return false end\n        local d = cam.CFrame.Position - root.Position\n        if d.Magnitude < 0.5 then return false end\n        return vec.Unit:Dot(d.Unit) > 0.9\n    end\n    local function flipVelocity(v, fw)\n        if v.Magnitude > 120 and towardCamera(v) then\n            local h = Vector3.new(v.X, 0, v.Z).Magnitude\n            return Vector3.new(fw.X * h, v.Y, fw.Z * h)\n        end\n        return nil\n    end\n    local function modify(self, key, value)\n        local st = tracked[self]\n        if not st or tick() >= st.exp then return nil end\n        local fw = camFw()\n        if not fw then return nil end\n        local t = typeof(value)\n        local out\n        if t == \"Vector3\" and key == \"Velocity\" then out = flipVelocity(value, fw) end\n        if out then st.hits = (st.hits or 0) + 1 end\n        return out\n    end\n    local oldNI\n    pcall(function()\n        oldNI = hookmetamethod(game, \"__newindex\", newcclosure(function(self, key, value)\n            if active and key == \"Velocity\" and not (checkcaller and checkcaller()) then\n                local ok, out = pcall(modify, self, key, value)\n                if ok and out ~= nil then value = out end\n            end\n            return oldNI(self, key, value)\n        end))\n    end)\n    local function track(inst)\n        local st = tracked[inst]\n        if st then\n            st.exp = tick() + 1.0\n        else\n            tracked[inst] = { exp = tick() + 1.0 }\n            active = true\n        end\n    end\n    local function scan()\n        local char = lp.Character\n        if not char then return end\n        for _, d in ipairs(char:GetDescendants()) do\n            local c = d.ClassName\n            if c == \"BodyVelocity\" then track(d) end\n        end\n    end\n    local function velFix()\n        if tick() - (_G.AxlLastSkillAt or 0) > 0.8 or farming() then return end\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local fw = camFw()\n        if not root or not fw then return end\n        local v = root.AssemblyLinearVelocity\n        if v.Magnitude > 40 and towardCamera(v) then\n            local h = Vector3.new(v.X, 0, v.Z).Magnitude\n            root.AssemblyLinearVelocity = Vector3.new(fw.X * h, v.Y, fw.Z * h)\n        end\n    end\n    local function step()\n        local since = tick() - (_G.AxlLastSkillAt or 0)\n        if since > 0.8 and not active then return end\n        if since < 0.4 and not farming() then pcall(scan) end\n        pcall(velFix)\n        if not active then return end\n        local fw = camFw()\n        local now = tick()\n        for inst, st in pairs(tracked) do\n            if now > st.exp or not inst.Parent then\n                tracked[inst] = nil\n            elseif fw then\n                pcall(function()\n                    local nv = flipVelocity(inst.Velocity, fw)\n                    if nv then\n                        inst.Velocity = nv\n                    end\n                end)\n            end\n        end\n        active = next(tracked) ~= nil\n    end\n    getgenv().AxlConn(RS.Stepped, step)\n    getgenv().AxlConn(RS.Heartbeat, step)\n")))()
+    (assert(loadstring("local genv = (getgenv and getgenv()) or _G\n    local lp = game:GetService(\"Players\").LocalPlayer\n    local RS = game:GetService(\"RunService\")\n    local tracked = {}\n    local active = false\n    local function flatUnit(v)\n        local f = Vector3.new(v.X, 0, v.Z)\n        if f.Magnitude < 0.05 then return nil end\n        return f.Unit\n    end\n    local function camFw()\n        local cam = workspace.CurrentCamera\n        return cam and flatUnit(cam.CFrame.LookVector)\n    end\n    local function farming()\n        return getgenv().OnFarm and type(genv.RegisIsFarming) == \"function\" and genv.RegisIsFarming()\n    end\n    local function towardCamera(vec)\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local cam = workspace.CurrentCamera\n        if not root or not cam or vec.Magnitude < 1e-3 then return false end\n        local d = cam.CFrame.Position - root.Position\n        if d.Magnitude < 0.5 then return false end\n        return vec.Unit:Dot(d.Unit) > 0.9\n    end\n    local function flipVelocity(v, fw)\n        if v.Magnitude > 120 and towardCamera(v) then\n            local h = Vector3.new(v.X, 0, v.Z).Magnitude\n            return Vector3.new(fw.X * h, v.Y, fw.Z * h)\n        end\n        return nil\n    end\n    local function modify(self, key, value)\n        local st = tracked[self]\n        if not st or tick() >= st.exp then return nil end\n        local fw = camFw()\n        if not fw then return nil end\n        local t = typeof(value)\n        local out\n        if t == \"Vector3\" and key == \"Velocity\" then out = flipVelocity(value, fw) end\n        if out then st.hits = (st.hits or 0) + 1 end\n        return out\n    end\n    local oldNI\n    pcall(function()\n        oldNI = hookmetamethod(game, \"__newindex\", newcclosure(function(self, key, value)\n            if active and key == \"Velocity\" and not (checkcaller and checkcaller()) then\n                local ok, out = pcall(modify, self, key, value)\n                if ok and out ~= nil then value = out end\n            end\n            return oldNI(self, key, value)\n        end))\n    end)\n    local function track(inst)\n        local st = tracked[inst]\n        if st then\n            st.exp = tick() + 1.0\n        else\n            tracked[inst] = { exp = tick() + 1.0 }\n            active = true\n        end\n    end\n    local function scan()\n        local char = lp.Character\n        if not char then return end\n        for _, d in ipairs(char:GetDescendants()) do\n            local c = d.ClassName\n            if c == \"BodyVelocity\" then track(d) end\n        end\n    end\n    local function velFix()\n        if tick() - (_G.RegisLastSkillAt or 0) > 0.8 or farming() then return end\n        local char = lp.Character\n        local root = char and char.PrimaryPart\n        local fw = camFw()\n        if not root or not fw then return end\n        local v = root.AssemblyLinearVelocity\n        if v.Magnitude > 40 and towardCamera(v) then\n            local h = Vector3.new(v.X, 0, v.Z).Magnitude\n            root.AssemblyLinearVelocity = Vector3.new(fw.X * h, v.Y, fw.Z * h)\n        end\n    end\n    local function step()\n        local since = tick() - (_G.RegisLastSkillAt or 0)\n        if since > 0.8 and not active then return end\n        if since < 0.4 and not farming() then pcall(scan) end\n        pcall(velFix)\n        if not active then return end\n        local fw = camFw()\n        local now = tick()\n        for inst, st in pairs(tracked) do\n            if now > st.exp or not inst.Parent then\n                tracked[inst] = nil\n            elseif fw then\n                pcall(function()\n                    local nv = flipVelocity(inst.Velocity, fw)\n                    if nv then\n                        inst.Velocity = nv\n                    end\n                end)\n            end\n        end\n        active = next(tracked) ~= nil\n    end\n    getgenv().RegisConn(RS.Stepped, step)\n    getgenv().RegisConn(RS.Heartbeat, step)\n")))()
   end)
 end
 do
@@ -10561,8 +10561,8 @@ do
   a:OnChanged(function()
     local F = J6["RemoveAttackAnimation"]["Value"] and true or false
     _G["PlayAnimation"] = not F
-    if F and (getgenv())["AxlStopAttackAnimation"] then
-      v((getgenv())["AxlStopAttackAnimation"])
+    if F and (getgenv())["RegisStopAttackAnimation"] then
+      v((getgenv())["RegisStopAttackAnimation"])
     end
   end)
   local O = p6["Misc"]:AddToggle("DoubleAttack", {
@@ -10747,7 +10747,7 @@ do
       end
       return a()
     end
-    _G["AxlPre"]["FastTween"] = function()
+    _G["RegisPre"]["FastTween"] = function()
       if not B() then
         return "You need the Black Cape to use this option."
       end
@@ -10761,7 +10761,7 @@ do
         return
       end
       if not F then
-        _G["AxlFastTween"] = false
+        _G["RegisFastTween"] = false
         return
       end
       Y(function()
@@ -10778,34 +10778,34 @@ do
           m(.3, function()
             l = false
           end)
-          _G["AxlFastTween"] = false
+          _G["RegisFastTween"] = false
           return
         end
         if b["Options"]["FastTween"] and b["Options"]["FastTween"]["Value"] then
-          _G["AxlFastTween"] = true
+          _G["RegisFastTween"] = true
         end
       end)
     end)
-    _G["AxlSubmergedTp"] = false;
+    _G["RegisSubmergedTp"] = false;
     (p6["Misc"]:AddToggle("SubmergedTp", {
       ["Title"] = "Use Submerged Teleport";
       ["Description"] = "Uses the Submerged submarine teleport",
       ["Default"] = false
     })):OnChanged(a6("SubmergedTp", n, "Use Submerged Teleport only works in Sea 3", function(v)
-      _G["AxlSubmergedTp"] = v and true or false
+      _G["RegisSubmergedTp"] = v and true or false
     end))
     Y(function()
       while F(1) do
         local v = b["Options"]["SubmergedTp"]
         if v and v["Value"] ~= nil then
-          _G["AxlSubmergedTp"] = n and (v["Value"] and true) or false
+          _G["RegisSubmergedTp"] = n and (v["Value"] and true) or false
         end
       end
     end)
     Y(function()
       local v = (682227) + - 682227
       while F(2) do
-        if _G["AxlFastTween"] and (not a() and y() - v >= - 824335 - (- 824339)) then
+        if _G["RegisFastTween"] and (not a() and y() - v >= - 824335 - (- 824339)) then
           local F = k["Character"]
           if F and F:FindFirstChild("HumanoidRootPart") then
             v = y()
@@ -10819,16 +10819,16 @@ do
   do
     local F = false
     local function e()
-      local v = (getgenv())["AxlPortalTool"] and (getgenv())["AxlPortalTool"]()
+      local v = (getgenv())["RegisPortalTool"] and (getgenv())["RegisPortalTool"]()
       if not v then
         return "You need the Portal fruit to use this option."
       end
-      local F = (getgenv())["AxlGravityMastery"] and (getgenv())["AxlGravityMastery"](v)
+      local F = (getgenv())["RegisGravityMastery"] and (getgenv())["RegisGravityMastery"](v)
       if F ~= nil and F <= (34110) + - 33910 then
         return "You need more than 200 mastery on the Portal fruit to use this option."
       end
     end
-    _G["AxlPre"]["PortalTeleport"] = e;
+    _G["RegisPre"]["PortalTeleport"] = e;
     (p6["Misc"]:AddToggle("PortalTeleport", {
       ["Title"] = "Use Portal Fruit Teleport";
       ["Description"] = "Travels with the Portal fruit when the target island is far",
@@ -10838,7 +10838,7 @@ do
         return
       end
       if not D then
-        _G["AxlPortalTp"] = false
+        _G["RegisPortalTp"] = false
         return
       end
       Y(function()
@@ -10856,24 +10856,24 @@ do
           m(.3, function()
             F = false
           end)
-          _G["AxlPortalTp"] = false
+          _G["RegisPortalTp"] = false
           return
         end
         if b["Options"]["PortalTeleport"] and b["Options"]["PortalTeleport"]["Value"] then
-          _G["AxlPortalTp"] = true
+          _G["RegisPortalTp"] = true
         end
       end)
     end)
   end
   do
     local F = false
-    _G["AxlPre"]["GravityTeleport"] = function()
-      local v = (getgenv())["AxlGravityTool"] and (getgenv())["AxlGravityTool"]()
+    _G["RegisPre"]["GravityTeleport"] = function()
+      local v = (getgenv())["RegisGravityTool"] and (getgenv())["RegisGravityTool"]()
       if not v then
         return "You need the Gravity fruit to use this option."
       end
-      local F = (getgenv())["AxlGravityMinMastery"] or (- 779837) - (- 779887)
-      local e = (getgenv())["AxlGravityMastery"] and (getgenv())["AxlGravityMastery"](v)
+      local F = (getgenv())["RegisGravityMinMastery"] or (- 779837) - (- 779887)
+      local e = (getgenv())["RegisGravityMastery"] and (getgenv())["RegisGravityMastery"](v)
       if e ~= nil and e < F then
         return "You need at least " .. (F .. " mastery on the Gravity fruit to use this option.")
       end
@@ -10887,11 +10887,11 @@ do
         return
       end
       if not e then
-        _G["AxlGravityTp"] = false
+        _G["RegisGravityTp"] = false
         return
       end
       Y(function()
-        local e = (getgenv())["AxlGravityTool"] and (getgenv())["AxlGravityTool"]()
+        local e = (getgenv())["RegisGravityTool"] and (getgenv())["RegisGravityTool"]()
         if not e then
           b:Notify({
             ["Title"] = "RegisHub",
@@ -10905,11 +10905,11 @@ do
           m(.3, function()
             F = false
           end)
-          _G["AxlGravityTp"] = false
+          _G["RegisGravityTp"] = false
           return
         end
-        local D = (getgenv())["AxlGravityMinMastery"] or 633530 + - 633480
-        local y = (getgenv())["AxlGravityMastery"] and (getgenv())["AxlGravityMastery"](e)
+        local D = (getgenv())["RegisGravityMinMastery"] or 633530 + - 633480
+        local y = (getgenv())["RegisGravityMastery"] and (getgenv())["RegisGravityMastery"](e)
         if y ~= nil and y < D then
           b:Notify({
             ["Title"] = "RegisHub";
@@ -10923,11 +10923,11 @@ do
           m(.3, function()
             F = false
           end)
-          _G["AxlGravityTp"] = false
+          _G["RegisGravityTp"] = false
           return
         end
         if b["Options"]["GravityTeleport"] and b["Options"]["GravityTeleport"]["Value"] then
-          _G["AxlGravityTp"] = true
+          _G["RegisGravityTp"] = true
         end
       end)
     end)
@@ -10940,7 +10940,7 @@ do
   X:OnChanged(function(v)
     _G["UseDragonstorm"] = v
     if not v then
-      _G["AxlDropDragonstorm"]()
+      _G["RegisDropDragonstorm"]()
     end
   end);
   (p6["Misc"]:AddToggle("FarmWithBuddha", {
@@ -10979,7 +10979,7 @@ do
   Y(function()
     local F = game:GetService("CollectionService")
     local e = (g:WaitForChild("Remotes")):WaitForChild("CommE")
-    while (getgenv())["AxlGate"](.2, true, "AutoKen") do
+    while (getgenv())["RegisGate"](.2, true, "AutoKen") do
       if _G["AutoKen"] then
         local D = A["LocalPlayer"]["Character"]
         if D and F:HasTag(D, "Ken") then
@@ -11282,7 +11282,7 @@ end
 do
   v(function()
     local F = game:GetService("VirtualUser");
-    (getgenv())["AxlConn"](k["Idled"], function()
+    (getgenv())["RegisConn"](k["Idled"], function()
       v(function()
         F:CaptureController()
         F:ClickButton2(Vector2["new"](- 967033 + 967033, (250576) - 250576))
@@ -11297,19 +11297,19 @@ do
   local function e()
     if v and ((getgenv())["AutoExecute"] and not F) then
       F = true
-      v("loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Axlkz/scripts/refs/heads/main/bf\"))()")
+      v("https://raw.githubusercontent.com/ngochoang369/Script/refs/heads/main/bf\"))()")
     end
   end;
   (p6["Misc"]:AddToggle("AutoExecute", {
-    ["Title"] = "Auto Execute",
-    ["Description"] = "Runs again after teleport/rejoin";
+    ["Title"] = "Tự động mở script",
+    ["Description"] = "Chạy lại sau khi dịch chuyển/gia nhập";
     ["Default"] = false
   })):OnChanged(function(v)
     (getgenv())["AutoExecute"] = v
     e()
   end)
   if v then
-    (getgenv())["AxlConn"](k["OnTeleport"], e)
+    (getgenv())["RegisConn"](k["OnTeleport"], e)
   end
 end
 do
@@ -11575,7 +11575,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](.3, true, "AutoBuyStyle") do
+    while (getgenv())["RegisGate"](.3, true, "AutoBuyStyle") do
       if _G["AutoBuyStyle"] then
         v(function()
           local D = _G["AutoBuyStyleTarget"]
@@ -12005,7 +12005,7 @@ end
 local function w6(v)
   return "Auto True Triple Katana does not buy the swords automatically. You need to own all 3 swords first (missing: " .. (table["concat"](v, ", ") .. ")")
 end
-_G["AxlPre"]["AutoTrueTripleKatana"] = function()
+_G["RegisPre"]["AutoTrueTripleKatana"] = function()
   local F, e = s6()
   if e and K6(F) then
     return "You already have this item (True Triple Katana)"
@@ -12149,7 +12149,7 @@ do
       "PirateGrandBrigade";
       "Terrorshark"
     }
-    _G["AxlBoatIds"] = {
+    _G["RegisBoatIds"] = {
       ["Pirate Grand Brigade"] = "PirateGrandBrigade",
       ["Marine Grand Brigade"] = "MarineGrandBrigade",
       ["Pirate Brigade"] = "PirateBrigade",
@@ -12359,23 +12359,23 @@ do
       return _G["Prehis_Skills"] and not Y6
     end
     v = function(v, e)
-      if _G["AxlGravityBusy"] then
+      if _G["RegisGravityBusy"] then
         return
       end
       H6(v)
       task["wait"](.05)
       pcall(function()
-        _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or (- 976153) + 976153) + (1)
+        _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or (- 976153) + 976153) + (1)
         F:SendKeyEvent(true, Enum["KeyCode"][e], false, game)
         F:SendKeyEvent(false, Enum["KeyCode"][e], false, game)
         task["delay"](.4, function()
-          _G["AxlKeyGuard"] = math["max"]((_G["AxlKeyGuard"] or 447140 + - 447139) - (1), 830828 - (830828))
+          _G["RegisKeyGuard"] = math["max"]((_G["RegisKeyGuard"] or 447140 + - 447139) - (1), 830828 - (830828))
         end)
       end)
       task["wait"](.1)
     end
-    if _G["AxlAimProviders"] then
-      table["insert"](_G["AxlAimProviders"], function()
+    if _G["RegisAimProviders"] then
+      table["insert"](_G["RegisAimProviders"], function()
         return D
       end)
     end
@@ -12685,7 +12685,7 @@ do
       ["Description"] = "Sails to Prehistoric Island",
       ["Default"] = false
     })):OnChanged(a6("PrehisFind", n, "Auto Find Prehistoric Island only works in Sea 3", function(v)
-      local F = _G["AxlBoatIds"][b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]] or b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]
+      local F = _G["RegisBoatIds"][b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]] or b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]
       if v and (not F or F == "") then
         b:Notify({
           ["Title"] = "RegisHub",
@@ -12798,7 +12798,7 @@ do
       ["Description"] = "Sails and waits for Full Moon";
       ["Default"] = false
     })):OnChanged(a6("KitsuneFind", n, "Auto Find Kitsune Island only works in Sea 3", function(v)
-      local F = _G["AxlBoatIds"][b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]] or b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]
+      local F = _G["RegisBoatIds"][b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]] or b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]
       if v and (not F or F == "") then
         b:Notify({
           ["Title"] = "RegisHub",
@@ -12979,7 +12979,7 @@ do
       T6 = false
       if not y then
         e6, y6 = nil, nil
-        local v = _G["AxlBoatIds"][b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]] or b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]
+        local v = _G["RegisBoatIds"][b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]] or b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]
         if not v or v == "" then
           return
         end
@@ -13063,10 +13063,10 @@ do
         end
       end
     end)
-    _G["AxlKitsuneTpBusy"] = function()
+    _G["RegisKitsuneTpBusy"] = function()
       return O6() ~= nil
     end
-    _G["AxlKitsuneCollectBusy"] = function()
+    _G["RegisKitsuneCollectBusy"] = function()
       return g6() and true or false
     end
     task["spawn"](function()
@@ -13238,7 +13238,7 @@ do
         end
         local G, Z = h6(y)
         if not G or (Z["Position"] - y["Position"])["Magnitude"] >= (- 588337) - (- 592337) then
-          local F = _G["AxlBoatIds"][b["Options"]["MirageBoat"] and b["Options"]["MirageBoat"]["Value"]] or b["Options"]["MirageBoat"] and b["Options"]["MirageBoat"]["Value"]
+          local F = _G["RegisBoatIds"][b["Options"]["MirageBoat"] and b["Options"]["MirageBoat"]["Value"]] or b["Options"]["MirageBoat"] and b["Options"]["MirageBoat"]["Value"]
           if not F or F == "" then
             return
           end
@@ -13374,7 +13374,7 @@ do
         end
         _tp(e)
       end
-      _G["AxlMirageUp"] = function()
+      _G["RegisMirageUp"] = function()
         return T() ~= nil
       end
       local function p()
@@ -13382,8 +13382,8 @@ do
           return "Mirage is not spawned"
         end
       end
-      _G["AxlPre"]["MirageTp"] = p
-      _G["AxlPre"]["MirageGear"] = p
+      _G["RegisPre"]["MirageTp"] = p
+      _G["RegisPre"]["MirageGear"] = p
       local J = Vector3["new"](- 122769.61 - (- 151379), 14896.53, 106.42)
       local B = Vector3["new"](28282.57, 14896.851, 105.10427)
       local N = 75.469101
@@ -13499,7 +13499,7 @@ do
       local function V()
         return _G["AutoPullLever"]
       end
-      local w = "AxlHub_PullLever_" .. (tostring(k["UserId"]) .. ".txt")
+      local w = "RegisHub_PullLever_" .. (tostring(k["UserId"]) .. ".txt")
       local U = nil
       local function i()
         if U == nil then
@@ -13785,7 +13785,7 @@ do
             e = nil
           end
           if not e then
-            local v = _G["AxlBoatIds"][b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]] or b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]
+            local v = _G["RegisBoatIds"][b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]] or b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]
             if not v or v == "" then
               return
             end
@@ -13891,8 +13891,8 @@ do
       end
     end)
     task["spawn"](function()
-      local v = (getgenv())["AxlPrehisConfig"] or {};
-      (getgenv())["AxlPrehisConfig"] = v
+      local v = (getgenv())["RegisPrehisConfig"] or {};
+      (getgenv())["RegisPrehisConfig"] = v
       local e = v["EquipDelay"] or .1
       local y = v["KeyGap"] or .1
       local Y = v["IdlePoll"] or .1
@@ -14205,21 +14205,21 @@ do
         local F = k["Character"]
         local e = F and F:FindFirstChild("Skull Guitar")
         if e then
-          (getgenv())["AxlShootAt"](e, v)
+          (getgenv())["RegisShootAt"](e, v)
         end
       end
       local function C(v)
         pcall(function()
-          _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or (- 403090) - (- 403090)) + (1)
+          _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or (- 403090) - (- 403090)) + (1)
           F:SendKeyEvent(true, Enum["KeyCode"][v], false, game)
           F:SendKeyEvent(false, Enum["KeyCode"][v], false, game)
           task["delay"](.4, function()
-            _G["AxlKeyGuard"] = math["max"]((_G["AxlKeyGuard"] or - 702551 + 702552) - (1), - 384422 - (- 384422))
+            _G["RegisKeyGuard"] = math["max"]((_G["RegisKeyGuard"] or - 702551 + 702552) - (1), - 384422 - (- 384422))
           end)
         end)
       end
       local function V(v, F, D)
-        if _G["AxlGravityBusy"] then
+        if _G["RegisGravityBusy"] then
           return
         end
         H6(v)
@@ -14366,7 +14366,7 @@ do
     end)
     task["spawn"](function()
       local v = 128016 + (- 128016)
-      while (getgenv())["AxlGate"](nil, false, "Prehis_DE", "Prehis_DB") do
+      while (getgenv())["RegisGate"](nil, false, "Prehis_DE", "Prehis_DB") do
         if (_G["Prehis_DE"] or _G["Prehis_DB"]) and (not Y6 and n) then
           pcall(function()
             local F = false
@@ -14405,7 +14405,7 @@ do
       end
     end)
     task["spawn"](function()
-      while (getgenv())["AxlGate"](- 843794 - (- 843795), true, "ResetPH") do
+      while (getgenv())["RegisGate"](- 843794 - (- 843795), true, "ResetPH") do
         if _G["ResetPH"] and (not Y6 and n) then
           pcall(function()
             local v = W["Map"]:FindFirstChild("PrehistoricIsland")
@@ -14441,7 +14441,7 @@ do
     task["spawn"](function()
       local v = - 866713.5 - (- 866714)
       local F = 163583 - 163583
-      _G["AxlPre"]["AutoCraftVM"] = function()
+      _G["RegisPre"]["AutoCraftVM"] = function()
         if (A("Volcanic Magnet", 430765 + - 430765) or 312324 - 312324) >= 355617 - 355616 then
           return "You already have the Volcanic Magnet"
         end
@@ -14460,7 +14460,7 @@ do
           g["Remotes"]["CommF_"]:InvokeServer("CraftItem", "Craft", "Volcanic Magnet")
         end)
       end
-      while (getgenv())["AxlGate"](.2, true, "CraftVM") do
+      while (getgenv())["RegisGate"](.2, true, "CraftVM") do
         if _G["CraftVM"] and (not Y6 and n) then
           pcall(function()
             if tick() - F > - 889490 + 889493 then
@@ -15640,9 +15640,9 @@ do
     local function J()
       return _G["FarmBlazeEM"] and (not Y6 and (n and not (_G["CraftVM"] and not _G["CraftEmberPhase"])))
     end
-    _G["AxlAttackGate"] = function()
+    _G["RegisAttackGate"] = function()
       if not J() then
-        local v = _G["AxlFarmGate"]
+        local v = _G["RegisFarmGate"]
         if v then
           return v()
         end
@@ -15661,13 +15661,13 @@ do
       if not e or not D then
         return false
       end
-      if (e["Position"] - D["Position"])["Magnitude"] > (_G["AxlAttackArrive"] or (632064) + - 632024) then
+      if (e["Position"] - D["Position"])["Magnitude"] > (_G["RegisAttackArrive"] or (632064) + - 632024) then
         return false
       end
       return v
     end
-    _G["AxlAttackBlocked"] = function()
-      local v = _G["AxlAttackGate"]
+    _G["RegisAttackBlocked"] = function()
+      local v = _G["RegisAttackGate"]
       if not v then
         return false
       end
@@ -15760,8 +15760,8 @@ do
         end
       end)
     end)
-    if _G["AxlAimProviders"] then
-      table["insert"](_G["AxlAimProviders"], function()
+    if _G["RegisAimProviders"] then
+      table["insert"](_G["RegisAimProviders"], function()
         return G["aim"]
       end)
     end
@@ -15864,7 +15864,7 @@ do
       local e = k["Character"]
       local D = e and e:FindFirstChildOfClass("Tool")
       if D and D["ToolTip"] == "Gun" then
-        (getgenv())["AxlShootAt"](D, v, F)
+        (getgenv())["RegisShootAt"](D, v, F)
         return
       end
       N()
@@ -15873,7 +15873,7 @@ do
       local D = k["Character"]
       local y = D and D:FindFirstChild("Skull Guitar")
       q(v, F)
-      if y and not (getgenv())["AxlGunShoot"] then
+      if y and not (getgenv())["RegisGunShoot"] then
         pcall(function()
           y:Activate()
         end)
@@ -16038,7 +16038,7 @@ do
     end
     G["watcherOn"] = true
     task["spawn"](function()
-      while (getgenv())["AxlGateFn"](.1, J) do
+      while (getgenv())["RegisGateFn"](.1, J) do
         if J() and (G["text"] and not G["done"]) then
           pcall(function()
             if O(true) then
@@ -16084,7 +16084,7 @@ do
       end
     end))
     task["spawn"](function()
-      while (getgenv())["AxlGateFn"](.1, J) do
+      while (getgenv())["RegisGateFn"](.1, J) do
         if not J() then
           continue
         end
@@ -16099,7 +16099,7 @@ do
       end
     end)
     task["spawn"](function()
-      while (getgenv())["AxlGateFn"](nil, J) do
+      while (getgenv())["RegisGateFn"](nil, J) do
         if not J() then
           continue
         end
@@ -16480,7 +16480,7 @@ do
     if e["Parent"] == v then
       return true
     end
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return false
     end
     local D = v:FindFirstChildOfClass("Humanoid")
@@ -16657,7 +16657,7 @@ do
           ["Duration"] = (- 1979) - (- 1985)
         })
       end
-      if not _G["AxlFarmLevelOn"]() then
+      if not _G["RegisFarmLevelOn"]() then
         v(function()
           b["Options"]["AutoSecondSea"]:SetValue(false)
         end)
@@ -16774,14 +16774,14 @@ do
     end
     return false
   end
-  _G["AxlPre"]["AutoSaber"] = function()
+  _G["RegisPre"]["AutoSaber"] = function()
     if p6() then
       return "You already have this item (Saber)"
     end
     local F, e = v(function()
       return k["Data"]["Level"]["Value"]
     end)
-    if F and (l(e) and (l(e) < a6["LevelRequired"] and not _G["AxlFarmLevelOn"]())) then
+    if F and (l(e) and (l(e) < a6["LevelRequired"] and not _G["RegisFarmLevelOn"]())) then
       return "You need level " .. (a6["LevelRequired"] .. " or more to get the Saber")
     end
   end
@@ -17089,7 +17089,7 @@ do
   end
   local I6, k6, z6 = false, false, false
   Y(function()
-    while (getgenv())["AxlGate"](.1, true, "AutoSaber") do
+    while (getgenv())["RegisGate"](.1, true, "AutoSaber") do
       if _G["AutoSaber"] and (i and not Y6) then
         if not I6 then
           I6, k6, z6 = true, false, false
@@ -17110,7 +17110,7 @@ do
             z6 = true
             t6("You need level 200 or more to get the Saber")
           end
-          if not _G["AxlFarmLevelOn"]() then
+          if not _G["RegisFarmLevelOn"]() then
             I6 = false
             v(function()
               b["Options"]["AutoSaber"]:SetValue(false)
@@ -17137,7 +17137,7 @@ do
     end
   end)
   Y(function()
-    while (getgenv())["AxlGate"](.15, true, "AutoSecondSea") do
+    while (getgenv())["RegisGate"](.15, true, "AutoSecondSea") do
       if _G["AutoSecondSea"] and (i and not Y6) then
         v(l6)
       elseif _G["AutoSecondSeaRun"] then
@@ -17213,7 +17213,7 @@ do
     h()
   end
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoBartiloRun") do
+    while (getgenv())["RegisGate"](nil, true, "AutoBartiloRun") do
       if _G["AutoBartiloRun"] then
         c()
       end
@@ -17249,14 +17249,14 @@ do
     m, f = nil, 116408 - 116408
   end
   local function B()
-    if _G["AxlQuestActive"] then
-      local F, e = v(_G["AxlQuestActive"], "Swan Pirate")
+    if _G["RegisQuestActive"] then
+      local F, e = v(_G["RegisQuestActive"], "Swan Pirate")
       if F and e then
         return true
       end
     end
-    if _G["AxlQuestTexts"] then
-      local F, e = v(_G["AxlQuestTexts"])
+    if _G["RegisQuestTexts"] then
+      local F, e = v(_G["RegisQuestTexts"])
       if F and G(e) == "table" then
         for v, F in D(e) do
           if string["find"](string["lower"](F["text"]), "swan pirate", - 573256 - (- 573257), true) then
@@ -17284,8 +17284,8 @@ do
     return true
   end
   local function o()
-    if _G["AxlStartQuest"] then
-      _G["AxlStartQuest"]("BartiloQuest", - 237031 + 237032, "Swan Pirate")
+    if _G["RegisStartQuest"] then
+      _G["RegisStartQuest"]("BartiloQuest", - 237031 + 237032, "Swan Pirate")
     else
       z["Remotes"]["CommF_"]:InvokeServer("AbandonQuest")
       F(.3)
@@ -17422,7 +17422,7 @@ do
     end
   end))
   Y(function()
-    while (getgenv())["AxlGate"](.1, true, "AutoBartilo") do
+    while (getgenv())["RegisGate"](.1, true, "AutoBartilo") do
       if _G["AutoBartilo"] and (d and not Y6) then
         if not j then
           j, Z, H = true, false, false
@@ -17438,7 +17438,7 @@ do
             H = true
             E("You need level 850 or more to do the Bartilo quest")
           end
-          if not _G["AxlFarmLevelOn"]() then
+          if not _G["RegisFarmLevelOn"]() then
             j = false
             _G["AutoBartilo"] = false
             v(function()
@@ -17493,8 +17493,8 @@ end;
   local R = false
   local u, x = (- 75713) + 75713, (- 359591) + 359591
   local S, V = 977846 + - 977846, - 767346 - (- 767346)
-  if _G["AxlAimProviders"] then
-    j(_G["AxlAimProviders"], function()
+  if _G["RegisAimProviders"] then
+    j(_G["RegisAimProviders"], function()
       return s
     end)
   end
@@ -17579,10 +17579,10 @@ end;
     return k["Backpack"]:FindFirstChild(v) ~= nil or F ~= nil and F:FindFirstChild(v) ~= nil
   end
   local function O6(e)
-    _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or 426267 + - 426267) + (1)
-    _G["AxlPressAt"] = tick()
+    _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or 426267 + - 426267) + (1)
+    _G["RegisPressAt"] = tick()
     m(.6, function()
-      _G["AxlKeyGuard"] = f((_G["AxlKeyGuard"] or - 407651 + 407652) - (1), 314692 - 314692)
+      _G["RegisKeyGuard"] = f((_G["RegisKeyGuard"] or - 407651 + 407652) - (1), 314692 - 314692)
     end)
     v(function()
       a:SendKeyEvent(true, Enum["KeyCode"][e], false, game)
@@ -17946,7 +17946,7 @@ end;
     local D, y = nil, - 970554 + (1970554)
     for v, F in Z(e) do
       if G(F) == "table" and (F["Type"] == "Blox Fruit" and F["Name"]) then
-        local v = F["Price"] or (getgenv())["AxlFruitPrice"] and (getgenv())["AxlFruitPrice"](F["Name"])
+        local v = F["Price"] or (getgenv())["RegisFruitPrice"] and (getgenv())["RegisFruitPrice"](F["Name"])
         if G(v) == "number" and v < y then
           D, y = F["Name"], v
         end
@@ -18384,8 +18384,8 @@ end;
     local m = "Auto Complete V4 Training Trial"
     local f = "Kill Players After Completing Trial"
     local E = "Use Weapon Skills Against Trial Players"
-    _G["AxlTpTemple"], _G["AxlTpDoor"], _G["AxlAutoTrial"], _G["AxlAutoTrain"] = false, false, false, false
-    _G["AxlKillPlayers"], _G["AxlUseSkills"], _G["AxlV4Run"] = false, false, false
+    _G["RegisTpTemple"], _G["RegisTpDoor"], _G["RegisAutoTrial"], _G["RegisAutoTrain"] = false, false, false, false
+    _G["RegisKillPlayers"], _G["RegisUseSkills"], _G["RegisV4Run"] = false, false, false
     local X, c = nil, 272227 - (272227)
     local h = {
       ["started"] = false;
@@ -18396,21 +18396,21 @@ end;
       ["fought"] = false;
       ["arrivedAt"] = nil
     }
-    if _G["AxlAimProviders"] then
-      j(_G["AxlAimProviders"], function()
+    if _G["RegisAimProviders"] then
+      j(_G["RegisAimProviders"], function()
         return X
       end)
     end
     local function J()
       c = y()
-      _G["AxlV4Run"] = true
+      _G["RegisV4Run"] = true
     end
     local function B()
       X = nil
-      if not _G["AxlV4Run"] then
+      if not _G["RegisV4Run"] then
         return
       end
-      _G["AxlV4Run"] = false
+      _G["RegisV4Run"] = false
       if not G6() then
         Z6()
       end
@@ -18563,7 +18563,7 @@ end;
         "X";
         "C"
       }) do
-        if not _G["AxlUseSkills"] or not _G["AxlKillPlayers"] then
+        if not _G["RegisUseSkills"] or not _G["RegisKillPlayers"] then
           return
         end
         O6(e)
@@ -18573,7 +18573,7 @@ end;
     local function y6(v)
       repeat
         F()
-        if not _G["AxlAutoTrial"] or Y6 or not v["Parent"] or not v6() then
+        if not _G["RegisAutoTrial"] or Y6 or not v["Parent"] or not v6() then
           break
         end
         local D = v:FindFirstChild("HumanoidRootPart")
@@ -18638,7 +18638,7 @@ end;
         end
       end
       if h["finished"] then
-        if y() - h["finishedAt"] >= 648402 + - 648357 or not _G["AxlKillPlayers"] then
+        if y() - h["finishedAt"] >= 648402 + - 648357 or not _G["RegisKillPlayers"] then
           U(O, "Done")
           M6("RaceAutoTrial")
         else
@@ -18734,20 +18734,20 @@ end;
     end
     Y(function()
       while true do
-        if n and (not Y6 and (_G["AxlTpTemple"] or _G["AxlTpDoor"] or _G["AxlAutoTrial"])) then
-          if _G["AxlTpTemple"] then
+        if n and (not Y6 and (_G["RegisTpTemple"] or _G["RegisTpDoor"] or _G["RegisAutoTrial"])) then
+          if _G["RegisTpTemple"] then
             local F, e = v(f6)
             if not F then
               p("[RegisHub] Teleport To Temple: " .. H(e))
             end
           end
-          if _G["AxlTpDoor"] then
+          if _G["RegisTpDoor"] then
             local F, e = v(E6)
             if not F then
               p("[RegisHub] Teleport To Door: " .. H(e))
             end
           end
-          if _G["AxlAutoTrial"] then
+          if _G["RegisAutoTrial"] then
             local F, e = v(l6)
             if not F then
               p("[RegisHub] Race Trial: " .. H(e))
@@ -18757,7 +18757,7 @@ end;
         else
           F(0.5)
         end
-        if _G["AxlV4Run"] and y() - c > - 702654 + 702655.5 then
+        if _G["RegisV4Run"] and y() - c > - 702654 + 702655.5 then
           B()
         end
       end
@@ -18768,7 +18768,7 @@ end;
         X = nil
         return
       end
-      if _G["AxlAutoTrial"] and not h["finished"] or not t(F) then
+      if _G["RegisAutoTrial"] and not h["finished"] or not t(F) then
         X = nil
         return
       end
@@ -18805,7 +18805,7 @@ end;
       N(H)
       if (F["Position"] - Z["Position"])["Magnitude"] < (161320) - 161270 then
         F["CFrame"] = H
-        if _G["AxlUseSkills"] and not F6 then
+        if _G["RegisUseSkills"] and not F6 then
           F6 = true
           Y(function()
             v(e6)
@@ -18816,7 +18816,7 @@ end;
     end
     Y(function()
       while true do
-        if _G["AxlKillPlayers"] and (n and not Y6) then
+        if _G["RegisKillPlayers"] and (n and not Y6) then
           local e, D = v(X6)
           if not e then
             p("[RegisHub] Kill Players: " .. H(D))
@@ -18857,7 +18857,7 @@ end;
     end
     Y(function()
       while true do
-        if _G["AxlAutoTrain"] and (n and (not Y6 and not c6())) then
+        if _G["RegisAutoTrain"] and (n and (not Y6 and not c6())) then
           if not (_G["StartFarm"] and _G["AutoFarm_Cake"]) then
             U(m, "Training at Cake Land")
           end
@@ -18879,7 +18879,7 @@ end;
         if Y then
           Y(F)
         end
-        if not F and not (_G["AxlTpTemple"] or _G["AxlTpDoor"] or _G["AxlAutoTrial"] or _G["AxlKillPlayers"]) then
+        if not F and not (_G["RegisTpTemple"] or _G["RegisTpDoor"] or _G["RegisAutoTrial"] or _G["RegisKillPlayers"]) then
           B()
         end
         if not Y6 then
@@ -18948,7 +18948,7 @@ end));
   _G["Tp_LgS"] = v
 end))
 Y(function()
-  while (getgenv())["AxlGate"]((866370) + - 866369, true, "Tp_LgS") do
+  while (getgenv())["RegisGate"]((866370) + - 866369, true, "Tp_LgS") do
     if _G["Tp_LgS"] and not Y6 then
       v(function()
         for v = (671594) - (671593), - 351045 + 351048, 5171 - 5170 do
@@ -18959,7 +18959,7 @@ Y(function()
   end
 end)
 Y(function()
-  while (getgenv())["AxlGateFn"](nil, u6) do
+  while (getgenv())["RegisGateFn"](nil, u6) do
     if not u6() then
       continue
     end
@@ -19040,7 +19040,7 @@ do
   local j = game:GetService("RunService")
   local Z = A["LocalPlayer"]
   local H = {}
-  _G["AxlRaid"] = H
+  _G["RegisRaid"] = H
   H["active"] = false
   H["kill"] = false
   H["locked"] = false
@@ -19128,7 +19128,7 @@ do
       return
     end
     H["ready"] = true;
-    (getgenv())["AxlConn"](j["Heartbeat"], LPH_NO_VIRTUALIZE(function()
+    (getgenv())["RegisConn"](j["Heartbeat"], LPH_NO_VIRTUALIZE(function()
       if H["active"] then
         v(H["tick"])
       end
@@ -19272,10 +19272,10 @@ do
   end
 end
 Y(function()
-  while (getgenv())["AxlGate"](nil, true, "AutoRaid") do
+  while (getgenv())["RegisGate"](nil, true, "AutoRaid") do
     local Y, j = v(function()
       if not _G["AutoRaid"] then
-        _G["AxlRaid"]["stop"]()
+        _G["RegisRaid"]["stop"]()
         return
       end
       local Y = (game:GetService("Players"))["LocalPlayer"]
@@ -19286,7 +19286,7 @@ Y(function()
       end
       local T = i6()
       if T ~= "IN_RAID" then
-        _G["AxlRaid"]["stop"]()
+        _G["RegisRaid"]["stop"]()
       end
       if T == "LOADING" then
         return
@@ -19296,7 +19296,7 @@ Y(function()
           return
         end
         if _G["KillH"] and (D == - 588918 + 588922 or D == - 262652 - (- 262657)) then
-          _G["AxlRaid"]["step"](v, H)
+          _G["RegisRaid"]["step"](v, H)
         else
           local D = nil
           local y = math["huge"]
@@ -19318,13 +19318,13 @@ Y(function()
               if not _G["AutoRaid"] then
                 break
               end
-              local v = _G["AxlRaid"]["attack"](D, H)
+              local v = _G["RegisRaid"]["attack"](D, H)
               if m6 and m6["Kill"] then
                 m6["Kill"](D, _G["AutoRaid"], v)
               end
             until not _G["AutoRaid"] or not D["Parent"] or D:FindFirstChild("Humanoid") and D["Humanoid"]["Health"] <= 262007 + (- 262007) or not H["Parent"]
           else
-            _G["AxlRaid"]["stop"]()
+            _G["RegisRaid"]["stop"]()
             _tp(v["CFrame"] * e(- 823342 + (823342), 118327 + - 118247, (199533) - 199533))
           end
         end
@@ -19373,7 +19373,7 @@ Y(function()
               j
             }) do
               for v, F in D(F:GetChildren()) do
-                if F:IsA("Tool") and ((F["ToolTip"] == "Blox Fruit" or F["Name"]:find("Fruit")) and ((getgenv())["AxlIsCheapFruit"] and (getgenv())["AxlIsCheapFruit"](F["Name"]))) then
+                if F:IsA("Tool") and ((F["ToolTip"] == "Blox Fruit" or F["Name"]:find("Fruit")) and ((getgenv())["RegisIsCheapFruit"] and (getgenv())["RegisIsCheapFruit"](F["Name"]))) then
                   return F
                 end
               end
@@ -19381,13 +19381,13 @@ Y(function()
             return nil
           end
           local H = M()
-          if not H and y() - (_G["AxlCheapLoadTry"] or (- 302269) + 302269) > 20562 - 20559 then
-            _G["AxlCheapLoadTry"] = y()
-            if y() - (_G["AxlFailedReset"] or 241203 - 241203) > 908171 - 908111 then
-              _G["AxlFailedReset"] = y()
-              _G["AxlFailedFruit"] = {}
+          if not H and y() - (_G["RegisCheapLoadTry"] or (- 302269) + 302269) > 20562 - 20559 then
+            _G["RegisCheapLoadTry"] = y()
+            if y() - (_G["RegisFailedReset"] or 241203 - 241203) > 908171 - 908111 then
+              _G["RegisFailedReset"] = y()
+              _G["RegisFailedFruit"] = {}
             end
-            _G["AxlFailedFruit"] = _G["AxlFailedFruit"] or {}
+            _G["RegisFailedFruit"] = _G["RegisFailedFruit"] or {}
             local e, Y, j = {}, {}, false
             local function T(v, F)
               if G(v) ~= "table" then
@@ -19397,7 +19397,7 @@ Y(function()
               for v, D in Z(v) do
                 if G(D) == "table" and D["Name"] then
                   local v = D["StorageKey"] or D["Name"]
-                  local y = D["Price"] or (getgenv())["AxlFruitPrice"] and (getgenv())["AxlFruitPrice"](D["Name"])
+                  local y = D["Price"] or (getgenv())["RegisFruitPrice"] and (getgenv())["RegisFruitPrice"](D["Name"])
                   if not Y[v] and (G(y) == "number" and y < (1334061) - 334061) then
                     Y[v] = true
                     e[# e + (1)] = {
@@ -19425,7 +19425,7 @@ Y(function()
               if not _G["AutoRaid"] then
                 break
               end
-              if not _G["AxlFailedFruit"][D["key"]] then
+              if not _G["RegisFailedFruit"][D["key"]] then
                 v(function()
                   l:InvokeServer("LoadFruit", D["key"])
                 end)
@@ -19439,7 +19439,7 @@ Y(function()
                 if H then
                   break
                 end
-                _G["AxlFailedFruit"][D["key"]] = true
+                _G["RegisFailedFruit"][D["key"]] = true
               end
             end
             H = H or M()
@@ -19460,12 +19460,12 @@ Y(function()
           end
           local function y()
             local D, y = v(function()
-              _G["AxlChipCheck"] = l:InvokeServer("RaidsNpc", "Check")
+              _G["RegisChipCheck"] = l:InvokeServer("RaidsNpc", "Check")
               return l:InvokeServer("RaidsNpc", "Select", _G["SelectChip"])
             end)
             F(0.5)
             if D then
-              _G["AxlChipAnswer"] = y
+              _G["RegisChipAnswer"] = y
             end
             return e()
           end
@@ -19489,8 +19489,8 @@ Y(function()
         end
       end
     end)
-    if not Y and y() - (_G["AxlRaidLoopNotify"] or 852331 - 852331) > - 14853 - (- 14883) then
-      _G["AxlRaidLoopNotify"] = y()
+    if not Y and y() - (_G["RegisRaidLoopNotify"] or 852331 - 852331) > - 14853 - (- 14883) then
+      _G["RegisRaidLoopNotify"] = y()
     end
   end
 end)
@@ -19504,7 +19504,7 @@ Y(function()
     end)
   end
 end)
-_G["AxlQuestTexts"] = function()
+_G["RegisQuestTexts"] = function()
   local F = {}
   local e = A["LocalPlayer"]:FindFirstChild("PlayerGui")
   if not e then
@@ -19563,13 +19563,13 @@ _G["AxlQuestTexts"] = function()
   end)
   return F
 end
-_G["AxlHandleQuest"] = function(v, e, Y, M, G)
+_G["RegisHandleQuest"] = function(v, e, Y, M, G)
   if not _G["AcceptQuest"] or not n then
     return false
   end
   local j = false
-  local Z = _G["AxlQuestTexts"]()
-  local H = _G["AxlQuestKey"] == G[362875 + - 362874]
+  local Z = _G["RegisQuestTexts"]()
+  local H = _G["RegisQuestKey"] == G[362875 + - 362874]
   for v, F in D(Z) do
     local e = F["cur"] and (F["max"] and (F["max"] > - 485971 + 485971 and F["cur"] >= F["max"]))
     if not e then
@@ -19580,23 +19580,23 @@ _G["AxlHandleQuest"] = function(v, e, Y, M, G)
           break
         end
       end
-      if H and (_G["AxlQuestTakenAt"] and (y() - _G["AxlQuestTakenAt"] < 344201 - (343601) and y() >= (_G["AxlQuestGrace"] or (934005) + - 934005))) then
+      if H and (_G["RegisQuestTakenAt"] and (y() - _G["RegisQuestTakenAt"] < 344201 - (343601) and y() >= (_G["RegisQuestGrace"] or (934005) + - 934005))) then
         local F = string["gsub"](v, "%d+", "")
-        _G["AxlQuestTitle"] = _G["AxlQuestTitle"] or F
-        if F == _G["AxlQuestTitle"] then
+        _G["RegisQuestTitle"] = _G["RegisQuestTitle"] or F
+        if F == _G["RegisQuestTitle"] then
           j = true
         end
       end
     end
   end
   if # Z > 136995 + - 136995 then
-    _G["AxlQuestSeen"] = true
-  elseif _G["AxlQuestSeen"] then
-    _G["AxlQuestSeen"] = false
-    _G["AxlQuestGrace"] = (750109) + - 750109
-    _G["AxlQuestTakenAt"] = nil
+    _G["RegisQuestSeen"] = true
+  elseif _G["RegisQuestSeen"] then
+    _G["RegisQuestSeen"] = false
+    _G["RegisQuestGrace"] = (750109) + - 750109
+    _G["RegisQuestTakenAt"] = nil
   end
-  if not j and (H and y() < (_G["AxlQuestGrace"] or (- 476630) + 476630)) then
+  if not j and (H and y() < (_G["RegisQuestGrace"] or (- 476630) + 476630)) then
     j = true
   end
   if j then
@@ -19613,15 +19613,15 @@ _G["AxlHandleQuest"] = function(v, e, Y, M, G)
     F(.3)
   end
   z["Remotes"]["CommF_"]:InvokeServer("StartQuest", T[- 442189 + 442190], T[512252 + - 512250])
-  _G["AxlQuestKey"] = G[470703 - (470702)]
-  _G["AxlQuestTitle"] = nil
-  _G["AxlQuestGrace"] = y() + (4)
-  _G["AxlQuestTakenAt"] = y()
+  _G["RegisQuestKey"] = G[470703 - (470702)]
+  _G["RegisQuestTitle"] = nil
+  _G["RegisQuestGrace"] = y() + (4)
+  _G["RegisQuestTakenAt"] = y()
   F(0.5)
   return true
 end
 Y(function()
-  while (getgenv())["AxlGate"](nil, true, "AutoFarm_Bone", "StartFarm") do
+  while (getgenv())["RegisGate"](nil, true, "AutoFarm_Bone", "StartFarm") do
     if not _G["AutoFarm_Bone"] or not _G["StartFarm"] then
       continue
     end
@@ -19631,7 +19631,7 @@ Y(function()
       if not F then
         return
       end
-      if _G["AxlHandleQuest"](F, e(- 9516.99, 172.01, 6078.46), {
+      if _G["RegisHandleQuest"](F, e(- 9516.99, 172.01, 6078.46), {
         {
           "HauntedQuest1";
           - 18121 - (- 18122)
@@ -19686,7 +19686,7 @@ end)
 local n6 = nil
 Y(function()
   local Y = 983460 + - 983457
-  while (getgenv())["AxlGate"](nil, true, "AutoFarm_Cake", "StartFarm") do
+  while (getgenv())["RegisGate"](nil, true, "AutoFarm_Cake", "StartFarm") do
     if not _G["AutoFarm_Cake"] or not _G["StartFarm"] then
       continue
     end
@@ -19711,18 +19711,18 @@ Y(function()
         m = nil
         O = false
       end
-      local f = _G["AxlMirrorSpot"] ~= nil and (G["Position"] - _G["AxlMirrorSpot"])["Magnitude"] <= 286419 + - 284419
+      local f = _G["RegisMirrorSpot"] ~= nil and (G["Position"] - _G["RegisMirrorSpot"])["Magnitude"] <= 286419 + - 284419
       local E = m and m:FindFirstChild("Humanoid")
       local X = E and (E["Health"] > - 1004374 + (1004374) and m["PrimaryPart"])
       if f and (not _G["IgnoreBoss"] and not X) then
-        _G["AxlMirrorEmptyAt"] = _G["AxlMirrorEmptyAt"] or y()
-        if y() - _G["AxlMirrorEmptyAt"] < (- 51939) - (- 51954) then
+        _G["RegisMirrorEmptyAt"] = _G["RegisMirrorEmptyAt"] or y()
+        if y() - _G["RegisMirrorEmptyAt"] < (- 51939) - (- 51954) then
           n6 = nil
-          _tp(e(_G["AxlMirrorSpot"]))
+          _tp(e(_G["RegisMirrorSpot"]))
           return
         end
       else
-        _G["AxlMirrorEmptyAt"] = nil
+        _G["RegisMirrorEmptyAt"] = nil
       end
       if not m and (not O and (G["Position"] - Z["Position"])["Magnitude"] > - 139096 + 142096) then
         _tp(Z)
@@ -19746,7 +19746,7 @@ Y(function()
         _tp(H)
         return
       end
-      if _G["AxlHandleQuest"](G, e(- 1927.92, 37.8, - 12842.54), {
+      if _G["RegisHandleQuest"](G, e(- 1927.92, 37.8, - 12842.54), {
         {
           "CakeQuest2";
           183765 + - 183763
@@ -19799,8 +19799,8 @@ Y(function()
             break
           end
           if h["Parent"] and h["Humanoid"]["Health"] > - 638119 + 638119 then
-            if _G["AxlCakeHeight"] ~= C then
-              _G["AxlCakeHeight"] = C
+            if _G["RegisCakeHeight"] ~= C then
+              _G["RegisCakeHeight"] = C
               n6 = nil
             end
             local F = h["HumanoidRootPart"]
@@ -19885,7 +19885,7 @@ Y(function()
         y = e
       end
     end
-    local Y, M = v(_G["AxlQuestTexts"])
+    local Y, M = v(_G["RegisQuestTexts"])
     if not Y or G(M) ~= "table" then
       return false
     end
@@ -19903,7 +19903,7 @@ Y(function()
     end
     return false
   end;
-  (getgenv())["AxlEliteQuest"] = function(v)
+  (getgenv())["RegisEliteQuest"] = function(v)
     return l(v)
   end
   local a = (541482) - 541482
@@ -20206,8 +20206,8 @@ do
       T = nil
       return false, true
     end
-    if _G["AxlQuestTexts"] and (T and string["lower"](H(T)) == e) then
-      local v = _G["AxlQuestTexts"]()
+    if _G["RegisQuestTexts"] and (T and string["lower"](H(T)) == e) then
+      local v = _G["RegisQuestTexts"]()
       if # v > 595084 - (595084) then
         O = true
         local F, e = true, false
@@ -20374,15 +20374,15 @@ do
     end
     return nil
   end
-  _G["AxlQuestActive"] = t
-  _G["AxlStartQuest"] = function(v, e, D)
+  _G["RegisQuestActive"] = t
+  _G["RegisStartQuest"] = function(v, e, D)
     z["Remotes"]["CommF_"]:InvokeServer("AbandonQuest")
     F(.3)
     z["Remotes"]["CommF_"]:InvokeServer("StartQuest", v, e)
     T, a, O = D, y(), false
     m, f = 13636 + - 13636, X(v, e, D)
   end
-  _G["AxlSubmerged"] = {
+  _G["RegisSubmerged"] = {
     ["travel"] = I,
     ["quests"] = {}
   }
@@ -20396,7 +20396,7 @@ do
   }) do
     local e = S(F)
     if e then
-      _G["AxlSubmerged"]["quests"][e[737630 - 737629]] = e
+      _G["RegisSubmerged"]["quests"][e[737630 - 737629]] = e
     end
   end
   local function V()
@@ -20798,7 +20798,7 @@ do
     return e
   end
   Y(function()
-    while (getgenv())["AxlGateFn"](nil, function()
+    while (getgenv())["RegisGateFn"](nil, function()
       return _G["Level"] and _G["StartFarm"] or _G["MasteryLevel"]
     end) do
       if not (_G["Level"] and _G["StartFarm"] or _G["MasteryLevel"]) then
@@ -20863,8 +20863,8 @@ do
               local v = c:FindFirstChildOfClass("Humanoid")
               if v and (v["Health"] > - 518192 - (- 518192) and c["Name"] == j) then
                 local v = c["HumanoidRootPart"]["Position"]
-                if _G["MasteryLevel"] and _G["AxlMasteryAttack"] then
-                  _G["AxlMasteryAttack"](c)
+                if _G["MasteryLevel"] and _G["RegisMasteryAttack"] then
+                  _G["RegisMasteryAttack"](c)
                 else
                   m6["Kill"](c, _G["Level"], e(v["X"] + (2), v["Y"] + C, v["Z"]))
                 end
@@ -20910,7 +20910,7 @@ do
     end
   end
   Y(function()
-    while (getgenv())["AxlGateFn"](nil, function()
+    while (getgenv())["RegisGateFn"](nil, function()
       return (getgenv())["AutoMaterial"]
     end) do
       if (getgenv())["AutoMaterial"] then
@@ -21188,7 +21188,7 @@ do
   local function z(v)
     if not K or not K["Parent"] then
       local v = T("Part")
-      v["Name"] = "AxlAimPart"
+      v["Name"] = "RegisAimPart"
       v["Anchored"] = true
       v["CanCollide"] = false
       v["CanQuery"] = false
@@ -21206,7 +21206,7 @@ do
     if not v or not v["Parent"] then
       return
     end
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return
     end
     if not v:FindFirstChild("FloatForce") then
@@ -21223,7 +21223,7 @@ do
     end
   end
   local function x(v)
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return false
     end
     local e = k["Character"]
@@ -21256,7 +21256,7 @@ do
     end)
   end
   local function C(F, e, D)
-    local Y = (getgenv())["AxlGunShoot"]
+    local Y = (getgenv())["RegisGunShoot"]
     if Y then
       local D, M = v(Y, F, e)
       if D and M then
@@ -21336,8 +21336,8 @@ do
         break
       end
       _tp(v)
-      local j = (getgenv())["AxlGravityPending"]
-      if _G["AxlGravityBusy"] or j and j() then
+      local j = (getgenv())["RegisGravityPending"]
+      if _G["RegisGravityBusy"] or j and j() then
         e = y()
       end
       F(.05)
@@ -21345,8 +21345,8 @@ do
     return D
   end
   local U = nil
-  if _G["AxlAimProviders"] then
-    j(_G["AxlAimProviders"], function()
+  if _G["RegisAimProviders"] then
+    j(_G["RegisAimProviders"], function()
       return U
     end)
   end
@@ -21438,10 +21438,10 @@ do
           v(function()
             G:CaptureController()
             G:ClickButton1(Vector2["new"](- 719762 - (- 720613), - 611930 - (- 612088)))
-            if not _G["AxlGravityBusy"] then
-              _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or - 532250 + (532250)) + (1)
+            if not _G["RegisGravityBusy"] then
+              _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or - 532250 + (532250)) + (1)
               m(.6, function()
-                _G["AxlKeyGuard"] = f((_G["AxlKeyGuard"] or 223388 + (- 223387)) - (1), 861363 + - 861363)
+                _G["RegisKeyGuard"] = f((_G["RegisKeyGuard"] or 223388 + (- 223387)) - (1), 861363 + - 861363)
               end)
               Y:SendKeyEvent(true, Enum["KeyCode"][D], false, game)
               F(.03)
@@ -21473,7 +21473,7 @@ do
   }
   local e6 = - 246555 + 246556
   Y(function()
-    while (getgenv())["AxlGate"](nil, true, "AutoTyrant", "StartFarm") do
+    while (getgenv())["RegisGate"](nil, true, "AutoTyrant", "StartFarm") do
       if not _G["AutoTyrant"] or not _G["StartFarm"] then
         continue
       end
@@ -21541,7 +21541,7 @@ do
           else
             y = e(- 16546.748, 55.7216759, - 172.865311)
           end
-          if _G["AxlHandleQuest"](Y, y, {
+          if _G["RegisHandleQuest"](Y, y, {
             {
               F,
               D
@@ -21591,7 +21591,7 @@ Y(function()
   local O = T:RemoteEvent("RegisterHit", true)
   local m = M["Remotes"]:WaitForChild("Validator2")
   _G["AttackRange"] = _G["AttackRange"] or 706759 + - 706699
-  _G["AttackDelay"] = _G["AttackDelay"] or _G["AxlPerf"]["attackDelay"]
+  _G["AttackDelay"] = _G["AttackDelay"] or _G["RegisPerf"]["attackDelay"]
   _G["AttackBurst"] = _G["AttackBurst"] or (- 660551) + 660554
   if _G["PlayAnimation"] == nil then
     _G["PlayAnimation"] = false
@@ -21713,7 +21713,7 @@ Y(function()
     }
     local Z, T
     do
-      local v = _G["AxlAttackGate"]
+      local v = _G["RegisAttackGate"]
       if v then
         local F, e = pcall(v)
         if F and e == false then
@@ -21742,7 +21742,7 @@ Y(function()
         if l and (Z and D ~= Z) then
           l = false
         end
-        if l and (T and not _G["AxlGateAllows"](D)) then
+        if l and (T and not _G["RegisGateAllows"](D)) then
           l = false
         end
         if l then
@@ -21761,7 +21761,7 @@ Y(function()
     ["lastComboTime"] = 188221 - 188221;
     ["currentAnim"] = nil
   };
-  (getgenv())["AxlStopAttackAnimation"] = function()
+  (getgenv())["RegisStopAttackAnimation"] = function()
     local F = B["currentAnim"]
     B["currentAnim"] = nil
     if F then
@@ -21882,7 +21882,7 @@ Y(function()
     J(F)
   end
   while true do
-    if _G["FastAttackEnabled"] and (j6() and not (_G["AxlAttackBlocked"] and _G["AxlAttackBlocked"]())) then
+    if _G["FastAttackEnabled"] and (j6() and not (_G["RegisAttackBlocked"] and _G["RegisAttackBlocked"]())) then
       v(function()
         local v = Z["Character"]
         if not v or not v:FindFirstChild("HumanoidRootPart") then
@@ -21895,7 +21895,7 @@ Y(function()
           return
         end
         local F = _G["MasteryWeapon"] or _G["SeaWeapon"] or _G["SelectWeapon"]
-        local e = _G["AxlAuraOnly"]()
+        local e = _G["RegisAuraOnly"]()
         if e then
           local e = v:FindFirstChildOfClass("Tool")
           if not e then
@@ -21955,7 +21955,7 @@ Y(function()
   local j = Y["LocalPlayer"]
   local Z = j["Character"] or j["CharacterAdded"]:Wait()
   local H = Z:WaitForChild("HumanoidRootPart", (167831) + (- 167821));
-  (getgenv())["AxlConn"](j["CharacterAdded"], function(v)
+  (getgenv())["RegisConn"](j["CharacterAdded"], function(v)
     Z = v
     H = v:WaitForChild("HumanoidRootPart", (817073) - 817063)
   end)
@@ -22013,13 +22013,13 @@ Y(function()
     if not H then
       return
     end
-    local Y = (getgenv())["AxlGateTarget"]()
+    local Y = (getgenv())["RegisGateTarget"]()
     if Y == false then
       return
     end
     for F, D in D(l:GetChildren()) do
       local y, M, G = E(D)
-      if y and (getgenv())["AxlGateMatch"](D, Y) then
+      if y and (getgenv())["RegisGateMatch"](D, Y) then
         if (G["Position"] - H["Position"])["Magnitude"] <= T["Range"] then
           local F = (G["Position"] - H["Position"])["Unit"]
           v(function()
@@ -22043,7 +22043,7 @@ Y(function()
     if not H then
       return
     end
-    local v = (getgenv())["AxlGateTarget"]()
+    local v = (getgenv())["RegisGateTarget"]()
     if v == false then
       return
     end
@@ -22051,7 +22051,7 @@ Y(function()
     local e = {}
     for D, y in D(l:GetChildren()) do
       local Y, M, G = E(y)
-      if Y and (getgenv())["AxlGateMatch"](y, v) then
+      if Y and (getgenv())["RegisGateMatch"](y, v) then
         local v = (G["Position"] - F)["Magnitude"]
         if v <= p then
           e[# e + (1)] = {
@@ -22098,7 +22098,7 @@ Y(function()
     if F and F:GetAttribute("ServerState") ~= nil then
       return
     end
-    local e = _G["AxlAuraOnly"]()
+    local e = _G["RegisAuraOnly"]()
     if not F or F["ToolTip"] ~= "Blox Fruit" then
       F = nil
       if _G["OtherDoubleAttack"] and not e then
@@ -22119,7 +22119,7 @@ Y(function()
     if not H then
       return
     end
-    local y = (getgenv())["AxlGateTarget"]()
+    local y = (getgenv())["RegisGateTarget"]()
     if y == false then
       return
     end
@@ -22133,7 +22133,7 @@ Y(function()
             local F = Y:FindFirstChild("LeftClickRemote")
             for e, D in D(l:GetChildren()) do
               local Y, M, G = E(D)
-              if Y and ((getgenv())["AxlGateMatch"](D, y) and (G["Position"] - H["Position"])["Magnitude"] <= T["Range"]) then
+              if Y and ((getgenv())["RegisGateMatch"](D, y) and (G["Position"] - H["Position"])["Magnitude"] <= T["Range"]) then
                 local e = (G["Position"] - H["Position"])["Unit"]
                 v(function()
                   F:FireServer(e, (- 322336) + 322337)
@@ -22158,7 +22158,7 @@ Y(function()
   end;
   (getgenv())["FruitAttack"] = b
   while true do
-    if j6() and not (_G["AxlAttackBlocked"] and _G["AxlAttackBlocked"]()) then
+    if j6() and not (_G["RegisAttackBlocked"] and _G["RegisAttackBlocked"]()) then
       t = false
       v(b)
       F(t and .03 or .05)
@@ -22168,7 +22168,7 @@ Y(function()
   end
 end)
 do
-  local v = "        local Players = game:GetService(\"Players\")\n        local localPlayer = Players.LocalPlayer\n        local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\ndo\n    local modules = ReplicatedStorage:WaitForChild(\"Modules\")\n    local UserInputService = game:GetService(\"UserInputService\")\n    local FastGun = {\n        fn = nil,\n        assist = nil,\n        looked = 0,\n        heat = {},\n        last = {},\n        data = {},\n        ShootsPerTarget = { [\"Dual Flintlock\"] = 2 },\n        SpecialShoots = {\n            [\"Skull Guitar\"] = \"Custom\",\n            Bazooka = \"Position\",\n            Cannon = \"Position\",\n            Dragonstorm = \"Overheat\",\n        },\n        input = {\n            UserInputType = (UserInputService.TouchEnabled and not UserInputService.MouseEnabled)\n                and Enum.UserInputType.Touch or Enum.UserInputType.MouseButton1,\n            Position = Vector3.zero,\n        },\n    }\n    local function combatUtil()\n        return require(modules.CombatUtil)\n    end\n    local function findViaAttack()\n        local ok, fn = pcall(function()\n            local cc = require(ReplicatedStorage.Controllers.CombatController)\n            local found\n            if getupvalues then\n                local ups = getupvalues(cc.Attack)\n                found = type(ups) == \"table\" and ups[9] or nil\n            end\n            if type(found) ~= \"function\" and getupvalue then\n                found = getupvalue(cc.Attack, 9)\n            end\n            return found\n        end)\n        if not ok or type(fn) ~= \"function\" then return nil end\n        local checked = false\n        if debug.getconstants then\n            local okc, consts = pcall(debug.getconstants, fn)\n            if okc and type(consts) == \"table\" then\n                checked = true\n                if not table.find(consts, \"LocalShotsLeft\") then\n                    local okn, name = pcall(debug.info, fn, \"n\")\n                    local okp, nparams = pcall(debug.info, fn, \"a\")\n                    if not (okn and name == \"shootGun\" and okp and nparams == 2) then return nil end\n                end\n            end\n        end\n        if not checked and debug.info then\n            local okn, name = pcall(debug.info, fn, \"n\")\n            if okn and type(name) == \"string\" and name ~= \"\" and name ~= \"shootGun\" then return nil end\n        end\n        return fn\n    end\n    local function resolveShootGun()\n        if FastGun.fn then return FastGun.fn end\n        local gap = (FastGun.fails or 0) >= 3 and 30 or 3\n        if tick() - FastGun.looked < gap then return nil end\n        FastGun.looked = tick()\n        FastGun.fn = findViaAttack()\n        if not FastGun.fn and (FastGun.fails or 0) < 3 then pcall(function()\n            for _, f in ipairs(getgc(false)) do\n                if type(f) == \"function\" and f ~= getgenv().AxlGunShoot and islclosure(f) then\n                    local info = debug.getinfo(f)\n                    if info and info.numparams == 2 then\n                        local ok, consts = pcall(debug.getconstants, f)\n                        if ok and type(consts) == \"table\" and table.find(consts, \"LocalShotsLeft\") and table.find(consts, \"LocalTotalShots\") then\n                            FastGun.fn = f\n                            break\n                        end\n                    end\n                end\n            end\n        end) end\n        if FastGun.fn then\n            pcall(function()\n                for _, up in ipairs(getupvalues(FastGun.fn)) do\n                    if type(up) == \"table\" and type(rawget(up, \"getTargetInfo\")) == \"function\" then\n                        FastGun.assist = up\n                        break\n                    end\n                end\n            end)\n        else\n            FastGun.fails = (FastGun.fails or 0) + 1\n        end\n        return FastGun.fn\n    end\n    local function gunData(name)\n        local cached = FastGun.data[name]\n        if cached then return cached end\n        local ok, result = pcall(function()\n            return combatUtil():GetWeaponData(name)\n        end)\n        cached = (ok and type(result) == \"table\") and result or {}\n        FastGun.data[name] = cached\n        return cached\n    end\n    local function aimPartOf(target)\n        if typeof(target) == \"Vector3\" then\n            return { CFrame = CFrame.new(target), Position = target }\n        end\n        if typeof(target) == \"CFrame\" then\n            return { CFrame = target, Position = target.Position }\n        end\n        if typeof(target) ~= \"Instance\" then return nil end\n        if target:IsA(\"BasePart\") then return target end\n        local part = target:FindFirstChild(\"HumanoidRootPart\") or target:FindFirstChild(\"Hitbox\") or target.PrimaryPart\n        if part then return part end\n        local ok, pivot = pcall(function() return target:GetPivot() end)\n        return ok and { CFrame = pivot, Position = pivot.Position } or nil\n    end\n    local function gunReady(tool, data)\n        local now = tick()\n        local cooldown = tonumber(data.Cooldown) or 0.2\n        if data.ShootStyle == \"Gatling\" then\n            local limit = (tonumber(data.OverheatLimit) or 3) - 0.1\n            local state = FastGun.heat[tool.Name]\n            if not state then\n                state = { heat = 0, cooling = false, prev = now }\n                FastGun.heat[tool.Name] = state\n            end\n            local dt = now - state.prev\n            state.prev = now\n            if state.cooling or dt > 0.4 then\n                state.heat = math.max(state.heat - dt, 0)\n                if state.heat <= 0 then state.cooling = false end\n            else\n                state.heat = state.heat + dt\n                if state.heat >= limit then state.cooling = true end\n            end\n            if state.cooling then return false end\n        else\n            if not tool.Enabled or (tonumber(tool:GetAttribute(\"LocalShotsLeft\")) or 1) < 1 then\n                return false\n            end\n            if combatUtil():IsGunReloading(tool) then return false end\n        end\n        return now - (FastGun.last[tool.Name] or 0) >= cooldown\n    end\n    local gunAim, gunAimToken = nil, 0\n    if _G.AxlAimProviders then\n        table.insert(_G.AxlAimProviders, function()\n            return gunAim\n        end)\n    end\n    local mouseModule, mouseTried = nil, false\n    local function getMouseModule()\n        if not mouseTried then\n            mouseTried = true\n            local m = ReplicatedStorage:FindFirstChild(\"Mouse\")\n            if m and m:IsA(\"ModuleScript\") then\n                local ok, res = pcall(require, m)\n                if ok and type(res) == \"table\" then mouseModule = res end\n            end\n        end\n        return mouseModule\n    end\n    local function shootGunAt(target)\n        local character = localPlayer.Character\n        local tool = character and character:FindFirstChildOfClass(\"Tool\")\n        if not tool or tool.ToolTip ~= \"Gun\" then return false end\n        local shootFn = resolveShootGun()\n        local part = aimPartOf(target)\n        if not shootFn or not part then return false end\n        local data = gunData(tool.Name)\n        local okReady, ready = pcall(gunReady, tool, data)\n        if okReady and not ready then return false end\n        local now = tick()\n        local cooldown = tonumber(data.Cooldown) or 0.2\n        local shots = FastGun.ShootsPerTarget[tool.Name] or 1\n        if data.ShootStyle == \"Gatling\" then\n            shots = math.clamp(math.floor((now - (FastGun.last[tool.Name] or 0)) / cooldown), 1, 3)\n        end\n        FastGun.last[tool.Name] = now\n        local assist = FastGun.assist\n        local original = assist and assist.getTargetInfo\n        if assist then\n            pcall(function() assist.getTargetInfo = function() return { Part = part } end end)\n        end\n        local aimPos = part.Position\n        pcall(function()\n            local cam = workspace.CurrentCamera\n            local v = cam:WorldToViewportPoint(aimPos)\n            if v.Z <= 0 or v.X < 0 or v.Y < 0 or v.X > cam.ViewportSize.X or v.Y > cam.ViewportSize.Y then\n                cam.CFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)\n                v = cam:WorldToViewportPoint(aimPos)\n            end\n            local inset = game:GetService(\"GuiService\"):GetGuiInset()\n            FastGun.input.Position = Vector3.new(v.X - inset.X, v.Y - inset.Y, 0)\n        end)\n        gunAimToken = gunAimToken + 1\n        local myAimToken = gunAimToken\n        gunAim = aimPos\n        _G.AxlPressAt = tick()\n        local mouseMod = getMouseModule()\n        local hadHit, oldHit = false, nil\n        if mouseMod then\n            pcall(function()\n                oldHit = rawget(mouseMod, \"Hit\")\n                hadHit = oldHit ~= nil\n                mouseMod.Hit = CFrame.new(aimPos)\n            end)\n        end\n        local fired = 0\n        for _ = 1, shots do\n            local ok, err = pcall(shootFn, tool, FastGun.input)\n            if ok then\n                fired = fired + 1\n                FastGun.errs = 0\n            else\n                FastGun.errs = (FastGun.errs or 0) + 1\n                FastGun.errAt = tick()\n            end\n        end\n        if mouseMod then\n            pcall(function()\n                if hadHit then\n                    mouseMod.Hit = oldHit\n                else\n                    mouseMod.Hit = nil\n                end\n            end)\n        end\n        if assist then pcall(function() assist.getTargetInfo = original end) end\n        task.delay(0.25, function()\n            if gunAimToken == myAimToken then gunAim = nil end\n        end)\n        return fired > 0\n    end\n        getgenv().AxlFastGunShoot = function(tool, target)\n            if not tool or tool.ToolTip ~= \"Gun\" or not target then return false, false end\n            if (FastGun.errs or 0) >= 3 and tick() - (FastGun.errAt or 0) < 15 then return false, false end\n            if not resolveShootGun() then return false, false end\n            local aim = target\n            if FastGun.SpecialShoots[tool.Name] == \"Position\" then\n                local part = aimPartOf(target)\n                aim = part and part.Position\n                if not aim then return false, true end\n            end\n            return shootGunAt(aim), true\n        end\nend\n    "
+  local v = "        local Players = game:GetService(\"Players\")\n        local localPlayer = Players.LocalPlayer\n        local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\ndo\n    local modules = ReplicatedStorage:WaitForChild(\"Modules\")\n    local UserInputService = game:GetService(\"UserInputService\")\n    local FastGun = {\n        fn = nil,\n        assist = nil,\n        looked = 0,\n        heat = {},\n        last = {},\n        data = {},\n        ShootsPerTarget = { [\"Dual Flintlock\"] = 2 },\n        SpecialShoots = {\n            [\"Skull Guitar\"] = \"Custom\",\n            Bazooka = \"Position\",\n            Cannon = \"Position\",\n            Dragonstorm = \"Overheat\",\n        },\n        input = {\n            UserInputType = (UserInputService.TouchEnabled and not UserInputService.MouseEnabled)\n                and Enum.UserInputType.Touch or Enum.UserInputType.MouseButton1,\n            Position = Vector3.zero,\n        },\n    }\n    local function combatUtil()\n        return require(modules.CombatUtil)\n    end\n    local function findViaAttack()\n        local ok, fn = pcall(function()\n            local cc = require(ReplicatedStorage.Controllers.CombatController)\n            local found\n            if getupvalues then\n                local ups = getupvalues(cc.Attack)\n                found = type(ups) == \"table\" and ups[9] or nil\n            end\n            if type(found) ~= \"function\" and getupvalue then\n                found = getupvalue(cc.Attack, 9)\n            end\n            return found\n        end)\n        if not ok or type(fn) ~= \"function\" then return nil end\n        local checked = false\n        if debug.getconstants then\n            local okc, consts = pcall(debug.getconstants, fn)\n            if okc and type(consts) == \"table\" then\n                checked = true\n                if not table.find(consts, \"LocalShotsLeft\") then\n                    local okn, name = pcall(debug.info, fn, \"n\")\n                    local okp, nparams = pcall(debug.info, fn, \"a\")\n                    if not (okn and name == \"shootGun\" and okp and nparams == 2) then return nil end\n                end\n            end\n        end\n        if not checked and debug.info then\n            local okn, name = pcall(debug.info, fn, \"n\")\n            if okn and type(name) == \"string\" and name ~= \"\" and name ~= \"shootGun\" then return nil end\n        end\n        return fn\n    end\n    local function resolveShootGun()\n        if FastGun.fn then return FastGun.fn end\n        local gap = (FastGun.fails or 0) >= 3 and 30 or 3\n        if tick() - FastGun.looked < gap then return nil end\n        FastGun.looked = tick()\n        FastGun.fn = findViaAttack()\n        if not FastGun.fn and (FastGun.fails or 0) < 3 then pcall(function()\n            for _, f in ipairs(getgc(false)) do\n                if type(f) == \"function\" and f ~= getgenv().RegisGunShoot and islclosure(f) then\n                    local info = debug.getinfo(f)\n                    if info and info.numparams == 2 then\n                        local ok, consts = pcall(debug.getconstants, f)\n                        if ok and type(consts) == \"table\" and table.find(consts, \"LocalShotsLeft\") and table.find(consts, \"LocalTotalShots\") then\n                            FastGun.fn = f\n                            break\n                        end\n                    end\n                end\n            end\n        end) end\n        if FastGun.fn then\n            pcall(function()\n                for _, up in ipairs(getupvalues(FastGun.fn)) do\n                    if type(up) == \"table\" and type(rawget(up, \"getTargetInfo\")) == \"function\" then\n                        FastGun.assist = up\n                        break\n                    end\n                end\n            end)\n        else\n            FastGun.fails = (FastGun.fails or 0) + 1\n        end\n        return FastGun.fn\n    end\n    local function gunData(name)\n        local cached = FastGun.data[name]\n        if cached then return cached end\n        local ok, result = pcall(function()\n            return combatUtil():GetWeaponData(name)\n        end)\n        cached = (ok and type(result) == \"table\") and result or {}\n        FastGun.data[name] = cached\n        return cached\n    end\n    local function aimPartOf(target)\n        if typeof(target) == \"Vector3\" then\n            return { CFrame = CFrame.new(target), Position = target }\n        end\n        if typeof(target) == \"CFrame\" then\n            return { CFrame = target, Position = target.Position }\n        end\n        if typeof(target) ~= \"Instance\" then return nil end\n        if target:IsA(\"BasePart\") then return target end\n        local part = target:FindFirstChild(\"HumanoidRootPart\") or target:FindFirstChild(\"Hitbox\") or target.PrimaryPart\n        if part then return part end\n        local ok, pivot = pcall(function() return target:GetPivot() end)\n        return ok and { CFrame = pivot, Position = pivot.Position } or nil\n    end\n    local function gunReady(tool, data)\n        local now = tick()\n        local cooldown = tonumber(data.Cooldown) or 0.2\n        if data.ShootStyle == \"Gatling\" then\n            local limit = (tonumber(data.OverheatLimit) or 3) - 0.1\n            local state = FastGun.heat[tool.Name]\n            if not state then\n                state = { heat = 0, cooling = false, prev = now }\n                FastGun.heat[tool.Name] = state\n            end\n            local dt = now - state.prev\n            state.prev = now\n            if state.cooling or dt > 0.4 then\n                state.heat = math.max(state.heat - dt, 0)\n                if state.heat <= 0 then state.cooling = false end\n            else\n                state.heat = state.heat + dt\n                if state.heat >= limit then state.cooling = true end\n            end\n            if state.cooling then return false end\n        else\n            if not tool.Enabled or (tonumber(tool:GetAttribute(\"LocalShotsLeft\")) or 1) < 1 then\n                return false\n            end\n            if combatUtil():IsGunReloading(tool) then return false end\n        end\n        return now - (FastGun.last[tool.Name] or 0) >= cooldown\n    end\n    local gunAim, gunAimToken = nil, 0\n    if _G.RegisAimProviders then\n        table.insert(_G.RegisAimProviders, function()\n            return gunAim\n        end)\n    end\n    local mouseModule, mouseTried = nil, false\n    local function getMouseModule()\n        if not mouseTried then\n            mouseTried = true\n            local m = ReplicatedStorage:FindFirstChild(\"Mouse\")\n            if m and m:IsA(\"ModuleScript\") then\n                local ok, res = pcall(require, m)\n                if ok and type(res) == \"table\" then mouseModule = res end\n            end\n        end\n        return mouseModule\n    end\n    local function shootGunAt(target)\n        local character = localPlayer.Character\n        local tool = character and character:FindFirstChildOfClass(\"Tool\")\n        if not tool or tool.ToolTip ~= \"Gun\" then return false end\n        local shootFn = resolveShootGun()\n        local part = aimPartOf(target)\n        if not shootFn or not part then return false end\n        local data = gunData(tool.Name)\n        local okReady, ready = pcall(gunReady, tool, data)\n        if okReady and not ready then return false end\n        local now = tick()\n        local cooldown = tonumber(data.Cooldown) or 0.2\n        local shots = FastGun.ShootsPerTarget[tool.Name] or 1\n        if data.ShootStyle == \"Gatling\" then\n            shots = math.clamp(math.floor((now - (FastGun.last[tool.Name] or 0)) / cooldown), 1, 3)\n        end\n        FastGun.last[tool.Name] = now\n        local assist = FastGun.assist\n        local original = assist and assist.getTargetInfo\n        if assist then\n            pcall(function() assist.getTargetInfo = function() return { Part = part } end end)\n        end\n        local aimPos = part.Position\n        pcall(function()\n            local cam = workspace.CurrentCamera\n            local v = cam:WorldToViewportPoint(aimPos)\n            if v.Z <= 0 or v.X < 0 or v.Y < 0 or v.X > cam.ViewportSize.X or v.Y > cam.ViewportSize.Y then\n                cam.CFrame = CFrame.lookAt(cam.CFrame.Position, aimPos)\n                v = cam:WorldToViewportPoint(aimPos)\n            end\n            local inset = game:GetService(\"GuiService\"):GetGuiInset()\n            FastGun.input.Position = Vector3.new(v.X - inset.X, v.Y - inset.Y, 0)\n        end)\n        gunAimToken = gunAimToken + 1\n        local myAimToken = gunAimToken\n        gunAim = aimPos\n        _G.RegisPressAt = tick()\n        local mouseMod = getMouseModule()\n        local hadHit, oldHit = false, nil\n        if mouseMod then\n            pcall(function()\n                oldHit = rawget(mouseMod, \"Hit\")\n                hadHit = oldHit ~= nil\n                mouseMod.Hit = CFrame.new(aimPos)\n            end)\n        end\n        local fired = 0\n        for _ = 1, shots do\n            local ok, err = pcall(shootFn, tool, FastGun.input)\n            if ok then\n                fired = fired + 1\n                FastGun.errs = 0\n            else\n                FastGun.errs = (FastGun.errs or 0) + 1\n                FastGun.errAt = tick()\n            end\n        end\n        if mouseMod then\n            pcall(function()\n                if hadHit then\n                    mouseMod.Hit = oldHit\n                else\n                    mouseMod.Hit = nil\n                end\n            end)\n        end\n        if assist then pcall(function() assist.getTargetInfo = original end) end\n        task.delay(0.25, function()\n            if gunAimToken == myAimToken then gunAim = nil end\n        end)\n        return fired > 0\n    end\n        getgenv().RegisFastGunShoot = function(tool, target)\n            if not tool or tool.ToolTip ~= \"Gun\" or not target then return false, false end\n            if (FastGun.errs or 0) >= 3 and tick() - (FastGun.errAt or 0) < 15 then return false, false end\n            if not resolveShootGun() then return false, false end\n            local aim = target\n            if FastGun.SpecialShoots[tool.Name] == \"Position\" then\n                local part = aimPartOf(target)\n                aim = part and part.Position\n                if not aim then return false, true end\n            end\n            return shootGunAt(aim), true\n        end\nend\n    "
   pcall(function()
     (assert(loadstring(v)))()
   end)
@@ -22182,7 +22182,7 @@ Y(function()
   local M = e(game:GetService("ReplicatedStorage"))
   local G = y["LocalPlayer"]
   local Z = G["Character"] or G["CharacterAdded"]:Wait();
-  (getgenv())["AxlConn"](G["CharacterAdded"], function(v)
+  (getgenv())["RegisConn"](G["CharacterAdded"], function(v)
     Z = v
   end)
   local H = Y:WaitForChild("Enemies")
@@ -22237,13 +22237,13 @@ Y(function()
     if not e then
       return F
     end
-    local y = (getgenv())["AxlGateTarget"]()
+    local y = (getgenv())["RegisGateTarget"]()
     if y == false then
       return F
     end
     for D, Y in D(H:GetChildren()) do
       local M, G, Z = l(Y)
-      if M and (getgenv())["AxlGateMatch"](Y, y) then
+      if M and (getgenv())["RegisGateMatch"](Y, y) then
         local D = (Z["Position"] - e["Position"])["Magnitude"]
         if D <= v then
           j(F, {
@@ -22269,11 +22269,11 @@ Y(function()
     end
     return F:FindFirstChild("Head") or F:FindFirstChild("UpperTorso") or v
   end;
-  (getgenv())["AxlGunShoot"] = function(v, F)
+  (getgenv())["RegisGunShoot"] = function(v, F)
     if not v or not F then
       return
     end
-    local e = (getgenv())["AxlFastGunShoot"]
+    local e = (getgenv())["RegisFastGunShoot"]
     if not e then
       return
     end
@@ -22295,10 +22295,10 @@ Y(function()
     if # F == 427142 + - 427142 then
       return
     end;
-    (getgenv())["AxlGunShoot"](v, F[- 113167 + 113168][- 207926 - (- 207928)])
+    (getgenv())["RegisGunShoot"](v, F[- 113167 + 113168][- 207926 - (- 207928)])
   end
   while true do
-    if j6() and not (_G["AxlAttackBlocked"] and _G["AxlAttackBlocked"]()) then
+    if j6() and not (_G["RegisAttackBlocked"] and _G["RegisAttackBlocked"]()) then
       v(f)
       F(.05)
     else
@@ -22338,7 +22338,7 @@ Y(function()
           return
         end
       end
-      if G6() and (not _G["AutoTtk"] and (not _G["AxlGravityBusy"] and (not D:FindFirstChild("Dragonstorm") and not (_G["Mirage_Find"] or _G["Mirage_Tp"] or _G["Mirage_Gear"] or _G["AutoPullLever"])))) then
+      if G6() and (not _G["AutoTtk"] and (not _G["RegisGravityBusy"] and (not D:FindFirstChild("Dragonstorm") and not (_G["Mirage_Find"] or _G["Mirage_Tp"] or _G["Mirage_Gear"] or _G["AutoPullLever"])))) then
         local v = y:FindFirstChild("Dragonstorm")
         local F = D:FindFirstChildOfClass("Humanoid")
         if v and F then
@@ -22404,7 +22404,7 @@ Y(function()
   local e = game:GetService("VirtualInputManager")
   local D = nil
   local Y = - 908974 + 908974
-  j(_G["AxlAimProviders"], function()
+  j(_G["RegisAimProviders"], function()
     return D
   end)
   local function M(v)
@@ -22419,9 +22419,9 @@ Y(function()
     end
     return M["Size"]["X"]["Scale"] <= .02
   end
-  while (getgenv())["AxlGate"](.2, true, "OtherAutoAttack") do
+  while (getgenv())["RegisGate"](.2, true, "OtherAutoAttack") do
     v(function()
-      if not _G["OtherAutoAttack"] or not G6(true) or _G["AxlAttackBlocked"] and _G["AxlAttackBlocked"]() then
+      if not _G["OtherAutoAttack"] or not G6(true) or _G["RegisAttackBlocked"] and _G["RegisAttackBlocked"]() then
         return
       end
       if _G["AutoMasteryStyles"] or _G["AutoTtk"] or _G["UseDragonstorm"] or _G["MasteryFinish"] then
@@ -22448,7 +22448,7 @@ Y(function()
       if y() - Y < .6 then
         return
       end
-      if _G["AxlGravityBusy"] then
+      if _G["RegisGravityBusy"] then
         return
       end
       if not M(Z["Name"]) then
@@ -22456,9 +22456,9 @@ Y(function()
       end
       Y = y()
       D = T["Position"]
-      _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or (- 881352) - (- 881352)) + (1)
+      _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or (- 881352) - (- 881352)) + (1)
       m(.6, function()
-        _G["AxlKeyGuard"] = f((_G["AxlKeyGuard"] or - 352357 + 352358) - (1), 623629 + - 623629)
+        _G["RegisKeyGuard"] = f((_G["RegisKeyGuard"] or - 352357 + 352358) - (1), 623629 + - 623629)
       end)
       e:SendKeyEvent(true, Enum["KeyCode"]["V"], false, game)
       F(.05)
@@ -22511,14 +22511,14 @@ Y(function()
   local function j(v)
     return v:FindFirstChild(Y[math["random"](# Y)]) or v:FindFirstChild("HumanoidRootPart")
   end
-  while (getgenv())["AxlGate"](nil, true, "FarmWithBuddha") do
+  while (getgenv())["RegisGate"](nil, true, "FarmWithBuddha") do
     if not _G["FarmWithBuddha"] then
       continue
     end
     if not k["Character"] then
       continue
     end
-    local v = (getgenv())["AxlGateTarget"]()
+    local v = (getgenv())["RegisGateTarget"]()
     if v == false then
       continue
     end
@@ -22526,7 +22526,7 @@ Y(function()
     if v == true then
       local v = {}
       for F, e in Z(F) do
-        if _G["AxlGateAllows"](e) then
+        if _G["RegisGateAllows"](e) then
           v[# v + (1)] = e
         end
       end
@@ -22588,7 +22588,7 @@ Y(function()
     end
   end
   D();
-  (getgenv())["AxlConn"](k["CharacterAdded"], function()
+  (getgenv())["RegisConn"](k["CharacterAdded"], function()
     F(1)
     D()
   end)
@@ -22597,7 +22597,7 @@ Y(function()
   local e = game:GetService("VirtualInputManager")
   local Y = false
   local function M(v)
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return
     end
     e:SendKeyEvent(true, v, false, game)
@@ -22616,7 +22616,7 @@ Y(function()
       end
     end
   end
-  _G["AxlPre"]["FarmWithBuddha"] = function()
+  _G["RegisPre"]["FarmWithBuddha"] = function()
     if not G(k["Character"]) then
       return "You don't have the Buddha fruit"
     end
@@ -22654,7 +22654,7 @@ Y(function()
       Y = false
       local l = _G["SeaFarm2"] or _G["SeaFarm3"]
       local a = true
-      if l and not _G["AxlSeaFighting"] then
+      if l and not _G["RegisSeaFighting"] then
         a = false
       end
       local O = e:FindFirstChild("RaceEnergy")
@@ -22789,7 +22789,7 @@ end
 BringEnemy = function()
   local F = - 688522 + 688525
   local y = r6
-  local Y = _G["AutoSkullGuitar"] and _G["AxlSkullZombies"]
+  local Y = _G["AutoSkullGuitar"] and _G["RegisSkullZombies"]
   if Y then
     F = math["huge"]
     y = - 422053 - (- 423053)
@@ -22899,39 +22899,39 @@ Y(function()
     end
   end
 end);
-(getgenv())["AxlConn"](Q["Heartbeat"], function()
+(getgenv())["RegisConn"](Q["Heartbeat"], function()
   if not S then
     return
   end
   local F = y()
-  if F < (_G["AxlSimNext"] or (- 1001712) - (- 1001712)) then
+  if F < (_G["RegisSimNext"] or (- 1001712) - (- 1001712)) then
     return
   end
-  _G["AxlSimNext"] = F + .1
+  _G["RegisSimNext"] = F + .1
   v(function()
     sethiddenproperty(Fy, "MaximumSimulationRadius", (- 910101) + 1000910101)
     sethiddenproperty(Fy, "SimulationRadius", 515494 + 999484506)
   end)
 end)
 local yy, Yy, My = nil, {}, - 78370 + (78370);
-(getgenv())["AxlConn"](Q["Stepped"], LPH_NO_VIRTUALIZE(function()
+(getgenv())["RegisConn"](Q["Stepped"], LPH_NO_VIRTUALIZE(function()
   local v = A["LocalPlayer"]["Character"]
   if v then
     local F = v:FindFirstChild("HumanoidRootPart")
     local e = v:FindFirstChildOfClass("Humanoid")
     if e and e["Sit"] then
-      if _G["AxlRotateOff"] then
+      if _G["RegisRotateOff"] then
         e["AutoRotate"] = true
-        _G["AxlRotateOff"] = false
+        _G["RegisRotateOff"] = false
       end
       return
     end
     if (getgenv())["OnFarm"] and G6() then
       if e then
         e["AutoRotate"] = false
-        _G["AxlRotateOff"] = true
+        _G["RegisRotateOff"] = true
       end
-      if F and not _G["AxlGravityBusy"] then
+      if F and not _G["RegisGravityBusy"] then
         F["Velocity"] = Vector3["zero"]
         F["RotVelocity"] = Vector3["zero"]
         F["AssemblyLinearVelocity"] = Vector3["zero"]
@@ -22955,12 +22955,12 @@ local yy, Yy, My = nil, {}, - 78370 + (78370);
       end
     else
       if e then
-        if y() < (_G["AxlFaceUntil"] or 224495 - 224495) then
+        if y() < (_G["RegisFaceUntil"] or 224495 - 224495) then
           e["AutoRotate"] = false
-          _G["AxlRotateOff"] = true
-        elseif _G["AxlRotateOff"] then
+          _G["RegisRotateOff"] = true
+        elseif _G["RegisRotateOff"] then
           e["AutoRotate"] = true
-          _G["AxlRotateOff"] = false
+          _G["RegisRotateOff"] = false
         end
       end
     end
@@ -23313,14 +23313,14 @@ do
       l = require((z:WaitForChild("Util")):WaitForChild("GetWaterHeightAtLocation"))
     end)
     Y(function()
-      while (getgenv())["AxlGate"]((- 334562) + 334564, true, "AutoBuyBait") do
+      while (getgenv())["RegisGate"]((- 334562) + 334564, true, "AutoBuyBait") do
         if _G["AutoBuyBait"] and not Y6 then
           E()
         end
       end
     end)
     Y(function()
-      while (getgenv())["AxlGate"](766840.5 - 766839, true, "AutoOpenSunkenChest") do
+      while (getgenv())["RegisGate"](766840.5 - 766839, true, "AutoOpenSunkenChest") do
         if _G["AutoOpenSunkenChest"] and not Y6 then
           v(function()
             local v = k:FindFirstChild("Backpack")
@@ -23357,7 +23357,7 @@ do
             if not Y or not G then
               return
             end
-            if _G["AxlGravityBusy"] then
+            if _G["RegisGravityBusy"] then
               return
             end
             local a = e:FindFirstChildOfClass("Tool")
@@ -23381,7 +23381,7 @@ do
             end
             N()
             if a then
-              local D = T["Rod"]["MaxLaunchDistance"]
+              local D = T["Rod"]["MRegisaunchDistance"]
               local G = l(Y["Position"])
               local O = e["Head"]["Position"]
               local E = Y["CFrame"]["LookVector"] * D
@@ -23432,7 +23432,7 @@ do
       end
     end)
     Y(function()
-      while (getgenv())["AxlGate"](191047 + - 191046, true, "AutoFishingQuest") do
+      while (getgenv())["RegisGate"](191047 + - 191046, true, "AutoFishingQuest") do
         if _G["AutoFishingQuest"] and not Y6 then
           v(function()
             if not t() then
@@ -23443,7 +23443,7 @@ do
       end
     end)
     Y(function()
-      while (getgenv())["AxlGate"]((364935) - 364930, true, "AutoQuestComplete") do
+      while (getgenv())["RegisGate"]((364935) - 364930, true, "AutoQuestComplete") do
         if _G["AutoQuestComplete"] and not Y6 then
           v(function()
             local F = t()
@@ -23458,7 +23458,7 @@ do
       end
     end)
     Y(function()
-      while (getgenv())["AxlGate"](404789 - 404784, true, "AutoSellFish") do
+      while (getgenv())["RegisGate"](404789 - 404784, true, "AutoSellFish") do
         if _G["AutoSellFish"] and not Y6 then
           v(function()
             local v = o()
@@ -23473,7 +23473,7 @@ do
       end
     end)
     Y(function()
-      while (getgenv())["AxlGate"]((288443) + - 288442.5, true, "AutoSkillRod") do
+      while (getgenv())["RegisGate"]((288443) + - 288442.5, true, "AutoSkillRod") do
         if _G["AutoSkillRod"] and not Y6 then
           v(function()
             O["Abilities"]:InvokeServer("Z", true)
@@ -23514,7 +23514,7 @@ do
         end
       end
     end);
-    (getgenv())["AxlConn"](Q["RenderStepped"], LPH_NO_VIRTUALIZE(function()
+    (getgenv())["RegisConn"](Q["RenderStepped"], LPH_NO_VIRTUALIZE(function()
       if not _G["FishSlap"] or Y6 then
         return
       end
@@ -23568,7 +23568,7 @@ v(function()
     return y() - f6 < O6
   end
   _G["SeaSafeMode"] = false
-  _G["AxlBoatIds"] = {
+  _G["RegisBoatIds"] = {
     ["Pirate Grand Brigade"] = "PirateGrandBrigade",
     ["Marine Grand Brigade"] = "MarineGrandBrigade",
     ["Pirate Brigade"] = "PirateBrigade";
@@ -23702,12 +23702,12 @@ v(function()
     return F and F["Position"]["Y"] or nil
   end
   local function W6(e)
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return
     end
-    _G["AxlKeyGuard"] = (_G["AxlKeyGuard"] or - 898664 + 898664) + (1)
+    _G["RegisKeyGuard"] = (_G["RegisKeyGuard"] or - 898664 + 898664) + (1)
     m(.6, function()
-      _G["AxlKeyGuard"] = f((_G["AxlKeyGuard"] or 568530 + - 568529) - (1), (- 989779) - (- 989779))
+      _G["RegisKeyGuard"] = f((_G["RegisKeyGuard"] or 568530 + - 568529) - (1), (- 989779) - (- 989779))
     end)
     v(function()
       O:SendKeyEvent(true, Enum["KeyCode"][e], false, game)
@@ -23716,7 +23716,7 @@ v(function()
     end)
   end
   local function Q6(v)
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return nil
     end
     local e = k["Character"]
@@ -23741,7 +23741,7 @@ v(function()
     return nil
   end
   local function s6()
-    if _G["AxlGravityBusy"] then
+    if _G["RegisGravityBusy"] then
       return nil
     end
     local v = k["Character"]
@@ -23885,7 +23885,7 @@ v(function()
   end
   local function R6(F, e)
     local D = s6()
-    local Y = (getgenv())["AxlGunShoot"]
+    local Y = (getgenv())["RegisGunShoot"]
     if not D or not Y or not F then
       return
     end
@@ -24056,7 +24056,7 @@ v(function()
     ["model"] = nil;
     ["connection"] = nil
   }
-  _G["AxlDodging"] = false
+  _G["RegisDodging"] = false
   Yy["animations"] = {
     ["rbxassetid://8708221792"] = 700026 + - 700023.5,
     ["rbxassetid://8708222556"] = .9
@@ -24127,7 +24127,7 @@ v(function()
   Y(function()
     local v = workspace:WaitForChild("_WorldOrigin", - 70960 + 70970)
     if v then
-      (getgenv())["AxlConn"](v["ChildAdded"], function(v)
+      (getgenv())["RegisConn"](v["ChildAdded"], function(v)
         Y(function()
           Yy["onEffect"](v)
         end)
@@ -24151,7 +24151,7 @@ v(function()
       y = Yy["point"]
     end
     if y and v then
-      _G["AxlDodging"] = true;
+      _G["RegisDodging"] = true;
       (getgenv())["TweenManager"]["CancelTweenOnly"]()
       if ey then
         ey:Cancel()
@@ -24163,8 +24163,8 @@ v(function()
       return true
     end
     Yy["point"] = nil
-    if _G["AxlDodging"] then
-      _G["AxlDodging"] = false
+    if _G["RegisDodging"] then
+      _G["RegisDodging"] = false
       local F = Yy["back"]
       Yy["back"] = nil
       if v and Fy then
@@ -24176,7 +24176,7 @@ v(function()
     end
     return false
   end;
-  (getgenv())["AxlConn"](E["Heartbeat"], LPH_NO_VIRTUALIZE(function()
+  (getgenv())["RegisConn"](E["Heartbeat"], LPH_NO_VIRTUALIZE(function()
     local v = k["Character"] and k["Character"]:FindFirstChild("HumanoidRootPart")
     if Yy["step"](v) then
       return
@@ -24311,7 +24311,7 @@ v(function()
     end
   end
   Y(function()
-    while (getgenv())["AxlGateFn"](nil, P6) do
+    while (getgenv())["RegisGateFn"](nil, P6) do
       if P6() then
         v(function()
           if I and not (P[z] and d6(I, g6[z])) then
@@ -24328,7 +24328,7 @@ v(function()
             return
           end
           if not I then
-            _G["AxlSeaFighting"] = false
+            _G["RegisSeaFighting"] = false
             o = false
             Fy = nil
             _G["SeaWeapon"] = nil
@@ -24337,7 +24337,7 @@ v(function()
             F(.15)
             return
           end
-          _G["AxlSeaFighting"] = true
+          _G["RegisSeaFighting"] = true
           local v = g6[z]
           local e = n6(I, v)
           if e then
@@ -24372,7 +24372,7 @@ v(function()
           end
         end)
       else
-        _G["AxlSeaFighting"] = false
+        _G["RegisSeaFighting"] = false
         I = nil
         Fy = nil
         _G["SeaWeapon"] = nil
@@ -24382,7 +24382,7 @@ v(function()
     end
   end)
   Y(function()
-    while (getgenv())["AxlGateFn"](.2, function()
+    while (getgenv())["RegisGateFn"](.2, function()
       return P6() or J6["UseDragonstorm"] and J6["UseDragonstorm"]["Value"]
     end) do
       local v = J6["UseDragonstorm"] and J6["UseDragonstorm"]["Value"] or false
@@ -24666,7 +24666,7 @@ v(function()
       F()
     end
   end);
-  (getgenv())["AxlConn"](k["CharacterAdded"], function()
+  (getgenv())["RegisConn"](k["CharacterAdded"], function()
     s = false
     K = false
   end)
@@ -24695,7 +24695,7 @@ v(function()
       end
     end
   end);
-  (getgenv())["AxlConn"](E["Heartbeat"], LPH_NO_VIRTUALIZE(function()
+  (getgenv())["RegisConn"](E["Heartbeat"], LPH_NO_VIRTUALIZE(function()
     if not n then
       return
     end
@@ -24770,7 +24770,7 @@ v(function()
     local F = {}
     local e = - 822648 - (- 822648)
     local Y, M, G = {}, nil, (- 225737) + 225737;
-    (getgenv())["AxlConn"](E["Stepped"], LPH_NO_VIRTUALIZE(function()
+    (getgenv())["RegisConn"](E["Stepped"], LPH_NO_VIRTUALIZE(function()
       if not A or not (_G["SeaFarm2"] or _G["SeaFarm3"] or _G["SpinBoatState"] or _G["Prehis_Find"] or _G["Kitsune_Find"] or _G["Mirage_Find"]) then
         return
       end
@@ -24873,7 +24873,7 @@ v(function()
     ty = nil
     by = nil
   end;
-  (getgenv())["AxlConn"](E["Heartbeat"], LPH_NO_VIRTUALIZE(function(F)
+  (getgenv())["RegisConn"](E["Heartbeat"], LPH_NO_VIRTUALIZE(function(F)
     if not A then
       return
     end
@@ -24967,7 +24967,7 @@ v(function()
     end
     if B ~= "dragon" and B ~= "combo" then
       o = false
-      _G["AxlDropDragonstorm"]()
+      _G["RegisDropDragonstorm"]()
     end
   end
   local Ry = "Sea Events only work in Sea 2 and Sea 3"
@@ -25145,7 +25145,7 @@ v(function()
       ["Values"] = X6;
       ["Multi"] = false
     })):OnChanged(function(v)
-      t = _G["AxlBoatIds"][v] or v
+      t = _G["RegisBoatIds"][v] or v
     end)
     Sy({
       "Ships";
@@ -25164,7 +25164,7 @@ v(function()
       ["Values"] = X6,
       ["Multi"] = false
     })):OnChanged(function(v)
-      t = _G["AxlBoatIds"][v] or v
+      t = _G["RegisBoatIds"][v] or v
     end);
     (p6["Sea"]:AddDropdown("SeaLevel", {
       ["Title"] = "Select Level Sea",
@@ -25310,7 +25310,7 @@ do
     l = true
   end
   v(function()
-    (getgenv())["AxlConn"](A["LocalPlayer"]["OnTeleport"], function()
+    (getgenv())["RegisConn"](A["LocalPlayer"]["OnTeleport"], function()
       v(function()
         q["Save"]()
       end)
@@ -25561,11 +25561,11 @@ do
   do
     local F = game:GetService("Lighting")
     local e = game:GetService("RunService");
-    (getgenv())["AxlConn"](F:GetPropertyChangedSignal("FogEnd"), O)
+    (getgenv())["RegisConn"](F:GetPropertyChangedSignal("FogEnd"), O)
     pcall(function()
-      e:UnbindFromRenderStep("AxlNoFog")
+      e:UnbindFromRenderStep("RegisNoFog")
     end);
-    (getgenv())["AxlConn"](F["DescendantAdded"], function(F)
+    (getgenv())["RegisConn"](F["DescendantAdded"], function(F)
       if M and F:IsA("Atmosphere") then
         task["defer"](function()
           v(T, F)
@@ -25750,7 +25750,7 @@ do
     end
     if not j then
       local F = T("BillboardGui")
-      F["Name"] = "AxlEsp"
+      F["Name"] = "RegisEsp"
       F["Size"] = UDim2["new"]((744012) - 744012, (1005706) - 1005446, 462893 - 462893, - 684656 + 684712)
       F["StudsOffset"] = Y or M(- 855241 + 855241, - 908589 - (- 908591), (- 362001) - (- 362001))
       F["AlwaysOnTop"] = true
@@ -25791,7 +25791,7 @@ do
     local y = D[F]
     if not y or not y["Parent"] then
       y = T("Part")
-      y["Name"] = "AxlEspAnchor"
+      y["Name"] = "RegisEspAnchor"
       y["Transparency"] = (188404) + (- 188403)
       y["Size"] = M(- 401547 - (- 401548), 121553 - 121552, - 822022 - (- 822023))
       y["Anchored"] = true
@@ -25894,14 +25894,14 @@ do
     local F = {}
     for D, y in D(G:GetTagged("BerryBush")) do
       v(function()
-        local v = (_G["AxlBerryInfo"] or L)(y)
+        local v = (_G["RegisBerryInfo"] or L)(y)
         if not v then
           return
         end
         local D = (v["anchor"]:GetPivot())["Position"]
         F[y] = true
         local Y = N("Berries", y, e(D))
-        local M = _G["AxlBerryName"] and _G["AxlBerryName"](y) or _G["AxlBerryDebug"] and _G["AxlBerryDebug"](y) or v["name"]
+        local M = _G["RegisBerryName"] and _G["RegisBerryName"](y) or _G["RegisBerryDebug"] and _G["RegisBerryDebug"](y) or v["name"]
         B("Berries", y, Y, "[" .. (H(M) .. ("]\n" .. J(D))))
       end)
     end
@@ -26235,8 +26235,8 @@ do
   end)
   O("Berry", function()
     local F, e = v(function()
-      if _G["AxlBerryExists"] then
-        return _G["AxlBerryExists"]()
+      if _G["RegisBerryExists"] then
+        return _G["RegisBerryExists"]()
       end
       for v, F in D(j:GetTagged("BerryBush")) do
         if F["Parent"] and next(F:GetAttributes()) ~= nil then
@@ -26284,7 +26284,7 @@ do
     return false, "Not spawned"
   end))
   Y(function()
-    while F(_G["AxlPerf"]["statusInterval"]) do
+    while F(_G["RegisPerf"]["statusInterval"]) do
       for F, D in D(Z) do
         v(function()
           local v, F = D["check"]()
@@ -26358,7 +26358,7 @@ Y(function()
           j(e, "AutoBerry")
         },
         ["busy"] = function()
-          return _G["AxlBerryHasWork"] ~= nil and _G["AxlBerryHasWork"]()
+          return _G["RegisBerryHasWork"] ~= nil and _G["RegisBerryHasWork"]()
         end
       };
       {
@@ -26379,7 +26379,7 @@ Y(function()
               return true
             end
             if z:FindFirstChild(F) then
-              local v = (getgenv())["AxlEliteQuest"]
+              local v = (getgenv())["RegisEliteQuest"]
               if v and v(F) then
                 return true
               end
@@ -26592,7 +26592,7 @@ Y(function()
       local e, D = v(F["busy"])
       return e and (D and true) or false
     end
-    _G["AxlTriggerBusy"] = {}
+    _G["RegisTriggerBusy"] = {}
     do
       local e = {}
       for v, F in D(f) do
@@ -26603,54 +26603,54 @@ Y(function()
         end
       end
       e["Kitsune_Tp"] = function()
-        return _G["AxlKitsuneTpBusy"] ~= nil and _G["AxlKitsuneTpBusy"]()
+        return _G["RegisKitsuneTpBusy"] ~= nil and _G["RegisKitsuneTpBusy"]()
       end
       e["Kitsune_Collect"] = function()
-        return _G["AxlKitsuneCollectBusy"] ~= nil and _G["AxlKitsuneCollectBusy"]()
+        return _G["RegisKitsuneCollectBusy"] ~= nil and _G["RegisKitsuneCollectBusy"]()
       end
       e["Mirage_Tp"] = function()
-        return _G["AxlMirageUp"] ~= nil and _G["AxlMirageUp"]()
+        return _G["RegisMirageUp"] ~= nil and _G["RegisMirageUp"]()
       end
       e["Mirage_Gear"] = e["Mirage_Tp"]
       Y(function()
-        while F(_G["AxlPerf"]["schedulerInterval"]) do
+        while F(_G["RegisPerf"]["schedulerInterval"]) do
           for F, e in Z(e) do
             if _G[F] then
               local D, y = v(e)
-              _G["AxlTriggerBusy"][F] = D and (y and true) or false
+              _G["RegisTriggerBusy"][F] = D and (y and true) or false
             else
-              _G["AxlTriggerBusy"][F] = false
+              _G["RegisTriggerBusy"][F] = false
             end
           end
         end
       end)
     end
     while true do
-      F(_G["AxlPerf"]["schedulerInterval"])
+      F(_G["RegisPerf"]["schedulerInterval"])
       v(function()
         if Y6 or k:GetAttribute("IslandRaiding") then
           N = nil
-          _G["AxlPriorityHolder"] = nil
+          _G["RegisPriorityHolder"] = nil
           Q(true)
           return
         end
         local F = nil
-        if _G["AutoTushita"] and _G["AxlTushitaDoing"] then
+        if _G["AutoTushita"] and _G["RegisTushitaDoing"] then
           F = {}
         elseif _G["AutoYama"] then
-          if _G["AxlYamaState"] == "katana" then
+          if _G["RegisYamaState"] == "katana" then
             F = {}
-          elseif _G["AxlYamaState"] == "elite" then
+          elseif _G["RegisYamaState"] == "elite" then
             F = {
               [c] = true
             }
           end
-        elseif _G["AutoSkullGuitar"] and _G["AxlSkullState"] ~= "wait" then
-          if _G["AxlSkullState"] == "chest" then
+        elseif _G["AutoSkullGuitar"] and _G["RegisSkullState"] ~= "wait" then
+          if _G["RegisSkullState"] == "chest" then
             F = {
               [h] = true
             }
-          elseif _G["AxlSkullState"] == "raid" then
+          elseif _G["RegisSkullState"] == "raid" then
             F = {
               [p] = true
             }
@@ -26660,7 +26660,7 @@ Y(function()
         end
         if F then
           N = nil
-          _G["AxlPriorityHolder"] = nil
+          _G["RegisPriorityHolder"] = nil
           Q(F)
           return
         end
@@ -26693,8 +26693,8 @@ Y(function()
             Y[F["key"]] = true
           end
         else
-          if N ~= nil and (getgenv())["AxlGravityReset"] then
-            v((getgenv())["AxlGravityReset"])
+          if N ~= nil and (getgenv())["RegisGravityReset"] then
+            v((getgenv())["RegisGravityReset"])
           end
           N = nil
           local F = false
@@ -26721,7 +26721,7 @@ Y(function()
             end
           end
         end
-        _G["AxlPriorityHolder"] = N
+        _G["RegisPriorityHolder"] = N
         Q(Y)
       end)
     end
@@ -26738,8 +26738,8 @@ Y(function()
   Y6 = false
   v(O6)
   v(function()
-    if _G["AxlRefreshBoss"] then
-      _G["AxlRefreshBoss"]()
+    if _G["RegisRefreshBoss"] then
+      _G["RegisRefreshBoss"]()
     end
   end)
   b:Notify({
