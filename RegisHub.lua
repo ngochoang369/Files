@@ -26744,7 +26744,7 @@ Y(function()
   end)
   b:Notify({
     ["Title"] = "RegisHub";
-    ["Content"] = "Interface loaded successfully.",
+    ["Content"] = "Giao diện đã được tải thành công.",
     ["Duration"] = (- 786577) - (- 786582)
   })
   while F(60) do
