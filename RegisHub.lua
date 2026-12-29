@@ -96,8 +96,7 @@ end
 if B["Team"] == nil then
   v(function()
     g["Remotes"]["CommF_"]:InvokeServer("SetTeam", "Marines")
-  end)
-  F(2)
+  end)F(2)
 end
 local N = "https://raw.githubusercontent.com/ngochoang369/Script/refs/heads/main/Utilities/"
 local function o(e, D)
@@ -140,8 +139,7 @@ for F, e in D(t) do
     L[F] = {
       ["ok"] = D,
       ["compiled"] = y
-    }
-    P = P - (1)
+    }P = P - (1)
   end)
 end
 while P > 45433 + - 45433 do
@@ -3657,7 +3655,7 @@ _G["RegisPre"] = {}
 do
   local F = {
     ["StartFarm"] = {
-      ["title"] = "Start Farm"
+      ["title"] = "Bắt đầu farm"
     },
     ["AutoMaterial"] = {
       ["title"] = "Farm Material"
@@ -3987,13 +3985,13 @@ do
   })
 end
 do
-  p6["Main"]:AddSection("Hệ thống cày cấp")
+  p6["Main"]:AddSection("Chính")
   local M = p6["Main"]:AddDropdown("Character", {
     ["Title"] = "Method Farm";
     ["Description"] = "Chọn chế độ farm",
     ["Values"] = {
       "Cày Level",
-      "Cày Bone";
+      "Cày Xương";
       "Cày Katakuri";
       "Cày Tyrant";
       "Aura Farming ☠️💦"
@@ -4005,7 +4003,7 @@ do
     O6()
   end)
   local j = p6["Main"]:AddToggle("StartFarm", {
-    ["Title"] = "Start Farm",
+    ["Title"] = "Bắt đầu farm",
     ["Description"] = "Starts farming",
     ["Default"] = false
   })
@@ -11264,7 +11262,7 @@ do
   (p6["Misc"]:AddToggle("FpsBoost", {
     ["Title"] = "Fps Boost";
     ["Description"] = "Gray map, no textures or effects",
-    ["Default"] = true
+    ["Default"] = false
   })):OnChanged(function(F)
     _G["FpsBoostOn"] = F
     Y(function()
@@ -14546,64 +14544,49 @@ do
     }
     local Y = {
       {
-        "Melee",
-        "Z"
+        "Melee","Z"
       },
       {
-        "Melee";
-        "X"
+        "Melee";"X"
       };
       {
-        "Melee";
-        "C"
+        "Melee";"C"
       },
       {
-        "Melee",
-        "V"
+        "Melee","V"
       },
       {
-        "Sword";
-        "Z"
+        "Sword";"Z"
       };
       {
-        "Sword";
-        "X"
+        "Sword";"X"
       },
       {
-        "Sword",
-        "C"
+        "Sword","C"
       },
       {
-        "Sword";
-        "V"
+        "Sword";"V"
       },
       {
-        "Fruit",
-        "Z"
+        "Fruit","Z"
       };
       {
-        "Fruit",
-        "X"
+        "Fruit","X"
       };
       {
-        "Fruit";
-        "C"
+        "Fruit";"C"
       };
       {
-        "Gun";
-        "Z"
+        "Gun";"Z"
       };
       {
-        "Gun",
-        "X"
+        "Gun","X"
       },
       {
-        "Gun",
-        "C"
+        "Gun","C"
       },
       {
-        "Gun";
-        "V"
+        "Gun";"V"
       }
     }
     local M = {
@@ -25011,63 +24994,33 @@ v(function()
     p6["Sea"]:AddSection("Configure Skills for Sea Events");
     (p6["Sea"]:AddDropdown("SeaMeleeSkills", {
       ["Title"] = "Melee Skills",
-      ["Values"] = {
-        "Z",
-        "X";
-        "C"
-      },
+      ["Values"] = {"Z","X";"C"},
       ["Multi"] = true,
-      ["Default"] = {
-        "Z";
-        "X",
-        "C"
-      }
+      ["Default"] = {"Z";"X","C"}
     })):OnChanged(function(v)
       q["Melee"] = b6(v)
     end);
     (p6["Sea"]:AddDropdown("SeaSwordSkills", {
       ["Title"] = "Sword Skills",
-      ["Values"] = {
-        "Z";
-        "X"
-      };
+      ["Values"] = {"Z";"X"};
       ["Multi"] = true;
-      ["Default"] = {
-        "Z",
-        "X"
-      }
+      ["Default"] = {"Z","X"}
     })):OnChanged(function(v)
       q["Sword"] = b6(v)
     end);
     (p6["Sea"]:AddDropdown("SeaGunSkills", {
       ["Title"] = "Gun Skills";
-      ["Values"] = {
-        "Z";
-        "X"
-      },
+      ["Values"] = {"Z";"X"},
       ["Multi"] = true,
-      ["Default"] = {
-        "Z";
-        "X"
-      }
+      ["Default"] = {"Z";"X"}
     })):OnChanged(function(v)
       q["Gun"] = b6(v)
     end);
     (p6["Sea"]:AddDropdown("SeaFruitSkills", {
       ["Title"] = "Blox Fruit Skills";
-      ["Values"] = {
-        "Z";
-        "X";
-        "C";
-        "V",
-        "F"
-      };
+      ["Values"] = {"Z";"X";"C";"V","F"};
       ["Multi"] = true,
-      ["Default"] = {
-        "Z",
-        "X";
-        "C"
-      }
+      ["Default"] = {"Z","X";"C"}
     })):OnChanged(function(v)
       q["Blox Fruit"] = b6(v)
     end)
@@ -25090,7 +25043,7 @@ v(function()
   end
   local function Cy()
     (p6["Sea"]:AddToggle("SeaStartFarm", {
-      ["Title"] = "Start Farm",
+      ["Title"] = "Bắt đầu farm",
       ["Description"] = "Farms sea events",
       ["Default"] = false
     })):OnChanged(a6("SeaStartFarm", A, Ry, function(F)
@@ -25210,10 +25163,7 @@ v(function()
       ["Default"] = false
     })):OnChanged(function(v)
       _G["ResetWhenBoatBreaks"] = v
-    end)
-    uy()
-    xy()
-    Vy()
+    end)uy()xy()Vy()
   end
 end)
 do
@@ -25405,49 +25355,7 @@ do
     ["Description"] = "Redeems codes";
     ["Callback"] = function()
       local F = {
-        "KITT_RESET";
-        "Sub2UncleKizaru",
-        "SUB2GAMERROBOT_RESET1";
-        "Sub2Fer999",
-        "Enyu_is_Pro",
-        "JCWK";
-        "StarcodeHEO";
-        "MagicBus",
-        "KittGaming",
-        "Sub2CaptainMaui",
-        "Sub2OfficalNoobie",
-        "TheGreatAce",
-        "Sub2NoobMaster123",
-        "Sub2Daigrock";
-        "Axiore";
-        "StrawHatMaine";
-        "TantaiGaming",
-        "Bluxxy";
-        "SUB2GAMERROBOT_EXP1",
-        "Chandler";
-        "NOMOREHACK";
-        "BANEXPLOIT";
-        "WildDares";
-        "BossBuild",
-        "GetPranked",
-        "EARN_FRUITS",
-        "FIGHT4FRUIT",
-        "NOEXPLOITER";
-        "NOOB2ADMIN";
-        "CODESLIDE";
-        "ADMINHACKED";
-        "ADMINDARES",
-        "fruitconcepts",
-        "krazydares",
-        "TRIPLEABUSE";
-        "SEATROLLING";
-        "24NOADMIN",
-        "REWARDFUN";
-        "NEWTROLL";
-        "fudd10_v2";
-        "Fudd10";
-        "Bignews",
-        "SECRET_ADMIN"
+        "KITT_RESET";"Sub2UncleKizaru","SUB2GAMERROBOT_RESET1";"Sub2Fer999","Enyu_is_Pro","JCWK";"StarcodeHEO";"MagicBus","KittGaming","Sub2CaptainMaui","Sub2OfficalNoobie","TheGreatAce","Sub2NoobMaster123","Sub2Daigrock";"Axiore";"StrawHatMaine";"TantaiGaming","Bluxxy";"SUB2GAMERROBOT_EXP1","Chandler";"NOMOREHACK";"BANEXPLOIT";"WildDares";"BossBuild","GetPranked","EARN_FRUITS","FIGHT4FRUIT","NOEXPLOITER";"NOOB2ADMIN";"CODESLIDE";"ADMINHACKED";"ADMINDARES","fruitconcepts","krazydares","TRIPLEABUSE";"SEATROLLING";"24NOADMIN","REWARDFUN";"NEWTROLL";"fudd10_v2";"Fudd10";"Bignews","SECRET_ADMIN"
       }
       for F, e in D(F) do
         v(function()
