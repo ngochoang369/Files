@@ -3591,8 +3591,8 @@ do
   end)
 end
 local p6 = {
-  ["Home"] = c6:AddTab({
-    ["Title"] = "Home",
+  ["Discord"] = c6:AddTab({
+    ["Title"] = "Discord",
     ["Icon"] = "rbxassetid://10734964441"
   }),
   ["Main"] = c6:AddTab({
@@ -3978,7 +3978,7 @@ do
 end
 do
   p6["Discord"]:AddDiscord({
-    ["Title"] = "NgocHoang P13N💦",
+    ["Title"] = "NgocHoang P13N",
     ["Link"] = "https://discord.gg/ZQHKuECKkS";
     ["Banner"] = "131530888678640",
     ["Icon"] = "93955881747961",
@@ -3987,16 +3987,15 @@ do
   })
 end
 do
-  p6["Main"]:AddSection("Chính")
+  p6["Main"]:AddSection("Farming System")
   local M = p6["Main"]:AddDropdown("Character", {
-    ["Title"] = "Tùy chọn farm";
-    ["Description"] = "Chọn chế độ farm",
+    ["Title"] = "Method Farm";
+    ["Description"] = "Select method",
     ["Values"] = {
-      "Cày cấp",
-      "Cày xương";
-      "Cày Katakuri";
-      "Cày Tyrant"
-      "Farming Aura☠️"
+      "Farm Level",
+      "Farm Bone";
+      "Farm Katakuri";
+      "Farm Tyrant"
     },
     ["Multi"] = false,
     ["Default"] = - 1003920 + 1003921
@@ -4012,7 +4011,7 @@ do
   j:OnChanged(function()
     O6()
   end);
-  (p6["Main"]p6["Main"]:AddToggle("AcceptQuest", {
+  (p6["Main"]:AddToggle("AcceptQuest", {
     ["Title"] = "Accept Quest",
     ["Description"] = "Takes the quest while farming";
     ["Default"] = false
