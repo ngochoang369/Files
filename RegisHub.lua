@@ -114,7 +114,7 @@ local function o(e, D)
   end
   if not y then
     if D then
-      error("Axl Hub: could not download " .. e)
+      error("RegisHub: Không thể tải xuống " .. e)
     end
     return function()
     end
@@ -122,7 +122,7 @@ local function o(e, D)
   local Y, M = loadstring(y)
   if not Y then
     if D then
-      error("Axl Hub: could not load " .. (e .. (" (" .. (H(M) .. ")"))))
+      error("RegisHub: Không thể tải " .. (e .. (" (" .. (H(M) .. ")"))))
     end
     return function()
     end
@@ -149,7 +149,7 @@ while P > 45433 + - 45433 do
 end
 for v, F in D(L) do
   if not F or not F["ok"] or G(F["compiled"]) ~= "function" then
-    error("Axl Hub: failed to load required UI library #" .. H(v))
+    error("RegisHub: Không thể tải thư viện giao diện người dùng cần thiết. #" .. H(v))
   end
 end
 local b = L[- 1031883 + 1031884]["compiled"]()
@@ -2948,7 +2948,7 @@ local function a6(F, e, D, y)
         return
       end
       b:Notify({
-        ["Title"] = "Axl Hub",
+        ["Title"] = "RegisHub",
         ["Content"] = D;
         ["Duration"] = - 198748 - (- 198753)
       })
@@ -2970,8 +2970,8 @@ local function O6()
   local D = F["StartFarm"] and F["StartFarm"]["Value"]
   if D and ((e == "Farm Bone" or e == "Farm Katakuri" or e == "Farm Tyrant") and not n) then
     b:Notify({
-      ["Title"] = "Axl Hub";
-      ["Content"] = e .. " only works in Sea 3";
+      ["Title"] = "RegisHub";
+      ["Content"] = e .. " chỉ hoạt động ở Sea 3";
       ["Duration"] = (- 572285) - (- 572290)
     })
     D = false
@@ -3330,7 +3330,7 @@ Y(function()
   end
 end)
 local c6 = b:CreateWindow({
-  ["Title"] = "Axl Hub";
+  ["Title"] = "RegisHub";
   ["SubTitle"] = "Blox Fruit",
   ["TabWidth"] = - 83517 - (- 83677),
   ["Size"] = UDim2["fromOffset"]((- 860315) + (860895), - 533143 + (533563));
@@ -3379,7 +3379,7 @@ do
                 if v > 1048106 - (1045606) then
                   return false
                 end
-                if e:IsA("TextLabel") and e["Text"] == "Axl Hub" then
+                if e:IsA("TextLabel") and e["Text"] == "RegisHub" then
                   return true
                 end
               end
@@ -3931,7 +3931,7 @@ do
         local F, D = v(T)
         if F and G(D) == "string" then
           b:Notify({
-            ["Title"] = "Axl Hub";
+            ["Title"] = "RegisHub";
             ["Content"] = D,
             ["Duration"] = - 771614 - (- 771619)
           })
@@ -3949,7 +3949,7 @@ do
             if F and F["Value"] == true then
               M(v)
               b:Notify({
-                ["Title"] = "Axl Hub",
+                ["Title"] = "RegisHub",
                 ["Content"] = Y(v) .. (" turned off because " .. (Y(e) .. " was enabled"));
                 ["Duration"] = (- 1016190) - (- 1016195)
               })
@@ -3978,12 +3978,12 @@ do
 end
 do
   p6["Home"]:AddDiscord({
-    ["Title"] = "Axl Hub",
-    ["Link"] = "https://discord.gg/GgVsYM4YXj";
+    ["Title"] = "RegisHub",
+    ["Link"] = "https://discord.gg/ZQHKuECKkS";
     ["Banner"] = "131530888678640",
     ["Icon"] = "93955881747961",
-    ["Description"] = "Official Server",
-    ["Button"] = "Join Discord"
+    ["Description"] = "NGOCHOANGSTUDIO",
+    ["Button"] = "Tham gia Discord"
   })
 end
 do
@@ -4567,7 +4567,7 @@ do
     end
     local function Z(v)
       b:Notify({
-        ["Title"] = "Axl Hub",
+        ["Title"] = "RegisHub",
         ["Content"] = v,
         ["Duration"] = 562116 - 562110
       })
@@ -5622,7 +5622,7 @@ do
       if not M then
         v(function()
           b:Notify({
-            ["Title"] = "Axl Hub",
+            ["Title"] = "RegisHub",
             ["Content"] = "Select a mob first",
             ["Duration"] = 796098 + - 796093
           })
@@ -5801,7 +5801,7 @@ do
     ["Callback"] = function()
       if not (d or n) then
         b:Notify({
-          ["Title"] = "Axl Hub";
+          ["Title"] = "RegisHub";
           ["Content"] = "Buy Buso Colors only works in Sea 2 and Sea 3";
           ["Duration"] = 897696 + (- 897691)
         })
@@ -6177,7 +6177,7 @@ do
     N = nil
     _G["AutoMasterySwords"] = false
     b:Notify({
-      ["Title"] = "Axl Hub";
+      ["Title"] = "RegisHub";
       ["Content"] = F,
       ["Duration"] = (- 769406) - (- 769412)
     })
@@ -6198,7 +6198,7 @@ do
       if not o then
         o = true
         b:Notify({
-          ["Title"] = "Axl Hub";
+          ["Title"] = "RegisHub";
           ["Content"] = "ItemConfig module not found, cannot read sword mastery",
           ["Duration"] = 674127 - 674121
         })
@@ -6484,7 +6484,7 @@ do
       O = nil
       _G["AutoMasteryStyles"] = false
       b:Notify({
-        ["Title"] = "Axl Hub",
+        ["Title"] = "RegisHub",
         ["Content"] = F,
         ["Duration"] = 180467 - 180461
       })
@@ -6569,7 +6569,7 @@ do
         if not E then
           E = true
           b:Notify({
-            ["Title"] = "Axl Hub",
+            ["Title"] = "RegisHub",
             ["Content"] = "Could not read fighting style inventory, retrying...";
             ["Duration"] = (- 904803) + 904809
           })
@@ -6579,7 +6579,7 @@ do
       local M = t(F)
       if M then
         b:Notify({
-          ["Title"] = "Axl Hub";
+          ["Title"] = "RegisHub";
           ["Content"] = ((function()
             for v, F in D(j) do
               if X(F) then
@@ -6592,14 +6592,14 @@ do
         local F = L(M)
         if F then
           b:Notify({
-            ["Title"] = "Axl Hub";
+            ["Title"] = "RegisHub";
             ["Content"] = M .. " bought, returning to Bone farm";
             ["Duration"] = 586412 - 586407
           })
         else
           o[M] = true
           b:Notify({
-            ["Title"] = "Axl Hub",
+            ["Title"] = "RegisHub",
             ["Content"] = "Could not buy " .. (M .. " (requirements/beli/fragments?), trying next");
             ["Duration"] = 170814 - 170808
           })
@@ -7228,7 +7228,7 @@ do
     ["busy"] = false,
     ["visited"] = {},
     ["lastHop"] = (- 755243) + 755243,
-    ["file"] = "Axl Hub/Visited.json"
+    ["file"] = "RegisHub/Visited.json"
   }
   v(function()
     local v = I:JSONDecode(readfile(T["browser"]["file"]))
@@ -7243,8 +7243,8 @@ do
   end)
   T["saveVisited"] = function()
     v(function()
-      if not isfolder("Axl Hub") then
-        makefolder("Axl Hub")
+      if not isfolder("RegisHub") then
+        makefolder("RegisHub")
       end
       writefile(T["browser"]["file"], I:JSONEncode(T["browser"]["visited"]))
     end)
@@ -9738,15 +9738,15 @@ do
     end
     if not l then
       b:Notify({
-        ["Title"] = "Axl Hub",
-        ["Content"] = "Server browser not found",
+        ["Title"] = "RegisHub",
+        ["Content"] = "Không tìm thấy trình duyệt máy chủ",
         ["Duration"] = 683420 + (- 683415)
       })
       return
     end
     b:Notify({
-      ["Title"] = "Axl Hub";
-      ["Content"] = "Joining server...";
+      ["Title"] = "RegisHub";
+      ["Content"] = "Đang tham gia máy chủ...";
       ["Duration"] = (227633) - 227628
     })
     Y(function()
@@ -9757,19 +9757,19 @@ do
   end)
   p6["Travel"]:AddButton({
     ["Title"] = "Rejoin";
-    ["Description"] = "Rejoins the server",
+    ["Description"] = "Tham gia lại máy chủ",
     ["Callback"] = function()
       if not l then
         b:Notify({
-          ["Title"] = "Axl Hub";
-          ["Content"] = "Server browser not found";
+          ["Title"] = "RegisHub";
+          ["Content"] = "Không tìm thấy trình duyệt máy chủ";
           ["Duration"] = - 710310 + 710315
         })
         return
       end
       b:Notify({
-        ["Title"] = "Axl Hub";
-        ["Content"] = "Rejoining current server...";
+        ["Title"] = "RegisHub";
+        ["Content"] = "Đang kết nối lại với máy chủ...";
         ["Duration"] = (- 697199) - (- 697202)
       })
       v(function()
@@ -10767,8 +10767,8 @@ do
       Y(function()
         if not B() then
           b:Notify({
-            ["Title"] = "Axl Hub",
-            ["Content"] = "You need the Black Cape to use this option.";
+            ["Title"] = "RegisHub",
+            ["Content"] = "Bạn cần Áo choàng đen để sử dụng tùy chọn này..";
             ["Duration"] = - 780060 + 780065
           })
           l = true
@@ -10845,7 +10845,7 @@ do
         local D = e()
         if D then
           b:Notify({
-            ["Title"] = "Axl Hub",
+            ["Title"] = "RegisHub",
             ["Content"] = D;
             ["Duration"] = - 368128 + 368133
           })
@@ -10894,8 +10894,8 @@ do
         local e = (getgenv())["AxlGravityTool"] and (getgenv())["AxlGravityTool"]()
         if not e then
           b:Notify({
-            ["Title"] = "Axl Hub",
-            ["Content"] = "You need the Gravity fruit to use this option.";
+            ["Title"] = "RegisHub",
+            ["Content"] = "Bạn cần trái cây Gravity để sử dụng tùy chọn này.";
             ["Duration"] = 504537 + (- 504532)
           })
           F = true
@@ -10912,7 +10912,7 @@ do
         local y = (getgenv())["AxlGravityMastery"] and (getgenv())["AxlGravityMastery"](e)
         if y ~= nil and y < D then
           b:Notify({
-            ["Title"] = "Axl Hub";
+            ["Title"] = "RegisHub";
             ["Content"] = "You need at least " .. (D .. " mastery on the Gravity fruit to use this option.");
             ["Duration"] = 204840 + - 204835
           })
@@ -11316,7 +11316,7 @@ do
   local F = z["Remotes"]["CommF_"]
   local function y(v)
     b:Notify({
-      ["Title"] = "Axl Hub",
+      ["Title"] = "RegisHub",
       ["Content"] = v,
       ["Duration"] = 698574 + - 698570
     })
@@ -12527,7 +12527,7 @@ do
       local v = b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]
       if not v or v == "" then
         b:Notify({
-          ["Title"] = "Axl Hub";
+          ["Title"] = "RegisHub";
           ["Content"] = "Please select a boat",
           ["Duration"] = - 301496 - (- 301501)
         })
@@ -12688,7 +12688,7 @@ do
       local F = _G["AxlBoatIds"][b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]] or b["Options"]["IslandBoat"] and b["Options"]["IslandBoat"]["Value"]
       if v and (not F or F == "") then
         b:Notify({
-          ["Title"] = "Axl Hub",
+          ["Title"] = "RegisHub",
           ["Content"] = "Please select a boat",
           ["Duration"] = - 134549 - (- 134554)
         })
@@ -12801,7 +12801,7 @@ do
       local F = _G["AxlBoatIds"][b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]] or b["Options"]["KitsuneBoat"] and b["Options"]["KitsuneBoat"]["Value"]
       if v and (not F or F == "") then
         b:Notify({
-          ["Title"] = "Axl Hub",
+          ["Title"] = "RegisHub",
           ["Content"] = "Please select a boat";
           ["Duration"] = 519251 - 519246
         })
@@ -12966,7 +12966,7 @@ do
         if not T6 then
           T6 = true
           b:Notify({
-            ["Title"] = "Axl Hub",
+            ["Title"] = "RegisHub",
             ["Content"] = "Kitsune Island found";
             ["Duration"] = 151831 + - 151826
           })
@@ -13027,7 +13027,7 @@ do
         if tick() - j6 > - 759068 + 759128 then
           j6 = tick()
           b:Notify({
-            ["Title"] = "Axl Hub",
+            ["Title"] = "RegisHub",
             ["Content"] = "Waiting for the Full Moon night (moon: " .. (c6() .. ")");
             ["Duration"] = - 192035 - (- 192040)
           })
@@ -13157,7 +13157,7 @@ do
       local Z = nil
       local function H(v)
         b:Notify({
-          ["Title"] = "Axl Hub",
+          ["Title"] = "RegisHub",
           ["Content"] = v,
           ["Duration"] = (- 638949) + 638954
         })
@@ -14497,7 +14497,7 @@ do
                 l6["AutoCraftVM"] = nil
               end)
               b:Notify({
-                ["Title"] = "Axl Hub";
+                ["Title"] = "RegisHub";
                 ["Content"] = "You already have the Volcanic Magnet";
                 ["Duration"] = 608669 + (- 608664)
               })
@@ -17179,7 +17179,7 @@ do
   local m, f = nil, - 470498 - (- 470498)
   local function E(v)
     b:Notify({
-      ["Title"] = "Axl Hub";
+      ["Title"] = "RegisHub";
       ["Content"] = v;
       ["Duration"] = 169799 - (169793)
     })
@@ -18548,7 +18548,7 @@ end;
       u()
       local j = r("RaceV4Progress", "Teleport")
       x["sentAt"] = y()
-      p("[Axl Hub] Temple Teleport try " .. (x["tries"] .. (" -> " .. H(j))))
+      p("[RegisHub] Temple Teleport try " .. (x["tries"] .. (" -> " .. H(j))))
       return false
     end
     local d, F6 = 731219 - 731219, false
@@ -18738,19 +18738,19 @@ end;
           if _G["AxlTpTemple"] then
             local F, e = v(f6)
             if not F then
-              p("[Axl Hub] Teleport To Temple: " .. H(e))
+              p("[RegisHub] Teleport To Temple: " .. H(e))
             end
           end
           if _G["AxlTpDoor"] then
             local F, e = v(E6)
             if not F then
-              p("[Axl Hub] Teleport To Door: " .. H(e))
+              p("[RegisHub] Teleport To Door: " .. H(e))
             end
           end
           if _G["AxlAutoTrial"] then
             local F, e = v(l6)
             if not F then
-              p("[Axl Hub] Race Trial: " .. H(e))
+              p("[RegisHub] Race Trial: " .. H(e))
             end
           end
           F(0.25)
@@ -18819,7 +18819,7 @@ end;
         if _G["AxlKillPlayers"] and (n and not Y6) then
           local e, D = v(X6)
           if not e then
-            p("[Axl Hub] Kill Players: " .. H(D))
+            p("[RegisHub] Kill Players: " .. H(D))
           end
           F(.1)
         else
@@ -18899,7 +18899,7 @@ end;
         local e, D = v(S6)
         if not e then
           s = nil
-          p("[Axl Hub] Race: " .. H(D))
+          p("[RegisHub] Race: " .. H(D))
           F(2)
         end
       else
@@ -22327,7 +22327,7 @@ Y(function()
         Y = y:FindFirstChild("Dragonstorm") or e["Character"] and e["Character"]:FindFirstChild("Dragonstorm")
         if not Y then
           b:Notify({
-            ["Title"] = "Axl Hub";
+            ["Title"] = "RegisHub";
             ["Content"] = "You don't have Dragonstorm",
             ["Duration"] = - 499434 + 499439
           })
@@ -22374,7 +22374,7 @@ Y(function()
         end
       end)
       if not e then
-        p("[Axl Hub] V3: " .. H(D))
+        p("[RegisHub] V3: " .. H(D))
       end
       F(3)
     else
@@ -22640,7 +22640,7 @@ Y(function()
         if not Y then
           Y = true
           b:Notify({
-            ["Title"] = "Axl Hub";
+            ["Title"] = "RegisHub";
             ["Content"] = "You don't have the Buddha fruit";
             ["Duration"] = - 619439 - (- 619444)
           })
@@ -23018,7 +23018,7 @@ do
   local O = {}
   local function m(v, F)
     b:Notify({
-      ["Title"] = "Axl Hub",
+      ["Title"] = "RegisHub",
       ["Content"] = v,
       ["Duration"] = F or (749179) - 749175
     })
@@ -23897,7 +23897,7 @@ v(function()
       local e, Y = v(z6["fire"], D, F)
       if not e and y() - z6["warned"] > (- 198856) - (- 198861) then
         z6["warned"] = y()
-        p("[Axl Hub] Sea Beast Dragonstorm: " .. H(Y))
+        p("[RegisHub] Sea Beast Dragonstorm: " .. H(Y))
       end
       return
     end
@@ -24940,7 +24940,7 @@ v(function()
       if D == "dragon" or D == "combo" then
         if not K6() then
           b:Notify({
-            ["Title"] = "Axl Hub";
+            ["Title"] = "RegisHub";
             ["Content"] = "You don't have Dragonstorm";
             ["Duration"] = - 535096 + 535101
           })
@@ -25095,7 +25095,7 @@ v(function()
     })):OnChanged(a6("SeaStartFarm", A, Ry, function(F)
       if F and not t then
         b:Notify({
-          ["Title"] = "Axl Hub",
+          ["Title"] = "RegisHub",
           ["Content"] = "Please select a boat",
           ["Duration"] = 816742 + - 816737
         })
@@ -25217,7 +25217,7 @@ v(function()
 end)
 do
   local e = game:GetService("HttpService")
-  local y = "Axl Hub"
+  local y = "RegisHub"
   local M = y .. ("/" .. H(A["LocalPlayer"]["UserId"]))
   local j = M .. "/AutoSave.json"
   local T = "FarmHub/" .. (H(A["LocalPlayer"]["UserId"]) .. "/AutoSave.json")
@@ -26304,7 +26304,7 @@ do
 end
 c6:SelectTab(1)
 b:Notify({
-  ["Title"] = "Axl Hub",
+  ["Title"] = "RegisHub",
   ["Content"] = "Loading config...";
   ["Duration"] = (1003677) - (1003673)
 })
@@ -26744,12 +26744,10 @@ Y(function()
   end)
   b:Notify({
     ["Title"] = "RegisHub";
-    ["Content"] = "Giao diện đã được tải thành công.",
+    ["Content"] = "Interface loaded successfully.",
     ["Duration"] = (- 786577) - (- 786582)
   })
   while F(60) do
-    v(function()
-      q["Save"]()
-    end)
+    v(function()q["Save"]()end)
   end
 end)
