@@ -3977,8 +3977,8 @@ do
   end
 end
 do
-  p6["Home"]:AddDiscord({
-    ["Title"] = "RegisHub",
+  p6["Discord"]:AddDiscord({
+    ["Title"] = "NgocHoang P13N💦",
     ["Link"] = "https://discord.gg/ZQHKuECKkS";
     ["Banner"] = "131530888678640",
     ["Icon"] = "93955881747961",
@@ -3987,15 +3987,16 @@ do
   })
 end
 do
-  p6["Main"]:AddSection("Farming System")
-  local M = p6["Main"]:AddDropdown("Character", {
-    ["Title"] = "Method Farm";
-    ["Description"] = "Select method",
+  p6["Chính"]:AddSection("Hệ thống Farm")
+  local M = p6["Chính"]:AddDropdown("Character", {
+    ["Title"] = "Tùy chọn farm";
+    ["Description"] = "Chọn chế độ farm",
     ["Values"] = {
-      "Farm Level",
-      "Farm Bone";
-      "Farm Katakuri";
-      "Farm Tyrant"
+      "Cày cấp",
+      "Cày xương";
+      "Cày Katakuri";
+      "Cày Tyrant"
+      "Farming Aura☠️"
     },
     ["Multi"] = false,
     ["Default"] = - 1003920 + 1003921
@@ -4003,7 +4004,7 @@ do
   M:OnChanged(function(v)
     O6()
   end)
-  local j = p6["Main"]:AddToggle("StartFarm", {
+  local j = p6["Chính"]:AddToggle("StartFarm", {
     ["Title"] = "Start Farm",
     ["Description"] = "Starts farming",
     ["Default"] = false
@@ -4011,22 +4012,22 @@ do
   j:OnChanged(function()
     O6()
   end);
-  (p6["Main"]:AddToggle("AcceptQuest", {
+  (p6["Chính"]p6["Chính"]:AddToggle("AcceptQuest", {
     ["Title"] = "Accept Quest",
     ["Description"] = "Takes the quest while farming";
     ["Default"] = false
   })):OnChanged(a6("AcceptQuest", n, "Accept Quest only works in Sea 3", function(v)
     _G["AcceptQuest"] = v
   end));
-  (p6["Main"]:AddToggle("IgnoreBoss", {
+  (p6["Chính"]:AddToggle("IgnoreBoss", {
     ["Title"] = "Ignore Boss Katakuri/Tyrant",
     ["Description"] = "Farms only mobs";
     ["Default"] = false
   })):OnChanged(a6("IgnoreBoss", n, "Ignore Boss Katakuri/Tyrant only works in Sea 3", function(v)
     _G["IgnoreBoss"] = v
   end))
-  p6["Main"]:AddSection("Factory & Raid Pirate");
-  (p6["Main"]:AddToggle("AutoFactory", {
+  p6["Chính"]:AddSection("Factory & Raid Pirate");
+  (p6["Chính"]:AddToggle("AutoFactory", {
     ["Title"] = "Auto Factory";
     ["Description"] = "Kills the Core (Sea 2)";
     ["Default"] = false
@@ -4036,7 +4037,7 @@ do
       Z6()
     end
   end));
-  (p6["Main"]:AddToggle("AutoRaidPirate", {
+  (p6["Chính"]:AddToggle("AutoRaidPirate", {
     ["Title"] = "Auto Raid Pirate",
     ["Description"] = "Defends the castle (Sea 3)";
     ["Default"] = false
@@ -4135,8 +4136,8 @@ do
       end
     end
   end)
-  p6["Main"]:AddSection("Collect");
-  (p6["Main"]:AddToggle("AutoCollectChest", {
+  p6["Chính"]:AddSection("Collect");
+  (p6["Chính"]:AddToggle("AutoCollectChest", {
     ["Title"] = "Auto Collect Chest",
     ["Description"] = "Collects chests",
     ["Default"] = false
@@ -4173,7 +4174,7 @@ do
       end
     end
   end)
-  p6["Main"]:AddSection("Berry")
+  p6["Chính"]:AddSection("Berry")
   local T = {}
   local function m(v)
     local F = v["Parent"]
@@ -4246,7 +4247,7 @@ do
   end
   _G["RegisBerryInfo"] = h
   _G["RegisBerryName"] = c;
-  (p6["Main"]:AddToggle("AutoCollectBerry", {
+  (p6["Chính"]:AddToggle("AutoCollectBerry", {
     ["Title"] = "Auto Collect Berry";
     ["Description"] = "Collects berries",
     ["Default"] = false
@@ -4638,8 +4639,8 @@ do
     end)
   end;
   (getgenv())["SelectMaterial"] = p[474886 + - 474885]
-  p6["Main"]:AddSection("Material")
-  local J = p6["Main"]:AddDropdown("SelectMaterial", {
+  p6["Chính"]:AddSection("Material")
+  local J = p6["Chính"]:AddDropdown("SelectMaterial", {
     ["Title"] = "Select Material",
     ["Description"] = "Select material";
     ["Values"] = p;
@@ -4649,7 +4650,7 @@ do
   J:OnChanged(function(v)
     (getgenv())["SelectMaterial"] = v
   end)
-  local A = p6["Main"]:AddToggle("AutoMaterial", {
+  local A = p6["Chính"]:AddToggle("AutoMaterial", {
     ["Title"] = "Auto Farm";
     ["Description"] = "Farms the material",
     ["Default"] = false
@@ -4764,9 +4765,9 @@ do
       return M
     end
   end
-  p6["Main"]:AddSection("Material Target");
+  p6["Chính"]:AddSection("Material Target");
   (getgenv())["RegisTargetFarm"]({
-    ["tab"] = p6["Main"];
+    ["tab"] = p6["Chính"];
     ["id"] = "MaterialTarget",
     ["title"] = "Farm Until Amount";
     ["description"] = "Stops when your inventory has the selected amount",
@@ -4796,7 +4797,7 @@ do
   })
 end
 do
-  p6["Main"]:AddSection("Boss Farm")
+  p6["Chính"]:AddSection("Boss Farm")
   local e = {
     "Gorilla King";
     "Bobby",
@@ -4910,7 +4911,7 @@ do
     end
     return Z(v) ~= nil
   end
-  local l = p6["Main"]:AddDropdown("SelectBoss", {
+  local l = p6["Chính"]:AddDropdown("SelectBoss", {
     ["Title"] = "Select Boss",
     ["Description"] = "Select boss";
     ["Values"] = e;
@@ -4949,7 +4950,7 @@ do
     M = a(F, Y) and Y or F[719371 - 719370]
   end
   _G["RegisRefreshBoss"] = m
-  p6["Main"]:AddButton({
+  p6["Chính"]:AddButton({
     ["Title"] = "Refresh Boss List",
     ["Description"] = "Shows only alive bosses",
     ["Callback"] = m
@@ -4958,7 +4959,7 @@ do
     F(1)
     v(m)
   end);
-  (p6["Main"]:AddToggle("FarmSelectedBoss", {
+  (p6["Chính"]:AddToggle("FarmSelectedBoss", {
     ["Title"] = "Farm Selected Boss";
     ["Description"] = "Kills the selected boss",
     ["Default"] = false
@@ -4979,7 +4980,7 @@ do
       Z6()
     end
   end);
-  (p6["Main"]:AddToggle("FarmAllBosses", {
+  (p6["Chính"]:AddToggle("FarmAllBosses", {
     ["Title"] = "Farm All Bosses";
     ["Description"] = "Kills all bosses";
     ["Default"] = false
@@ -5450,8 +5451,8 @@ do
       end
     end
   end)
-  p6["Main"]:AddSection("Mastery");
-  (p6["Main"]:AddDropdown("MasteryMethod", {
+  p6["Chính"]:AddSection("Mastery");
+  (p6["Chính"]:AddDropdown("MasteryMethod", {
     ["Title"] = "Select Method";
     ["Description"] = "Mastery farm target",
     ["Values"] = {
@@ -5465,7 +5466,7 @@ do
   })):OnChanged(function(v)
     h = v
   end);
-  (p6["Main"]:AddToggle("AutoFarmMasteryFruit", {
+  (p6["Chính"]:AddToggle("AutoFarmMasteryFruit", {
     ["Title"] = "Auto Farm Mastery Fruit";
     ["Description"] = "Finishes mobs with fruit",
     ["Default"] = false
@@ -5489,7 +5490,7 @@ do
       end
     end
   end));
-  (p6["Main"]:AddToggle("AutoFarmMasteryGun", {
+  (p6["Chính"]:AddToggle("AutoFarmMasteryGun", {
     ["Title"] = "Auto Farm Mastery Gun";
     ["Description"] = "Finishes mobs with gun";
     ["Default"] = false
@@ -5513,7 +5514,7 @@ do
       end
     end
   end))
-  p6["Main"]:AddSlider("SkillUsageHp", {
+  p6["Chính"]:AddSlider("SkillUsageHp", {
     ["Title"] = "Skill Usage HP (%)";
     ["Description"] = "HP to use the skill";
     ["Default"] = 359181 - 359111,
@@ -5524,7 +5525,7 @@ do
       c = l(v) or - 272542 + 272612
     end
   });
-  (p6["Main"]:AddDropdown("SelectFruitSkills", {
+  (p6["Chính"]:AddDropdown("SelectFruitSkills", {
     ["Title"] = "Select Fruit Skills";
     ["Description"] = "Fruit skills to use",
     ["Values"] = {
@@ -5541,7 +5542,7 @@ do
   end)
 end
 do
-  p6["Main"]:AddSection("Mob Farm")
+  p6["Chính"]:AddSection("Mob Farm")
   local M = nil
   local Z = {}
   local T = false
@@ -5593,7 +5594,7 @@ do
     end
     return F
   end
-  local h = p6["Main"]:AddDropdown("SelectMob", {
+  local h = p6["Chính"]:AddDropdown("SelectMob", {
     ["Title"] = "Select Mob",
     ["Description"] = "Select mob",
     ["Values"] = c(),
@@ -5610,7 +5611,7 @@ do
       h:SetValues(c())
     end)
   end);
-  (p6["Main"]:AddToggle("AutoFarmMob", {
+  (p6["Chính"]:AddToggle("AutoFarmMob", {
     ["Title"] = "Auto Farm Mob",
     ["Description"] = "Kills the selected mob",
     ["Default"] = false
